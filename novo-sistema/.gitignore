@@ -1,0 +1,50 @@
+# Dependências
+node_modules/
+**/node_modules/
+
+# Build / saída
+web/dist/
+dist/
+*.tsbuildinfo
+
+# Segredos / ambiente
+.env
+**/.env
+.env.*
+!.env.example
+
+# Banco de dados (SQLite) e backups
+api/prisma/dev.db
+api/prisma/*.db
+api/prisma/*.db-journal
+**/*.db
+**/*.db.bak*
+**/dev.db.bak*
+
+# Uploads de usuários
+api/uploads/
+**/uploads/
+
+# Dumps de dados / planilhas / PDFs (não são código)
+*.csv
+*.xlsx
+*.xls
+*.pdf
+supabase-schema.json
+schema-correct.json
+
+# Scripts obsoletos de migração do Supabase (não usados em produção)
+migrate.js
+fetch-schema.js
+parse-schema.js
+generatePrisma.js
+tables.json
+tables.txt
+
+# App estático legado (não usado pelo React nem pelo site.html)
+web/public/assets/js/
+
+# Logs / temporários
+*.log
+.DS_Store
+Thumbs.db

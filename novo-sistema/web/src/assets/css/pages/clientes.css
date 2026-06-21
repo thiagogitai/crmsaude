@@ -1,0 +1,320 @@
+/* clientes.css — Estilos da tela de Clientes (Pós-Venda) */
+
+/* ========== ALERTAS DO TOPO ========== */
+.clientes-alerts {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.clientes-alert-card {
+    flex: 1; min-width: 200px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; border-radius: 12px;
+    font-size: 13px; font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--bg-white);
+    cursor: pointer; transition: box-shadow var(--transition), transform var(--transition);
+}
+.clientes-alert-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.clientes-alert-card .lucide { width: 18px; height: 18px; flex-shrink: 0; }
+.clientes-alert-card.alert-warning { border-left: 3px solid var(--warning); color: var(--warning); }
+.clientes-alert-card.alert-info { border-left: 3px solid var(--primary); color: var(--primary); }
+.clientes-alert-card.alert-danger { border-left: 3px solid var(--danger); color: var(--danger); }
+.clientes-alert-card.alert-success { border-left: 3px solid var(--success); color: var(--success); }
+
+/* ========== FILTROS ========== */
+.clientes-filters {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center;
+}
+.clientes-filters select,
+.clientes-filters input[type="text"] {
+    padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-input);
+    font-size: 13px; font-family: inherit; color: var(--text-primary);
+    transition: border-color var(--transition);
+}
+.clientes-filters select:focus,
+.clientes-filters input:focus { border-color: var(--border-focus); outline: none; }
+
+/* ========== STATS ROW ========== */
+.clientes-stats {
+    display: flex; gap: 8px; margin-left: auto; font-size: 12px;
+    color: var(--text-muted); align-items: center; flex-wrap: wrap;
+}
+.clientes-stats span { white-space: nowrap; }
+.clientes-stats .stat-count { font-weight: 700; color: var(--secondary); }
+
+/* ========== TABELA DE CLIENTES ========== */
+.clientes-table { width: 100%; border-collapse: collapse; }
+.clientes-table th {
+    text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 700;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border); white-space: nowrap; cursor: pointer;
+    user-select: none; transition: color var(--transition);
+}
+.clientes-table th:hover { color: var(--secondary); }
+.clientes-table th .lucide { width: 12px; height: 12px; vertical-align: middle; margin-left: 4px; }
+.clientes-table td {
+    padding: 12px 14px; font-size: 13px;
+    border-bottom: 1px solid var(--border); vertical-align: middle;
+}
+.clientes-table tr { cursor: pointer; transition: background var(--transition); }
+.clientes-table tbody tr:hover { background: var(--bg-hover); }
+.clientes-table tr:last-child td { border-bottom: none; }
+
+.cliente-nome { font-weight: 600; color: var(--secondary); }
+.cliente-operadora { color: var(--text-secondary); }
+
+/* ========== BADGES DE STATUS ========== */
+.status-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap;
+}
+.status-ativo { background: var(--success-light); color: var(--success); }
+.status-cancelado { background: var(--danger-light); color: var(--danger); }
+.status-suspenso { background: var(--warning-light); color: var(--warning); }
+.status-carencia { background: rgba(99,102,241,0.1); color: #6366F1; }
+.status-aguardando { background: rgba(59,130,246,0.1); color: #3B82F6; }
+
+/* ========== COMPLETUDE ========== */
+.completude-bar {
+    width: 80px; height: 6px; border-radius: 3px;
+    background: var(--bg-input); overflow: hidden; display: inline-block; vertical-align: middle;
+}
+.completude-bar-fill {
+    height: 100%; border-radius: 3px; transition: width 0.3s;
+}
+.completude-text { font-size: 11px; color: var(--text-muted); margin-left: 6px; }
+
+/* ========== DETALHE DO CLIENTE — MODAL FULLSCREEN ========== */
+.cliente-detail-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(11, 56, 106, 0.5); z-index: 500;
+    align-items: stretch; justify-content: flex-end;
+}
+.cliente-detail-overlay.show { display: flex; }
+.cliente-detail-panel {
+    width: 100%; max-width: 900px;
+    background: var(--bg-light);
+    display: flex; flex-direction: column;
+    animation: slideInRight 0.3s ease-out;
+    overflow: hidden;
+}
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.cliente-detail-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 20px 24px; background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+}
+.cliente-detail-header h2 {
+    font-size: 18px; font-weight: 800; color: var(--secondary);
+    flex: 1; margin: 0;
+}
+.cliente-detail-close {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-muted); padding: 6px; border-radius: 8px;
+    transition: background var(--transition);
+}
+.cliente-detail-close:hover { background: var(--bg-input); }
+
+/* ========== ABAS DO DETALHE ========== */
+.cliente-tabs {
+    display: flex; gap: 0; background: var(--bg-white);
+    border-bottom: 1px solid var(--border); padding: 0 24px;
+    overflow-x: auto;
+}
+.cliente-tab {
+    padding: 12px 16px; font-size: 13px; font-weight: 600;
+    color: var(--text-muted); cursor: pointer;
+    border: none; background: none; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transition), border-color var(--transition);
+    display: flex; align-items: center; gap: 6px;
+}
+.cliente-tab:hover { color: var(--secondary); }
+.cliente-tab.active {
+    color: var(--primary); border-bottom-color: var(--primary);
+}
+.cliente-tab .lucide { width: 16px; height: 16px; }
+
+.cliente-tab-content {
+    display: none; flex: 1; overflow-y: auto; padding: 24px;
+}
+.cliente-tab-content.active { display: block; }
+
+/* ========== FORMULÁRIO DO CADASTRO ========== */
+.cadastro-section {
+    margin-bottom: 24px;
+}
+.cadastro-section-title {
+    font-size: 14px; font-weight: 700; color: var(--secondary);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.cadastro-section-title .lucide { width: 16px; height: 16px; color: var(--primary); }
+
+.cadastro-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+}
+.cadastro-field label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px;
+}
+.cadastro-field label .lucide { width: 14px; height: 14px; color: var(--text-hint); }
+.cadastro-field input,
+.cadastro-field select,
+.cadastro-field textarea {
+    width: 100%; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-input);
+    font-size: 13px; font-family: inherit; color: var(--text-primary);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+.cadastro-field input:focus,
+.cadastro-field select:focus,
+.cadastro-field textarea:focus {
+    border-color: var(--border-focus); outline: none;
+    box-shadow: var(--focus-ring);
+}
+.cadastro-field textarea { min-height: 80px; resize: vertical; }
+.cadastro-field .required-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--danger); display: inline-block;
+}
+
+/* ========== DEPENDENTES — CARDS ========== */
+.dependente-card {
+    background: var(--bg-white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 14px;
+    transition: box-shadow var(--transition);
+}
+.dependente-card:hover { box-shadow: var(--shadow-sm); }
+.dependente-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--secondary-light); display: flex;
+    align-items: center; justify-content: center;
+    color: var(--secondary); font-weight: 700; font-size: 14px;
+    flex-shrink: 0;
+}
+.dependente-info { flex: 1; min-width: 0; }
+.dependente-nome { font-weight: 600; color: var(--secondary); font-size: 14px; }
+.dependente-meta { font-size: 12px; color: var(--text-muted); }
+.dependente-actions { display: flex; gap: 6px; }
+
+/* ========== DOCUMENTOS — GRID ========== */
+.documentos-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+}
+.documento-card {
+    background: var(--bg-white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; text-align: center;
+    transition: box-shadow var(--transition), transform var(--transition);
+    cursor: pointer; position: relative;
+}
+.documento-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.documento-icon {
+    width: 48px; height: 48px; margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px; background: var(--secondary-light); color: var(--secondary);
+}
+.documento-icon .lucide { width: 24px; height: 24px; }
+.documento-nome {
+    font-size: 12px; font-weight: 600; color: var(--text-primary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.documento-tipo { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.documento-actions {
+    display: flex; gap: 6px; justify-content: center; margin-top: 10px;
+}
+
+/* Upload area */
+.doc-upload-area {
+    border: 2px dashed var(--border); border-radius: 12px;
+    padding: 24px; text-align: center; cursor: pointer;
+    transition: border-color var(--transition), background var(--transition);
+    color: var(--text-muted); font-size: 13px;
+}
+.doc-upload-area:hover,
+.doc-upload-area.dragover {
+    border-color: var(--primary); background: var(--primary-soft);
+    color: var(--primary);
+}
+.doc-upload-area .lucide { width: 32px; height: 32px; margin-bottom: 8px; }
+
+/* ========== AÇÕES PÓS-VENDA ========== */
+.pv-actions-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px; margin-bottom: 24px;
+}
+.pv-action-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg-white);
+    font-size: 13px; font-weight: 600; font-family: inherit;
+    color: var(--text-primary); cursor: pointer;
+    transition: all var(--transition);
+}
+.pv-action-btn:hover {
+    background: var(--secondary-light); border-color: var(--secondary);
+    color: var(--secondary); transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+.pv-action-btn .lucide { width: 18px; height: 18px; color: var(--primary); }
+
+/* Timeline de ações */
+.pv-timeline { position: relative; padding-left: 24px; }
+.pv-timeline::before {
+    content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+}
+.pv-timeline-item {
+    position: relative; padding: 12px 0; padding-left: 20px;
+}
+.pv-timeline-item::before {
+    content: ''; position: absolute; left: -20px; top: 18px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--primary); border: 2px solid var(--bg-light);
+}
+.pv-timeline-item-header {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--secondary);
+}
+.pv-timeline-item-body { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+.pv-timeline-item-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* ========== PAGINAÇÃO ========== */
+.clientes-pagination {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 16px 0;
+}
+.clientes-pagination button {
+    padding: 6px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-white);
+    font-size: 13px; font-weight: 600; font-family: inherit;
+    color: var(--text-secondary); cursor: pointer;
+    transition: all var(--transition);
+}
+.clientes-pagination button:hover:not(:disabled) {
+    background: var(--secondary); color: #fff;
+}
+.clientes-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+.clientes-pagination .page-info { font-size: 13px; color: var(--text-muted); }
+
+/* ========== RESPONSIVO ========== */
+@media (max-width: 768px) {
+    .clientes-alerts { flex-direction: column; }
+    .clientes-filters { flex-direction: column; }
+    .cadastro-grid { grid-template-columns: 1fr; }
+    .documentos-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .pv-actions-grid { grid-template-columns: 1fr; }
+    .cliente-detail-panel { max-width: 100%; }
+    .cliente-tabs { padding: 0 12px; }
+    .cliente-tab { padding: 10px 12px; font-size: 12px; }
+    .cliente-tab-content { padding: 16px; }
+}

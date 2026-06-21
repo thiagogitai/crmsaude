@@ -1,0 +1,209 @@
+/* financeiro.css — Estilos da aba Financeiro (módulo Asaas) */
+
+/* ── Stats Grid ── */
+.fin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.fin-stat-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    text-align: center;
+    transition: box-shadow var(--transition);
+}
+.fin-stat-card:hover { box-shadow: var(--shadow-sm); }
+.fin-stat-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+}
+.fin-stat-icon.green { background: var(--success-light); color: var(--success); }
+.fin-stat-icon.blue { background: var(--secondary-light); color: var(--secondary); }
+.fin-stat-icon.orange { background: var(--primary-light); color: var(--primary); }
+.fin-stat-icon.red { background: var(--danger-light); color: var(--danger); }
+.fin-stat-value {
+    font-size: 24px; font-weight: 800; color: var(--secondary);
+    line-height: 1.2; margin-bottom: 4px;
+}
+.fin-stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+/* ── Subtabs (dentro da aba financeiro) ── */
+.fin-subtabs {
+    display: flex; gap: 4px; margin-bottom: 20px;
+    background: var(--bg-input); border-radius: var(--radius-sm);
+    padding: 4px; overflow-x: auto;
+}
+.fin-subtab {
+    padding: 8px 16px; border: none; background: none;
+    border-radius: 6px; font-size: 13px; font-weight: 600;
+    color: var(--text-muted); cursor: pointer;
+    font-family: inherit; white-space: nowrap;
+    transition: all var(--transition);
+}
+.fin-subtab:hover { color: var(--text-primary); }
+.fin-subtab.active {
+    background: var(--bg-white); color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ── Tabela de transações ── */
+.fin-table { width: 100%; border-collapse: collapse; }
+.fin-table th {
+    text-align: left; padding: 10px 14px; font-size: 11px;
+    font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border);
+}
+.fin-table td {
+    padding: 12px 14px; font-size: 14px;
+    border-bottom: 1px solid var(--border); vertical-align: middle;
+}
+.fin-table tr:last-child td { border-bottom: none; }
+.fin-table tr:hover td { background: var(--bg-hover); }
+
+.fin-valor-positivo { color: var(--success); font-weight: 700; }
+.fin-valor-negativo { color: var(--danger); font-weight: 700; }
+
+/* ── Badges de status ── */
+.fin-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: var(--radius-full);
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.fin-badge-success { background: var(--success-light); color: var(--success); }
+.fin-badge-pending { background: var(--warning-light); color: var(--warning); }
+.fin-badge-danger { background: var(--danger-light); color: var(--danger); }
+.fin-badge-info { background: var(--secondary-light); color: var(--secondary); }
+
+/* ── Ações ── */
+.fin-actions {
+    display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.fin-btn {
+    padding: 10px 20px; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    font-family: inherit; display: inline-flex;
+    align-items: center; gap: 6px;
+    transition: all var(--transition);
+}
+.fin-btn:focus-visible { box-shadow: var(--focus-ring); }
+.fin-btn-primary {
+    background: var(--gradient); color: #fff;
+}
+.fin-btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.fin-btn-secondary {
+    background: var(--secondary-light); color: var(--secondary);
+}
+.fin-btn-secondary:hover { background: var(--secondary); color: #fff; }
+.fin-btn-outline {
+    background: transparent; color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+.fin-btn-outline:hover { background: var(--bg-input); }
+
+/* ── Corretores financeiro ── */
+.fin-corretores-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+.fin-corretor-card {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px; border: 1px solid var(--border);
+    border-radius: var(--radius-md); background: var(--bg-white);
+    transition: box-shadow var(--transition);
+}
+.fin-corretor-card:hover { box-shadow: var(--shadow-sm); }
+.fin-corretor-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--secondary-light); color: var(--secondary);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; flex-shrink: 0;
+}
+.fin-corretor-info { flex: 1; min-width: 0; }
+.fin-corretor-nome {
+    font-weight: 600; font-size: 14px; color: var(--secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fin-corretor-wallet { font-size: 12px; color: var(--text-muted); }
+.fin-corretor-saldo { font-weight: 700; font-size: 15px; color: var(--success); white-space: nowrap; }
+
+/* ── Onboarding card (quando não tem conta Asaas) ── */
+.fin-onboarding {
+    text-align: center; padding: 40px 20px;
+}
+.fin-onboarding-icon {
+    width: 64px; height: 64px; margin: 0 auto 16px;
+    background: var(--primary-light); border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary);
+}
+.fin-onboarding h3 {
+    font-size: 20px; color: var(--secondary); margin-bottom: 8px;
+}
+.fin-onboarding p {
+    font-size: 14px; color: var(--text-muted); margin-bottom: 20px;
+    max-width: 420px; margin-inline: auto; line-height: 1.5;
+}
+
+/* ── Modal genérico financeiro ── */
+.fin-modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(11, 56, 106, 0.6); z-index: 1000;
+    align-items: center; justify-content: center; padding: 20px;
+}
+.fin-modal-overlay.show { display: flex; }
+.fin-modal {
+    background: var(--bg-white); border-radius: 20px; width: 100%;
+    max-width: 520px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalIn 0.25s ease-out;
+}
+.fin-modal-header {
+    padding: 24px 28px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+}
+.fin-modal-header h3 { font-size: 18px; color: var(--secondary); }
+.fin-modal-close {
+    background: none; border: none; font-size: 24px; cursor: pointer;
+    color: var(--text-muted); padding: 4px 8px; border-radius: 8px;
+}
+.fin-modal-close:hover { background: var(--bg-input); }
+.fin-modal-body { padding: 24px 28px; }
+.fin-modal-footer {
+    padding: 16px 28px 24px; display: flex; gap: 12px; justify-content: flex-end;
+}
+
+/* ── Footer da aba ── */
+.fin-footer-asaas {
+    text-align: center; padding: 16px; margin-top: 24px;
+    font-size: 11px; color: var(--text-hint);
+}
+
+/* ── Loading ── */
+.fin-loading {
+    text-align: center; padding: 40px;
+    color: var(--text-muted); font-size: 14px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .fin-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+    .fin-stats-grid { grid-template-columns: 1fr; }
+    .fin-subtabs { gap: 2px; }
+    .fin-subtab { padding: 6px 10px; font-size: 12px; }
+    .fin-actions { flex-direction: column; }
+    .fin-btn { width: 100%; justify-content: center; }
+    .fin-table { font-size: 13px; }
+    .fin-table th, .fin-table td { padding: 8px 10px; }
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}

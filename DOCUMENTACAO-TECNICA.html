@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Documentação Técnica — CRM Saúde</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; line-height: 1.55; max-width: 900px; margin: 0 auto; padding: 32px; }
+  h1 { color: #0ea5e9; font-size: 30px; border-bottom: 3px solid #0ea5e9; padding-bottom: 10px; }
+  h2 { color: #0f172a; font-size: 22px; margin-top: 36px; border-left: 5px solid #0ea5e9; padding-left: 12px; }
+  h3 { color: #0369a1; font-size: 17px; margin-top: 26px; }
+  h4 { color: #334155; font-size: 15px; margin: 18px 0 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px 12px; text-align: left; }
+  th { background: #f0f9ff; color: #0f172a; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #0f172a; }
+  .endpoints { font-size: 13px; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+  .endpoints b { color: #0f172a; }
+  .lead { background: #eff6ff; border-left: 4px solid #0ea5e9; padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+  @media print { h3 { page-break-inside: avoid; } body { padding: 0; } }
+  .cover { text-align: center; padding: 40px 0 30px; }
+  .cover h1 { border: none; font-size: 38px; margin: 8px 0; }
+  .cover p { color: #64748b; font-size: 15px; }
+  .logo { width: 78px; height: 78px; border-radius: 20px; background: #0ea5e9; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(14,165,233,0.35); }
+  .brand { font-size: 22px; font-weight: 800; color: #0f172a; margin-top: 14px; }
+  .brand span { color: #0ea5e9; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.8 2.3A.3.3 0 1 0 5 2a.3.3 0 0 0-.2.3"></path><path d="M8 15a6 6 0 0 0 12 0v-3"></path>
+      <path d="M11 3v5a4 4 0 0 1-8 0V3"></path><circle cx="20" cy="10" r="2"></circle>
+    </svg>
+  </div>
+  <div class="brand">CRM <span>Saúde</span></div>
+  <h1>Documentação Técnica</h1>
+  <p>Plataforma de Corretoras de Planos de Saúde — Cotação · Catálogo · CRM/Kanban · Atendimento WhatsApp + Robô · Propostas com Assinatura Digital · Gestão de Equipe e Assinaturas</p>
+  <p><b>Produção:</b> http://207.58.172.228/seguros/ &nbsp;·&nbsp; <b>API:</b> http://207.58.172.228:3001</p>
+</div>
+
+<div class="lead">Para gerar o PDF: abra este arquivo no navegador e use <b>Ctrl + P → Salvar como PDF</b> (ou abra no Word).</div>
+
+<h2>1. Arquitetura e Stack</h2>
+<table>
+<tr><th>Camada</th><th>Tecnologia</th></tr>
+<tr><td>Frontend</td><td>React 18 + Vite + TypeScript, React Router, Recharts, lucide-react</td></tr>
+<tr><td>Backend</td><td>Node.js + Express + Prisma ORM</td></tr>
+<tr><td>Banco</td><td>SQLite (50+ tabelas)</td></tr>
+<tr><td>WhatsApp</td><td>Evolution API v1.8.6 (instâncias de chat e notificações)</td></tr>
+<tr><td>PDF</td><td>pdfkit (proposta server-side)</td></tr>
+<tr><td>Auth</td><td>Token HMAC + bcrypt</td></tr>
+<tr><td>Deploy</td><td>PM2 (crm-api, crm-evolution) na VPS, via scripts .bat</td></tr>
+</table>
+<p><b>Números:</b> 38 rotas de tela · 117 endpoints · ~146 mil vínculos plano↔hospital · 100 mil preços · 142 operadoras.</p>
+
+<h2>2. Papéis e Controle de Acesso (RBAC)</h2>
+<table>
+<tr><th>Papel</th><th>Enxerga</th><th>Pode</th></tr>
+<tr><td><b>corretor</b></td><td>só os próprios clientes/leads/conversas</td><td>cotar, kanban, chat, financeiro próprio, minha página</td></tr>
+<tr><td><b>admin</b> (corretora)</td><td>só a equipe dele (ele + corretores via admin_id)</td><td>tudo do corretor + gerir equipe, billing, workspace</td></tr>
+<tr><td><b>superadmin</b></td><td>tudo</td><td>gestão global, catálogo/import, planos, configurações</td></tr>
+</table>
+<p><b>Login:</b> POST /login → token + dados. Destino: corretor → Meu Trabalho; gestão → Painel.</p>
+
+<h2>3. Menu do CORRETOR</h2>
+
+<h3>3.1 Meu Trabalho — /painel/workspace</h3>
+<p>Painel inicial: cards de atalho (Cotador, Produtos, Leads, Chat) + mini-stats + aviso de trial com contagem regressiva.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /api/dashboard/stats</div>
+
+<h3>3.2 Cotador — /painel/cotacoes</h3>
+<p>Cotação por faixa etária (campos +/-), filtros (modalidade, operadoras, cidade, acomodação, coparticipação, abrangência, MEI). Resultados com logo, preço e detalhe por faixa. Botão "Gerar Proposta" cria lead.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /tabelas-faixas · POST /cotacao (cidade_id) · GET /produtos/cidades · POST /propostas</div>
+
+<h3>3.3 Produtos — /painel/produtos</h3>
+<p>Catálogo: seletor de cidade + busca de operadora + <b>filtros por hospital e por laboratório/clínica</b> (filtra os cards das operadoras que atendem). Modal com abas: <b>Preços</b> (matriz faixa×plano), <b>Planos</b>, <b>Rede</b> (hospitais/labs + <b>planos que atendem cada hospital</b> + filtro), <b>Mais Info</b>.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /produtos/cidades · /produtos/operadoras · /produtos/operadoras/:id/{tabelas,planos,rede,info} · /produtos/tabelas/:id/matriz · /produtos/rede/buscar</div>
+
+<h3>3.4 Comparar — /painel/comparar</h3>
+<p>Cota por cidade/idade e seleciona até 4 planos para comparar lado a lado.</p>
+<div class="endpoints"><b>Endpoints:</b> POST /cotacao</div>
+
+<h3>3.5 Meus Leads / CRM — /painel/crm</h3>
+<p>Kanban de leads (novo → negociação → documentos → ganho → perdido). Cards com ações (abrir, WhatsApp interno, ligar, e-mail, ver proposta, apagar). Filtros: busca, estado (UF do DDD), corretor. Arrastar = muda etapa.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /leads (escopo) · PUT /leads/:id/etapa · DELETE /leads/:id</div>
+
+<h3>3.6 Clientes — /painel/clientes</h3>
+<p>Lista de clientes com busca + filtro de etapa/estado + ações (WhatsApp, abrir ficha).</p>
+<div class="endpoints"><b>Endpoints:</b> GET /leads</div>
+
+<h3>3.7 WhatsApp / Chat — /painel/chat</h3>
+<p>Atendimento WhatsApp: conectar/desconectar (QR) na página, <b>Robô ON/OFF</b>, <b>Finalizar</b> (dispara pesquisa de satisfação), Transferir, Bloquear, Resolver, Excluir, <b>→ Kanban</b>, respostas rápidas (⚡), mídia (foto/vídeo/PDF/áudio). Anexo PDF/imagem do cliente vai pro GED automaticamente.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /api/chat/contacts · /api/chat/:id/messages · POST /api/chat/{send,send-media,:id/finalizar,:id/lead} · PATCH/DELETE /api/chat/:id · /config/bot · /api/whatsapp/{qrcode,status,logout}</div>
+
+<h3>3.8 Financeiro / Extrato — /painel/extrato</h3>
+<p>Extrato e comissões (dados reais): total em vendas, ticket médio, lançamentos, filtro de período.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /vendas (escopo)</div>
+
+<h3>3.9 Minha Página — /painel/minha-lp</h3>
+<p>Landing page pessoal (logo, bio, contatos, cor). Pública em /p/:slug; formulário vira lead.</p>
+<div class="endpoints"><b>Endpoints:</b> GET/PUT /landing-page · POST /lp/:slug/contato</div>
+
+<h3>3.10 Suporte — /painel/suporte</h3>
+<p>FAQ (accordion + busca). Gestor cria/edita perguntas.</p>
+<div class="endpoints"><b>Endpoints:</b> GET/POST/PATCH/DELETE /faq</div>
+
+<h2>4. Menu de GESTÃO (admin / superadmin)</h2>
+
+<h3>4.1 Painel (Gestão) — /painel/gestao</h3>
+<p>Hub: hero, KPIs e cards-módulo (Usuários, Funil, Relatórios, Notificações, Documentos, Financeiro, Conferência, Robô, Integrações).</p>
+
+<h3>4.2 Resumo / Dashboard — /painel/resumo</h3>
+<p>BI com gráficos (Recharts): vendas por mês, leads por etapa.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /api/dashboard/stats · /api/dashboard/charts</div>
+
+<h3>4.3 Vendas — /painel/vendas</h3>
+<p>Lista/mapa de vendas, filtros, editar (modal) e excluir.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /vendas · PATCH/DELETE /vendas/:id</div>
+
+<h3>4.4 Funil de Vendas — /painel/funil-corretores</h3>
+<p>Kanban dos corretores/corretoras (Prospect → Contato → Negociação → Trial → Ativo → Cancelado). Cards com plano, data, nº de corretores, ações. Arrastar = muda etapa.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /corretores · PATCH /corretores/:id (funil)</div>
+
+<h3>4.5 Relatórios — /painel/relatorios</h3>
+<p>BI completo: período, filtro por corretor, KPIs, tabela de disponibilidade (cronômetro: disponível/pausado, leads/h, média 1º contato, % SLA), 4 gráficos, Exportar CSV.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /relatorios/disponibilidade · /leads · /vendas · /corretores</div>
+
+<h3>4.6 Atendimentos (Bot) — /painel/atendimentos-bot</h3>
+<p>Histórico das conversas do robô (widget/site), separado do WhatsApp.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /bot/conversas · /bot/conversas/:chave/mensagens</div>
+
+<h3>4.7 Satisfação — /painel/pesquisas</h3>
+<p>Pesquisas NPS (estrelas): média, distribuição, avaliações + comentário, ranking por corretor.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /pesquisas</div>
+
+<h3>4.8 Corretores — /painel/corretores</h3>
+<p>Cadastro rico (nome, e-mail/login, WhatsApp, papel, senha, cidade, peso %, tipo, pós-venda, supervisor), foto, aprovação de pendentes.</p>
+<div class="endpoints"><b>Endpoints:</b> GET/POST/PATCH/DELETE /corretores · /corretores/:id/{foto,aprovar}</div>
+
+<h3>4.9 Indicações — /painel/indicacoes</h3>
+<p>Indicações reais (do robô) + ranking de quem indicou + recompensa (R$ por indicação que vira venda, definida no Workspace).</p>
+<div class="endpoints"><b>Endpoints:</b> GET /indicacoes · /indicacoes/recompensas</div>
+
+<h3>4.10 Billing (Assinaturas) — /painel/billing</h3>
+<p>Planos de assinatura (CRUD, tipo corretor/corretora) + Mensalidades (status, suspender/reativar).</p>
+<div class="endpoints"><b>Endpoints:</b> GET/POST/PATCH/DELETE /planos-assinatura · /financeiro/mensalidades</div>
+
+<h3>4.11 Workspace — /painel/workspace-empresa</h3>
+<p>Dados da empresa + webhooks por token (captura leads de qualquer site) + snippet do widget + recompensa de indicação.</p>
+<div class="endpoints"><b>Endpoints:</b> GET/PUT /workspace · POST /api/leads/receive · GET /api/leads/whatsapp</div>
+
+<h3>4.12 Respostas Rápidas — /painel/respostas-rapidas</h3>
+<p>Templates de mensagem do chat (atalho, título, texto), usados via ⚡ no chat.</p>
+<div class="endpoints"><b>Endpoints:</b> GET/POST/PATCH/DELETE /respostas-rapidas</div>
+
+<h3>4.13 Conferência & Importação — /painel/conferencia</h3>
+<p>Consolidado do catálogo (status OK/Parcial/Sem dados) + import por abas: Preços (CSV), Planos, Rede Credenciada, Mais Informações, JSON.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /catalogo/conferencia · POST /catalogo/importar/{csv,json,planos,rede,info}</div>
+
+<h3>4.14 Configurações — /painel/configuracoes</h3>
+<p>Tema visual, WhatsApp de notificações (2ª instância via QR), SMTP, importador CSV, botão flutuante.</p>
+<div class="endpoints"><b>Endpoints:</b> GET/PUT /config/:chave · /api/whatsapp/* (canal=notif)</div>
+
+<h3>4.15 Notificações — /painel/notificacoes</h3>
+<p>Envio de avisos aos corretores (sino + WhatsApp).</p>
+<div class="endpoints"><b>Endpoints:</b> GET/POST /notificacoes</div>
+
+<h3>4.16 Catálogo de Documentos — /painel/documentos</h3>
+<p>Tipos de documento exigidos dos clientes (base das pendências).</p>
+<div class="endpoints"><b>Endpoints:</b> GET/POST/DELETE /tipos-documento</div>
+
+<h3>4.17 Pendências — /painel/pendentes</h3>
+<p>Documentos obrigatórios faltando por cliente, filtro de cidade/estado.</p>
+<div class="endpoints"><b>Endpoints:</b> GET /pendencias</div>
+
+<h3>4.18 LGPD — /painel/lgpd</h3>
+<p>Política de privacidade + consentimento de cookies.</p>
+
+<h2>5. Funcionalidades transversais</h2>
+
+<h3>5.1 Robô de atendimento (sem IA)</h3>
+<p>Fluxo fixo: nome → cidade → idades → modalidade → <b>cotação real</b> (3 melhores) → WhatsApp → <b>indicação</b>. Ao final: cria lead no Kanban (por peso), gera <b>proposta + PDF</b>, envia link da página + PDF; no WhatsApp envia o PDF como anexo. Roda no <b>widget</b> (qualquer site + landing) e no <b>WhatsApp</b>.</p>
+<div class="endpoints"><b>Endpoints:</b> POST /bot/iniciar · /bot/mensagem · webhook /webhook/evolution</div>
+
+<h3>5.2 Proposta + Assinatura Digital — /proposta/:id (pública)</h3>
+<p>Página personalizada com logo/dados da corretora (Workspace + Landing), opções de plano, Baixar PDF (pdfkit) e <b>assinatura digital</b> (nome + CPF + aceite). Ao assinar, notifica as 2 partes (corretor sistema+WhatsApp; cliente WhatsApp).</p>
+<div class="endpoints"><b>Endpoints:</b> GET /propostas/:id · /propostas/:id/pdf · POST /propostas/:id/aprovar</div>
+
+<h3>5.3 WhatsApp — 2 instâncias</h3>
+<p>Chat (cliente) na página do Chat; Notificações (sistema) em Configurações (canal=notif). Se só uma conectada, ela faz as duas funções. Histórico sincroniza ao conectar; conversa nova vira lead; mídia recebida/enviada.</p>
+
+<h3>5.4 Notificações (sistema + WhatsApp)</h3>
+<p>Disparadas em: lead novo, proposta assinada, documentos pendentes. Sino + WhatsApp do corretor.</p>
+
+<h3>5.5 Distribuição de leads por peso</h3>
+<p>Lead de corretora (admin) distribuído entre a equipe por peso % (corretorPorPeso/donoDoLead).</p>
+
+<h2>6. Modelos de dados (principais)</h2>
+<p><b>Catálogo:</b> operadoras, planos, tabelas_preco, precos, faixas_etarias, cidades, hospitais, laboratorios, plano_hospitais, operadoras_info.</p>
+<p><b>CRM:</b> lead, venda, proposta (dados_json com cotação + assinatura), documento_cliente, mensalidade_cliente.</p>
+<p><b>Usuários/Equipe:</b> corretor (role, admin_id, peso, status, funil, cidade, tipo), workspace (empresa + token + recompensa_indicacao), plano_assinatura, landing_page.</p>
+<p><b>Atendimento:</b> whatsapp_chat, whatsapp_message (mídia), bot_sessao, bot_mensagem, resposta_rapida, pesquisa_satisfacao, ponto_atendimento (cronômetro), notificacao, faq, tipo_documento, app_config.</p>
+
+<h2>7. Deploy</h2>
+<table>
+<tr><th>Script</th><th>O que faz</th></tr>
+<tr><td><code>DEPLOY-RBAC.bat</code></td><td>envia server.js/schema/pdfProposta, npm install (+pdfkit), prisma db push + generate, reinicia crm-api (backup antes)</td></tr>
+<tr><td><code>DEPLOY-FRONTEND.bat</code></td><td>vite build na VPS, publica em /var/www/html/seguros (backup antes)</td></tr>
+<tr><td><code>IMPORT-CATALOGO.bat</code></td><td>re-importa o catálogo do Supabase (somente leitura lá; backup do catálogo antes)</td></tr>
+</table>
+<p>Ordem: <b>RBAC → FRONTEND</b>. O DEPLOY-RBAC valida a saúde (/api/whatsapp/status HTTP 200) ao final.</p>
+
+<h2>8. Integrações</h2>
+<ul>
+<li>Evolution API (WhatsApp) — chat + notificações</li>
+<li>Webhook de leads por token — Elementor / CF7 / WordPress / HTML</li>
+<li>Widget embutível — qualquer site (widget.js com data-owner)</li>
+<li>Supabase (cotador-tabelas) — fonte do catálogo (importação)</li>
+</ul>
+
+<p style="margin-top:40px; color:#94a3b8; font-size:12px; text-align:center;">Documento gerado a partir do código-fonte do CRM Saúde.</p>
+
+</body>
+</html>

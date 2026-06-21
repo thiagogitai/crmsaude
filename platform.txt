@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B386A">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <title>Plataforma | CRM Saúde</title>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <link rel="stylesheet" href="/assets/css/tokens.css?v=7">
+    <link rel="stylesheet" href="/assets/css/components.css?v=2">
+    <link rel="stylesheet" href="/assets/css/layout.css?v=2">
+    <link rel="stylesheet" href="/assets/css/sidebar.css?v=1">
+    <link rel="stylesheet" href="/assets/css/pages/platform.css?v=2">
+    <link rel="stylesheet" href="/assets/css/pages/admin.css?v=2">
+    <link rel="stylesheet" href="/assets/css/pages/testes.css?v=3">
+    <script src="https://unpkg.com/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+    <script src="/progress-overlay.js"></script>
+    <script src="/nav-prefetch.js"></script>
+    <script src="/tenant-branding.js"></script>
+    <!-- Sentry Browser SDK v8 (dormente até DSN ser configurada em /assets/js/sentry-init.js). -->
+    <script src="https://browser.sentry-cdn.com/8.42.0/bundle.tracing.replay.min.js" crossorigin="anonymous"></script>
+    <script src="/assets/js/sentry-init.js?v=1"></script>
+</head>
+<body>
+
+    <div class="loading-overlay hidden" id="loadingOverlay" style="display:none"></div>
+
+    <!-- Auth overlay (hidden – no transition spinner) -->
+    <div class="auth-overlay hidden" id="authOverlay" style="display:none"></div>
+
+    <!-- Sidebar — navegação da plataforma -->
+    <aside class="crm-sidebar" id="crmSidebar">
+        <div class="sb-brand">
+            <div class="sb-brand-logo" id="headerLogoArea"><span id="headerLogoPlaceholder" style="color:#fff;font-weight:800;font-size:15px;">CRM</span></div>
+            <div><div class="sb-brand-text" id="crmTitle">CRM<span>Saúde</span></div><div class="sb-brand-badge" id="headerRoleBadge">Plataforma</div></div>
+        </div>
+        <div class="sb-user-block" id="sbUserBlock">
+            <a href="/corretor-perfil" class="sb-user-link" title="Meu perfil">
+                <div class="sb-user-avatar" id="sbUserAvatar">
+                    <img id="sbUserAvatarImg" style="display:none" alt="">
+                    <span class="avatar-initial" id="sbUserInitial">?</span>
+                </div>
+                <div class="sb-user-info">
+                    <span class="sb-user-name" id="sbUserName">Carregando...</span>
+                    <span class="sb-user-role">Super Admin</span>
+                </div>
+            </a>
+        </div>
+        <nav class="sb-nav">
+            <div class="sb-nav-group">
+                <div class="sb-nav-group-label">Plataforma</div>
+                <a href="#" class="sb-link active" data-tab="dashboard" onclick="switchTab('dashboard');return false;" title="Dashboard"><i data-lucide="bar-chart-3" class="lucide"></i><span class="sb-link-label">Dashboard</span></a>
+                <a href="#" class="sb-link" data-tab="solicitacoes" onclick="switchTab('solicitacoes');return false;" title="Solicitações de trial"><i data-lucide="inbox" class="lucide"></i><span class="sb-link-label">Solicitações <span id="solicBadge" class="sb-badge" style="display:none;background:#DC2626;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px;">0</span></span></a>
+                <a href="#" class="sb-link" data-tab="corretoras" onclick="switchTab('corretoras');return false;" title="Corretoras"><i data-lucide="building-2" class="lucide"></i><span class="sb-link-label">Corretoras</span></a>
+                <a href="#" class="sb-link" data-tab="corretores" onclick="switchTab('corretores');return false;" title="Corretores"><i data-lucide="users" class="lucide"></i><span class="sb-link-label">Corretores</span></a>
+                <a href="#" class="sb-link" data-tab="monitoramento" onclick="switchTab('monitoramento');return false;" title="Monitoramento"><i data-lucide="activity" class="lucide"></i><span class="sb-link-label">Monitoramento</span></a>
+                <a href="#" class="sb-link" data-tab="config" onclick="switchTab('config');return false;" title="Configurações"><i data-lucide="settings" class="lucide"></i><span class="sb-link-label">Configurações</span></a>
+                <a href="#" class="sb-link" data-tab="suporte" onclick="switchTab('suporte');return false;" title="Suporte"><i data-lucide="headphones" class="lucide"></i><span class="sb-link-label">Suporte</span></a>
+                <a href="#" class="sb-link" data-tab="testes" onclick="switchTab('testes');return false;" title="Checklist de Testes"><i data-lucide="clipboard-check" class="lucide"></i><span class="sb-link-label">Testes</span></a>
+                <a href="#" class="sb-link" data-tab="painel-fort" onclick="switchTab('painel-fort');return false;" title="Integração Painel Fort"><i data-lucide="plug" class="lucide"></i><span class="sb-link-label">Painel Fort</span></a>
+                <a href="/conferencia" class="sb-link" data-page="conferencia" title="Conferência Supabase × JSON"><i data-lucide="shield-check" class="lucide"></i><span class="sb-link-label">Conferência</span></a>
+            </div>
+            <div class="sb-nav-group">
+                <div class="sb-nav-group-label">CRM</div>
+                <a href="/corretor-crm" class="sb-link" data-page="crm" title="CRM"><i data-lucide="layout-dashboard" class="lucide"></i><span class="sb-link-label">CRM</span></a>
+                <a href="/painel" class="sb-link" data-page="admin" title="Admin Corretora"><i data-lucide="shield" class="lucide"></i><span class="sb-link-label">Admin</span></a>
+            </div>
+            <div class="sb-nav-group" id="sbGroupPosVenda">
+                <div class="sb-nav-group-label">Pós-Venda</div>
+                <a href="/clientes" class="sb-link" data-page="clientes" id="sbClientesLink" title="Clientes" style="display:none">
+                    <i data-lucide="users" class="lucide"></i>
+                    <span class="sb-link-label">Clientes</span>
+                </a>
+            </div>
+        </nav>
+        <div class="sb-footer">
+            <a href="/suporte" class="sb-link" data-page="suporte" title="Suporte"><i data-lucide="life-buoy" class="lucide"></i><span class="sb-link-label">Suporte</span></a>
+            <button class="sb-link" onclick="doLogout()" title="Sair"><i data-lucide="log-out" class="lucide"></i><span class="sb-link-label">Sair</span></button>
+        </div>
+        <button class="sb-edge-toggle" onclick="toggleSidebar()" title="Colapsar menu" id="sbCollapseBtn" aria-label="Colapsar menu"><i data-lucide="chevron-left" class="lucide"></i></button>
+    </aside>
+    <button class="sb-hamburger" id="sbHamburger" onclick="toggleMobileSidebar()"><i data-lucide="menu" class="lucide"></i></button>
+    <div class="sb-mobile-backdrop" id="sbBackdrop" onclick="toggleMobileSidebar()"></div>
+
+    <div class="crm-app-wrap" id="crmAppWrap">
+    <div class="main" id="appMain" style="display:none;">
+
+        <!-- ═══════════ TAB: DASHBOARD ═══════════ -->
+        <div class="tab-content active" id="tab-dashboard">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                <div>
+                    <h2 style="margin:0;font-size:18px;">Painel da Plataforma</h2>
+                    <p style="margin:2px 0 0;font-size:12px;color:var(--text-muted);">Visão geral em tempo real de todas as corretoras, serviços e atividades.</p>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                    <span id="dashLastUpdate" style="font-size:10px;color:var(--text-muted);"></span>
+                    <button onclick="loadDashboard()" class="btn btn-sm" style="font-size:11px;padding:5px 12px;display:flex;align-items:center;gap:4px;" title="Atualizar dados"><i data-lucide="refresh-cw" class="lucide" style="width:12px;height:12px;"></i> Atualizar</button>
+                </div>
+            </div>
+
+            <!-- ROW 1: 6 KPIs -->
+            <div class="plat-kpi-grid plat-kpi-grid-6">
+                <div class="plat-kpi">
+                    <div class="plat-kpi-icon blue"><i data-lucide="building-2" class="lucide"></i></div>
+                    <div class="plat-kpi-info">
+                        <div class="plat-kpi-val" id="kpiCorretoras">—</div>
+                        <div class="plat-kpi-lbl">Corretoras</div>
+                    </div>
+                </div>
+                <div class="plat-kpi">
+                    <div class="plat-kpi-icon green"><i data-lucide="users" class="lucide"></i></div>
+                    <div class="plat-kpi-info">
+                        <div class="plat-kpi-val" id="kpiCorretores">—</div>
+                        <div class="plat-kpi-lbl">Corretores Ativos</div>
+                    </div>
+                </div>
+                <div class="plat-kpi">
+                    <div class="plat-kpi-icon orange"><i data-lucide="user-plus" class="lucide"></i></div>
+                    <div class="plat-kpi-info">
+                        <div class="plat-kpi-val" id="kpiLeadsMes">—</div>
+                        <div class="plat-kpi-lbl">Leads no Mês</div>
+                    </div>
+                </div>
+                <div class="plat-kpi">
+                    <div class="plat-kpi-icon purple"><i data-lucide="zap" class="lucide"></i></div>
+                    <div class="plat-kpi-info">
+                        <div class="plat-kpi-val" id="kpiAutomacoes">—</div>
+                        <div class="plat-kpi-lbl">Automações Ativas</div>
+                    </div>
+                </div>
+                <div class="plat-kpi">
+                    <div class="plat-kpi-icon" style="background:rgba(16,185,129,0.1);color:#059669;"><i data-lucide="dollar-sign" class="lucide"></i></div>
+                    <div class="plat-kpi-info">
+                        <div class="plat-kpi-val" id="kpiMRR">—</div>
+                        <div class="plat-kpi-lbl">MRR Estimado</div>
+                    </div>
+                </div>
+                <div class="plat-kpi">
+                    <div class="plat-kpi-icon red"><i data-lucide="alert-triangle" class="lucide"></i></div>
+                    <div class="plat-kpi-info">
+                        <div class="plat-kpi-val" id="kpiAlertas">—</div>
+                        <div class="plat-kpi-lbl">Alertas Pendentes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 2: Saúde dos serviços inline -->
+            <div class="plat-health-inline" id="dashHealthBar">
+                <div class="plat-health-inline-title"><i data-lucide="activity" class="lucide" style="width:14px;height:14px;"></i> Serviços</div>
+                <div class="plat-health-inline-item" id="dashHealthFirestore"><span class="plat-health-dot unknown"></span> Firestore</div>
+                <div class="plat-health-inline-item" id="dashHealthWhatsapp"><span class="plat-health-dot unknown"></span> WhatsApp</div>
+                <div class="plat-health-inline-item" id="dashHealthEmail"><span class="plat-health-dot unknown"></span> Email</div>
+                <div style="margin-left:auto;font-size:10px;color:var(--text-muted);" id="dashHealthTime"></div>
+            </div>
+
+            <!-- ROW 2.5: Sincronização Supabase (manual) -->
+            <div class="plat-chart-card" id="syncSupabaseCard" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--border);">
+                <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:240px;">
+                    <div style="width:40px;height:40px;border-radius:10px;background:rgba(37,99,235,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i data-lucide="database" class="lucide" style="width:20px;height:20px;color:#2563EB;"></i>
+                    </div>
+                    <div style="min-width:0;">
+                        <div style="font-weight:700;font-size:13px;color:var(--text-primary);">Sincronizar Supabase agora</div>
+                        <div id="syncStatusLabel" style="font-size:11px;color:var(--text-muted);margin-top:2px;">Carregando status…</div>
+                    </div>
+                </div>
+                <div id="syncProgressBox" style="display:none;flex:1;min-width:200px;">
+                    <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-muted);margin-bottom:4px;">
+                        <span id="syncProgressText">Preparando…</span>
+                        <span id="syncProgressTime" style="margin-left:auto;font-variant-numeric:tabular-nums;"></span>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.08);height:6px;border-radius:99px;overflow:hidden;">
+                        <div id="syncProgressBar" style="height:100%;width:0%;background:linear-gradient(90deg,#2563EB,#10B981);transition:width 0.4s ease;"></div>
+                    </div>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                    <a id="syncGithubLink" href="#" target="_blank" rel="noopener" style="display:none;font-size:11px;color:#2563EB;text-decoration:none;padding:6px 10px;border:1px solid var(--border);border-radius:6px;">
+                        <i data-lucide="external-link" class="lucide" style="width:11px;height:11px;vertical-align:middle;"></i> Ver no GitHub
+                    </a>
+                    <button id="btnAtualizarFiltro" onclick="atualizarDadosFiltro()" title="Limpa o cache local do filtro de produtos e força recarregar JSON da CDN" style="font-size:12px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;background:transparent;color:#2563EB;border:1px solid #2563EB;border-radius:6px;cursor:pointer;font-weight:600;">
+                        <i data-lucide="refresh-ccw" class="lucide" style="width:14px;height:14px;"></i> Atualizar dados do filtro
+                    </button>
+                    <button id="btnSyncSupabase" onclick="triggerSyncManual()" class="btn-primary" style="font-size:12px;padding:8px 16px;display:inline-flex;align-items:center;gap:6px;">
+                        <i data-lucide="refresh-cw" class="lucide" style="width:14px;height:14px;"></i> Sincronizar agora
+                    </button>
+                </div>
+            </div>
+
+            <!-- ROW 3: Gráfico + Distribuição por plano -->
+            <div class="plat-dash-grid">
+                <div class="plat-chart-card">
+                    <h3><i data-lucide="trending-up" class="lucide icon-sm"></i> Leads — Últimas 8 Semanas</h3>
+                    <div class="plat-chart plat-chart-8" id="chartLeads"></div>
+                </div>
+                <div class="plat-chart-card">
+                    <h3><i data-lucide="pie-chart" class="lucide icon-sm"></i> Corretoras por Plano</h3>
+                    <div id="planDistribution" style="display:flex;flex-direction:column;gap:6px;padding:4px 0;"></div>
+                </div>
+            </div>
+
+            <!-- ROW 4: Corretoras resumo + Trials/Pendentes -->
+            <div class="plat-dash-grid">
+                <div class="plat-chart-card">
+                    <h3><i data-lucide="building-2" class="lucide icon-sm"></i> Corretoras — Resumo Rápido</h3>
+                    <div id="dashTenantsTable" style="overflow-x:auto;">
+                        <div class="empty-state"><p>Carregando...</p></div>
+                    </div>
+                </div>
+                <div class="plat-chart-card">
+                    <h3><i data-lucide="clock" class="lucide icon-sm"></i> Últimas Atividades</h3>
+                    <div id="activityList">
+                        <div class="empty-state"><p>Carregando...</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 5: Alertas recentes + Crons -->
+            <div class="plat-dash-grid">
+                <div class="plat-chart-card">
+                    <h3 style="display:flex;align-items:center;gap:6px;"><i data-lucide="alert-triangle" class="lucide icon-sm"></i> Alertas Recentes <span id="dashAlertCount" style="background:var(--danger);color:#fff;font-size:9px;padding:1px 6px;border-radius:8px;font-weight:700;"></span></h3>
+                    <div id="dashAlertsList" style="max-height:240px;overflow-y:auto;">
+                        <div class="empty-state"><p>Carregando...</p></div>
+                    </div>
+                </div>
+                <div class="plat-chart-card">
+                    <h3><i data-lucide="timer" class="lucide icon-sm"></i> Últimos Crons</h3>
+                    <div id="dashCronsList" style="max-height:240px;overflow-y:auto;">
+                        <div class="empty-state"><p>Carregando...</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════ TAB: SOLICITAÇÕES DE TRIAL ═══════════ -->
+        <div class="tab-content" id="tab-solicitacoes">
+            <div class="config-card">
+                <h2><i data-lucide="inbox" class="lucide icon-md"></i> Solicitações de Teste Grátis</h2>
+                <p class="subtitle">Cadastros pendentes de aprovação manual. Antes de aprovar, ligue ou zape o cliente para qualificar. Após aprovar, o cliente recebe email com link para definir senha e o tenant é criado automaticamente em modo trial (5 dias).</p>
+
+                <div class="plat-toolbar">
+                    <select id="solicFiltroStatus" onchange="loadSolicitacoes()" style="padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);min-width:160px;">
+                        <option value="pendente" selected>Pendentes</option>
+                        <option value="aprovada">Aprovadas</option>
+                        <option value="rejeitada">Rejeitadas</option>
+                        <option value="">Todas</option>
+                    </select>
+                    <button class="btn-add" onclick="loadSolicitacoes()" style="background:var(--bg-input);color:var(--text-primary);border:2px solid var(--border);"><i data-lucide="refresh-cw" class="lucide" style="width:14px;height:14px"></i> Atualizar</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="plat-table" id="solicTable">
+                        <thead>
+                            <tr>
+                                <th>Quando</th>
+                                <th>Solicitante</th>
+                                <th>Corretora</th>
+                                <th>Contato</th>
+                                <th>Origem</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="solicBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="solicEmpty" style="display:none;">
+                    <i data-lucide="inbox" class="lucide icon-empty"></i>
+                    <h3>Nenhuma solicitação</h3>
+                    <p>Quando alguém pedir teste grátis pelo site, ela aparece aqui.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════ TAB: CORRETORAS ═══════════ -->
+        <div class="tab-content" id="tab-corretoras">
+            <div class="config-card">
+                <h2><i data-lucide="building-2" class="lucide icon-md"></i> Corretoras</h2>
+                <p class="subtitle">Empresas (tenants) cadastradas na plataforma. Para gerenciar corretores dentro de cada empresa, acesse <strong>Admin</strong> no menu.</p>
+
+                <div class="plat-toolbar">
+                    <input type="text" class="plat-search" id="searchCorretoras" placeholder="Buscar corretora..." oninput="filterCorretoras()">
+                    <button class="btn-add" onclick="openNovaCorretora()"><i data-lucide="plus" class="lucide" style="width:14px;height:14px"></i> Nova Corretora</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="plat-table" id="corretorasTable">
+                        <thead>
+                            <tr>
+                                <th>Corretora</th>
+                                <th>Plano</th>
+                                <th>Corretores</th>
+                                <th>Leads</th>
+                                <th>Status</th>
+                                <th>Último Acesso</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corretorasBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="corretorasEmpty" style="display:none;">
+                    <i data-lucide="building-2" class="lucide icon-empty"></i>
+                    <h3>Nenhuma corretora encontrada</h3>
+                    <p>Cadastre a primeira corretora para começar.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════ TAB: CORRETORES (todos da plataforma) ═══════════ -->
+        <div class="tab-content" id="tab-corretores">
+            <div class="config-card">
+                <h2><i data-lucide="users" class="lucide icon-md"></i> Corretores da Plataforma</h2>
+                <p class="subtitle">Todos os corretores cadastrados em todas as corretoras. Use os filtros para localizar rapidamente.</p>
+
+                <div class="plat-toolbar">
+                    <input type="text" class="plat-search" id="searchCorretores" placeholder="Buscar por nome, email ou WhatsApp..." oninput="filterAllCorretores()">
+                    <select id="filterCorretoraTenant" onchange="filterAllCorretores()" style="padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);min-width:160px;">
+                        <option value="">Todas as corretoras</option>
+                    </select>
+                    <select id="filterCorretorStatus" onchange="filterAllCorretores()" style="padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);min-width:120px;">
+                        <option value="">Todos os status</option>
+                        <option value="ativo">Ativos</option>
+                        <option value="inativo">Inativos</option>
+                        <option value="pendente">Pendentes</option>
+                    </select>
+                    <select id="filterCorretorTipo" onchange="filterAllCorretores()" style="padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);min-width:120px;">
+                        <option value="">Todos os tipos</option>
+                        <option value="admin">Administrador</option>
+                        <option value="corretor">Corretor</option>
+                        <option value="supervisor">Supervisor</option>
+                        <option value="atendente">Pós-Venda</option>
+                        <option value="avulso">Avulso</option>
+                    </select>
+                </div>
+
+                <div class="plat-corretores-summary" id="corretoresSummary"></div>
+
+                <div class="table-wrapper">
+                    <table class="plat-table" id="corretoresGlobalTable">
+                        <thead>
+                            <tr>
+                                <th>Corretor</th>
+                                <th>Corretora</th>
+                                <th>Tipo</th>
+                                <th>WhatsApp</th>
+                                <th>Cidade</th>
+                                <th>%</th>
+                                <th>Leads</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corretoresGlobalBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="corretoresGlobalEmpty" style="display:none;">
+                    <i data-lucide="users" class="lucide icon-empty"></i>
+                    <h3>Nenhum corretor encontrado</h3>
+                    <p>Nenhum corretor corresponde aos filtros selecionados.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════ TAB: MONITORAMENTO ═══════════ -->
+        <div class="tab-content" id="tab-monitoramento">
+            <!-- Health Check -->
+            <div class="config-card">
+                <h2><i data-lucide="activity" class="lucide icon-md"></i> Saúde dos Serviços</h2>
+                <p class="subtitle">Status em tempo real dos serviços integrados. Atualizado automaticamente a cada 30 segundos.</p>
+                <div class="plat-health-grid" id="healthGrid">
+                    <div class="plat-health-item">
+                        <div class="plat-health-dot unknown" id="healthDotFirestore"></div>
+                        <div>
+                            <div class="plat-health-name">Firestore</div>
+                            <div class="plat-health-status" id="healthStatusFirestore">Verificando...</div>
+                        </div>
+                    </div>
+                    <div class="plat-health-item">
+                        <div class="plat-health-dot unknown" id="healthDotWhatsapp"></div>
+                        <div>
+                            <div class="plat-health-name">WhatsApp</div>
+                            <div class="plat-health-status" id="healthStatusWhatsapp">Verificando...</div>
+                        </div>
+                    </div>
+                    <div class="plat-health-item">
+                        <div class="plat-health-dot unknown" id="healthDotEmail"></div>
+                        <div>
+                            <div class="plat-health-name">Email (Resend)</div>
+                            <div class="plat-health-status" id="healthStatusEmail">Verificando...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alertas -->
+            <div class="config-card">
+                <h2><i data-lucide="alert-triangle" class="lucide icon-md"></i> Central de Alertas</h2>
+                <p class="subtitle">Alertas do sistema (Firestore, WhatsApp, Email). Marque como resolvido após corrigir. <strong>Erro de índice?</strong> Clique no link do erro para criar no Firebase Console; depois use "Resolver todos".</p>
+                <div style="margin-bottom:12px;">
+                    <button type="button" class="btn-add" onclick="resolverTodosAlertas()" id="btnResolverTodosAlertas" style="display:none;"><i data-lucide="check-circle" class="lucide" style="width:14px;height:14px"></i> Resolver todos</button>
+                </div>
+                <div id="alertasLista" style="display:flex;flex-direction:column;gap:10px;"></div>
+                <div id="alertasEmpty" style="display:none;padding:24px;text-align:center;color:var(--text-muted);font-size:14px;">
+                    <i data-lucide="check-circle" class="lucide" style="width:48px;height:48px;margin:0 auto 12px;display:block;color:var(--success);"></i>
+                    Nenhum alerta pendente.
+                </div>
+            </div>
+
+            <!-- Cron Logs -->
+            <div class="config-card">
+                <h2><i data-lucide="timer" class="lucide icon-md"></i> Log de Execução dos Crons</h2>
+                <p class="subtitle">Últimas execuções dos jobs automáticos (automações, follow-ups, health check).</p>
+                <div id="cronLogsList">
+                    <div class="empty-state"><p>Carregando...</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════ TAB: CONFIGURAÇÕES ═══════════ -->
+        <div class="tab-content" id="tab-config">
+            <div class="welcome-card">
+                <h2>Configurações Globais da Plataforma</h2>
+                <p>Integrações que se aplicam a todas as corretoras como padrão. Cada corretora pode ter suas próprias configurações em <a href="/painel" style="color:var(--primary);font-weight:600;">Admin → Configurações</a>.</p>
+            </div>
+
+            <!-- WhatsApp Evolution -->
+            <div class="config-card">
+                <h2><i data-lucide="message-circle" class="lucide icon-md"></i> WhatsApp — Evolution API (Global)</h2>
+                <p class="subtitle">Configuração padrão da Evolution API. Corretoras podem ter instância própria configurada no workspace.</p>
+                <div id="platEvoStatus" style="margin-bottom:14px;"></div>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2;">
+                        <label>URL da API Evolution</label>
+                        <input type="url" id="platEvoUrl" placeholder="https://api.evolution.exemplo.com">
+                    </div>
+                    <div class="form-group" style="flex:2;">
+                        <label>API Key Global</label>
+                        <input type="password" id="platEvoKey" placeholder="Chave secreta da API">
+                    </div>
+                    <div class="form-group" style="flex:1.5;">
+                        <label>Nome da Instância</label>
+                        <input type="text" id="platEvoInst" placeholder="Ex: fp-admin">
+                    </div>
+                    <div class="form-group" style="flex:2;">
+                        <label>Webhook Secret</label>
+                        <input type="password" id="platEvoSecret" placeholder="Senha para validar o webhook">
+                    </div>
+                    <button class="btn-add" onclick="platSaveEvo()" style="background:#25D366;white-space:nowrap;"><i data-lucide="save" class="lucide" style="width:14px;height:14px"></i> Salvar</button>
+                </div>
+            </div>
+
+            <!-- Telefonia Twilio -->
+            <div class="config-card">
+                <h2><i data-lucide="phone" class="lucide icon-md"></i> Telefonia — Twilio (Global)</h2>
+                <p class="subtitle">Credenciais padrão do Twilio. Corretoras podem ter credenciais próprias configuradas no workspace.</p>
+                <div id="platPhoneStatus" style="margin-bottom:14px;"></div>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2;">
+                        <label>Account SID</label>
+                        <input type="text" id="platTwilioSid" placeholder="AC..." style="font-family:monospace;">
+                    </div>
+                    <div class="form-group" style="flex:2;">
+                        <label>Auth Token</label>
+                        <input type="password" id="platTwilioAuth" placeholder="Token de autenticação">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2;">
+                        <label>API Key SID</label>
+                        <input type="text" id="platTwilioApiKey" placeholder="SK..." style="font-family:monospace;">
+                    </div>
+                    <div class="form-group" style="flex:2;">
+                        <label>API Key Secret</label>
+                        <input type="password" id="platTwilioApiSecret" placeholder="Chave secreta da API Key">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2;">
+                        <label>TwiML App SID</label>
+                        <input type="text" id="platTwilioAppSid" placeholder="AP..." style="font-family:monospace;">
+                    </div>
+                    <div class="form-group" style="flex:1.5;">
+                        <label>Número Twilio (E.164)</label>
+                        <input type="tel" id="platTwilioPhone" placeholder="+5511..." maxlength="20">
+                    </div>
+                    <button class="btn-add" onclick="platSavePhone()" style="background:#0B386A;white-space:nowrap;"><i data-lucide="save" class="lucide" style="width:14px;height:14px"></i> Salvar Twilio</button>
+                </div>
+            </div>
+
+            <!-- Email Resend -->
+            <div class="config-card">
+                <h2><i data-lucide="mail" class="lucide icon-md"></i> Email — Resend (Global)</h2>
+                <p class="subtitle">Domínio de email padrão da plataforma. Corretoras configuram domínio próprio no workspace.</p>
+                <div id="platEmailStatus" style="margin-bottom:14px;"></div>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2;">
+                        <label>Domínio de Email Padrão</label>
+                        <input type="text" id="platEmailDomain" placeholder="Ex: agenciafort.com.br">
+                    </div>
+                    <button class="btn-add" onclick="platSaveEmail()" style="background:#6366F1;white-space:nowrap;"><i data-lucide="save" class="lucide" style="width:14px;height:14px"></i> Salvar Domínio</button>
+                </div>
+            </div>
+
+            <!-- Admins -->
+            <div class="config-card">
+                <h2><i data-lucide="lock" class="lucide icon-md"></i> Super Admins</h2>
+                <p class="subtitle">Emails com acesso ao painel da plataforma (super admin).</p>
+                <div id="platAdminsLista"></div>
+                <div class="form-row" style="margin-top: 12px;">
+                    <div class="form-group">
+                        <label>Adicionar email super admin</label>
+                        <input type="email" id="platAdminEmail" placeholder="novo-admin@email.com">
+                    </div>
+                    <button class="btn-add" onclick="platAddAdmin()" style="background: var(--secondary);">+ Adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════ TAB: SUPORTE ═══════════ -->
+        <div class="tab-content" id="tab-suporte">
+            <div class="welcome-card">
+                <h2>Central de Suporte</h2>
+                <p>Gerencie tickets de suporte das corretoras. Futuramente os admins de corretora poderão abrir tickets diretamente pelo painel.</p>
+            </div>
+
+            <div class="config-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+                    <h2 style="margin:0;"><i data-lucide="ticket" class="lucide icon-md"></i> Tickets</h2>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                        <select id="suporteStatusFilter" onchange="loadTickets()" style="padding:8px 12px;border:2px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);">
+                            <option value="aberto">Abertos</option>
+                            <option value="em_andamento">Em andamento</option>
+                            <option value="resolvido">Resolvidos</option>
+                            <option value="todos">Todos</option>
+                        </select>
+                        <button class="btn-add" onclick="openNovoTicket()"><i data-lucide="plus" class="lucide" style="width:14px;height:14px"></i> Novo Ticket</button>
+                    </div>
+                </div>
+                <div id="ticketsList" style="display:flex;flex-direction:column;gap:10px;">
+                    <p style="color:var(--text-muted);text-align:center;padding:30px;">Carregando...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════ TAB: TESTES ═══════════ -->
+        <div class="tab-content" id="tab-testes">
+            <div class="welcome-card">
+                <h2><i data-lucide="clipboard-check" class="lucide icon-md"></i> Central de Testes</h2>
+                <p>Teste cada funcionalidade. Crie tarefas para o testador (QA). O progresso estático salva no navegador; tarefas dinâmicas salvam no Firestore.</p>
+            </div>
+
+            <div id="tstProgressWrap" class="tst-progress-wrap"></div>
+
+            <!-- Tarefas dinâmicas (Firestore) -->
+            <div class="config-card" style="margin-bottom:20px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+                    <h3 style="margin:0;font-size:16px;font-weight:700;color:var(--secondary);"><i data-lucide="list-todo" class="lucide icon-sm"></i> Tarefas de Teste (dinâmicas)</h3>
+                    <button class="btn-add" onclick="window.__tst_addTask()"><i data-lucide="plus" class="lucide" style="width:14px;height:14px"></i> Nova Tarefa</button>
+                </div>
+                <p class="subtitle" style="margin-bottom:14px;">Crie tarefas para o testador (QA). Ele pode marcar como OK ou reportar bugs.</p>
+                <div id="tstDynamicWrap"></div>
+            </div>
+
+            <!-- Checklist estático -->
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                <h3 style="margin:0;font-size:16px;font-weight:700;color:var(--secondary);"><i data-lucide="clipboard-list" class="lucide icon-sm"></i> Checklist do Sistema</h3>
+                <div class="tst-toolbar" style="margin:0;">
+                    <button class="tst-toolbar-btn" onclick="window.__tst_skipAllOptional()"><i data-lucide="fast-forward" class="lucide"></i> Pular opcionais</button>
+                    <button class="tst-toolbar-btn danger" onclick="window.__tst_resetAll()"><i data-lucide="rotate-ccw" class="lucide"></i> Resetar</button>
+                </div>
+            </div>
+
+            <div id="tstPhasesWrap"></div>
+        </div>
+
+        <!-- ═══════════ TAB: PAINEL FORT ═══════════ -->
+        <div class="tab-content" id="tab-painel-fort">
+            <div class="welcome-card">
+                <h2><i data-lucide="plug" class="lucide icon-md"></i> Integração com Painel Fort</h2>
+                <p>Conecte este SaaS ao Painel Fort para controle centralizado de usuários, planos, cobranças e suporte.</p>
+            </div>
+
+            <div id="pf-status-wrap" class="config-card" style="margin-bottom:20px;">
+                <div id="pf-loading" style="text-align:center;padding:30px;color:var(--text-muted);">
+                    <i data-lucide="loader" class="lucide" style="width:24px;height:24px;animation:spin 1s linear infinite;"></i>
+                    <p>Carregando status da integração...</p>
+                </div>
+                <div id="pf-disconnected" style="display:none;">
+                    <h3 style="margin:0 0 16px;font-size:16px;font-weight:700;color:var(--secondary);">Conectar ao Painel Fort</h3>
+                    <div style="display:flex;flex-direction:column;gap:12px;max-width:500px;">
+                        <div>
+                            <label style="font-weight:600;font-size:13px;">Connection Key</label>
+                            <input type="text" id="pf-conn-key" value="crmsaude" style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;margin-top:4px;">
+                        </div>
+                        <div>
+                            <label style="font-weight:600;font-size:13px;">API Token <span style="font-weight:400;color:var(--text-muted);">(mín. 32 chars — deixe vazio para gerar automaticamente)</span></label>
+                            <input type="text" id="pf-api-token" placeholder="Gerado automaticamente se vazio" style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;margin-top:4px;">
+                        </div>
+                        <button id="pf-btn-connect" onclick="pfConnect()" class="btn-add" style="align-self:flex-start;padding:10px 24px;">
+                            <i data-lucide="plug" class="lucide" style="width:14px;height:14px"></i> Conectar
+                        </button>
+                    </div>
+                </div>
+                <div id="pf-connected" style="display:none;">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;"></span>
+                        <h3 style="margin:0;font-size:16px;font-weight:700;color:#22c55e;">Conectado ao Painel Fort</h3>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-size:14px;margin-bottom:20px;">
+                        <div><strong>URL do Painel:</strong> <span id="pf-url">—</span></div>
+                        <div><strong>Conectado em:</strong> <span id="pf-connected-at">—</span></div>
+                        <div><strong>Última sincronização:</strong> <span id="pf-last-sync">—</span></div>
+                        <div><strong>Status:</strong> <span id="pf-status-text">—</span></div>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button onclick="pfSync()" class="btn-add" style="padding:8px 20px;"><i data-lucide="refresh-cw" class="lucide" style="width:14px;height:14px"></i> Sync Rápido</button>
+                        <button onclick="pfFullSync()" class="btn-add" style="padding:8px 20px;background:var(--primary);"><i data-lucide="database" class="lucide" style="width:14px;height:14px"></i> Full Sync</button>
+                        <button onclick="pfDisconnect()" class="btn-add" style="padding:8px 20px;background:#ef4444;"><i data-lucide="unplug" class="lucide" style="width:14px;height:14px"></i> Desconectar</button>
+                    </div>
+                </div>
+                <div id="pf-error" style="display:none;">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ef4444;"></span>
+                        <h3 style="margin:0;font-size:16px;font-weight:700;color:#ef4444;">Erro na Integração</h3>
+                    </div>
+                    <p id="pf-error-msg" style="color:#ef4444;margin-bottom:16px;">—</p>
+                    <button onclick="pfConnect()" class="btn-add" style="padding:8px 20px;"><i data-lucide="refresh-cw" class="lucide" style="width:14px;height:14px"></i> Tentar Novamente</button>
+                </div>
+            </div>
+
+            <!-- Full sync report -->
+            <div id="pf-sync-report" class="config-card" style="display:none;margin-bottom:20px;">
+                <h3 style="margin:0 0 12px;font-size:16px;font-weight:700;color:var(--secondary);"><i data-lucide="file-text" class="lucide icon-sm"></i> Relatório do Último Full Sync</h3>
+                <pre id="pf-sync-report-body" style="background:var(--bg-alt);padding:16px;border-radius:8px;font-size:13px;overflow-x:auto;max-height:400px;"></pre>
+            </div>
+
+            <!-- Webhook logs -->
+            <div class="config-card" style="margin-bottom:20px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <h3 style="margin:0;font-size:16px;font-weight:700;color:var(--secondary);"><i data-lucide="webhook" class="lucide icon-sm"></i> Últimos Webhooks Enviados</h3>
+                    <button onclick="pfLoadWebhookLogs()" class="btn-add" style="padding:6px 14px;font-size:12px;"><i data-lucide="refresh-cw" class="lucide" style="width:12px;height:12px"></i> Atualizar</button>
+                </div>
+                <div id="pf-webhook-logs" style="font-size:13px;color:var(--text-muted);">Clique em "Atualizar" para carregar os logs.</div>
+            </div>
+        </div>
+
+    </div><!-- /main -->
+    </div><!-- /crm-app-wrap -->
+
+    <!-- Modal: Novo Ticket -->
+    <div class="plat-modal-overlay" id="modalNovoTicket">
+        <div class="plat-modal">
+            <div class="plat-modal-header">
+                <h3><i data-lucide="ticket" class="lucide" style="width:18px;height:18px"></i> Novo Ticket de Suporte</h3>
+                <button class="plat-modal-close" onclick="closeNovoTicket()">×</button>
+            </div>
+            <div class="plat-modal-body">
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label>Corretora (Tenant)</label>
+                    <select id="ticketTenantId" style="padding:12px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);width:100%;">
+                        <option value="">Selecione...</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label>Assunto</label>
+                    <input type="text" id="ticketAssunto" placeholder="Ex: Erro ao enviar WhatsApp" style="width:100%;">
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label>Descrição</label>
+                    <textarea id="ticketDescricao" placeholder="Descreva o problema ou solicitação em detalhes..." rows="5" style="width:100%;padding:12px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);resize:vertical;"></textarea>
+                </div>
+            </div>
+            <div class="plat-modal-footer">
+                <button class="btn-add" onclick="closeNovoTicket()" style="background:var(--text-muted);">Cancelar</button>
+                <button class="btn-add" onclick="criarTicket()" id="btnCriarTicket"><i data-lucide="plus" class="lucide" style="width:14px;height:14px"></i> Criar Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Detalhes do Ticket -->
+    <div class="plat-modal-overlay" id="modalTicketDetalhes">
+        <div class="plat-modal" style="max-width:650px;">
+            <div class="plat-modal-header">
+                <h3 id="ticketDetalheTitulo">Detalhes do Ticket</h3>
+                <button class="plat-modal-close" onclick="closeTicketDetalhes()">×</button>
+            </div>
+            <div class="plat-modal-body" id="ticketDetalheBody">
+            </div>
+            <div class="plat-modal-footer" id="ticketDetalheFooter">
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Nova Corretora -->
+    <div class="plat-modal-overlay" id="modalNovaCorretora">
+        <div class="plat-modal">
+            <div class="plat-modal-header">
+                <h3><i data-lucide="building-2" class="lucide" style="width:18px;height:18px"></i> Nova Corretora</h3>
+                <button class="plat-modal-close" onclick="closeNovaCorretora()">×</button>
+            </div>
+            <div class="plat-modal-body">
+                <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.5;">A corretora será criada já ativa e o admin poderá acessar imediatamente.</p>
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label>Nome da Corretora <span style="color:var(--danger)">*</span></label>
+                    <input type="text" id="novaCorretoraNome" placeholder="Ex: Corretora XYZ">
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label>Slug (identificador) <span style="color:var(--danger)">*</span></label>
+                    <input type="text" id="novaCorretoraSlug" placeholder="Ex: minha-corretora" style="font-family:monospace;" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9-]/g,'')">
+                </div>
+                <div style="border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px;background:rgba(59,130,246,0.04);">
+                    <h4 style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:12px;"><i data-lucide="user-plus" class="lucide" style="width:14px;height:14px;vertical-align:-2px;"></i> Admin da Corretora</h4>
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <label>Nome do Admin</label>
+                        <input type="text" id="novaCorretoraAdminNome" placeholder="Nome completo">
+                    </div>
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <label>Email <span style="color:var(--danger)">*</span></label>
+                        <input type="email" id="novaCorretoraAdmin" placeholder="admin@corretora.com">
+                    </div>
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <label>Senha de acesso</label>
+                        <input type="text" id="novaCorretoraAdminSenha" placeholder="Mín. 6 caracteres (ou deixe vazio para gerar)">
+                        <span style="font-size:11px;color:var(--text-muted);">Se vazio, uma senha aleatória será gerada. O admin poderá redefinir pelo "Esqueci minha senha".</span>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>WhatsApp</label>
+                        <input type="tel" id="novaCorretoraAdminWhatsapp" placeholder="5511999999999" maxlength="15">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Plano</label>
+                    <select id="novaCorretoraPlano" style="padding:12px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);">
+                        <option value="starter">Starter — R$127/mês (1 usuário)</option>
+                        <option value="equipe">Equipe — R$227/mês (4 usuários)</option>
+                        <option value="profissional" selected>Profissional — R$397/mês (11 usuários)</option>
+                        <option value="enterprise">Enterprise — Sob consulta</option>
+                    </select>
+                </div>
+            </div>
+            <div class="plat-modal-footer">
+                <button class="btn-add" onclick="closeNovaCorretora()" style="background:var(--text-muted);">Cancelar</button>
+                <button class="btn-add" onclick="criarCorretora()" id="btnCriarCorretora"><i data-lucide="plus" class="lucide" style="width:14px;height:14px"></i> Criar Corretora</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Editar Corretora -->
+    <div class="plat-modal-overlay" id="modalEditarCorretora">
+        <div class="plat-modal">
+            <div class="plat-modal-header">
+                <h3><i data-lucide="pencil" class="lucide" style="width:18px;height:18px"></i> Editar Corretora</h3>
+                <button class="plat-modal-close" onclick="closeEditarCorretora()">×</button>
+            </div>
+            <div class="plat-modal-body">
+                <input type="hidden" id="editCorretoraTid">
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label>Slug (identificador)</label>
+                    <input type="text" id="editCorretoraSlug" readonly style="font-family:monospace;background:var(--bg-light);color:var(--text-muted);cursor:not-allowed;">
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label>Nome da Corretora</label>
+                    <input type="text" id="editCorretoraNome" placeholder="Nome da corretora">
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label>Email do Admin</label>
+                    <input type="email" id="editCorretoraAdmin" placeholder="admin@corretora.com">
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label>Plano</label>
+                    <select id="editCorretoraPlano" style="padding:12px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);width:100%;">
+                        <option value="starter">Starter — R$127/mês</option>
+                        <option value="equipe">Equipe — R$227/mês</option>
+                        <option value="profissional">Profissional — R$397/mês</option>
+                        <option value="enterprise">Enterprise — Sob consulta</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label>Status</label>
+                    <select id="editCorretoraStatus" style="padding:12px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);width:100%;">
+                        <option value="ativo">Ativo</option>
+                        <option value="suspenso">Suspenso</option>
+                        <option value="trial">Trial</option>
+                        <option value="aguardando_pagamento">Aguardando Pagamento</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-top:20px;padding-top:16px;border-top:2px dashed var(--border);">
+                    <label style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                        <i data-lucide="package" class="lucide" style="width:14px;height:14px"></i>
+                        Módulos Premium
+                    </label>
+                    <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">
+                        Liga ou desliga acesso a módulos por corretora. Em <b>Manutenção</b> ou <b>Upgrade</b>, os corretores veem cadeado 🔒 e são redirecionados pra landing.
+                        Mudança propaga em até <b>60 segundos</b>.
+                    </p>
+
+                    <div data-module-block="cotador" style="background:var(--bg-light);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                            <strong style="font-size:13px;">Cotador</strong>
+                            <span class="modulo-status-pill" data-module-pill="cotador" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;"></span>
+                        </div>
+                        <div class="modulo-toggle-group" data-module="cotador" style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button type="button" class="modulo-btn" data-status="active"           style="flex:1;min-width:90px;padding:6px 10px;border:1px solid var(--border);background:#fff;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">Ativo</button>
+                            <button type="button" class="modulo-btn" data-status="maintenance"      style="flex:1;min-width:90px;padding:6px 10px;border:1px solid var(--border);background:#fff;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">Manutenção</button>
+                            <button type="button" class="modulo-btn" data-status="upgrade_required" style="flex:1;min-width:90px;padding:6px 10px;border:1px solid var(--border);background:#fff;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">Upgrade pago</button>
+                        </div>
+                    </div>
+
+                    <div data-module-block="produtos" style="background:var(--bg-light);border:1px solid var(--border);border-radius:10px;padding:12px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                            <strong style="font-size:13px;">Produtos (Catálogo)</strong>
+                            <span class="modulo-status-pill" data-module-pill="produtos" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;"></span>
+                        </div>
+                        <div class="modulo-toggle-group" data-module="produtos" style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button type="button" class="modulo-btn" data-status="active"           style="flex:1;min-width:90px;padding:6px 10px;border:1px solid var(--border);background:#fff;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">Ativo</button>
+                            <button type="button" class="modulo-btn" data-status="maintenance"      style="flex:1;min-width:90px;padding:6px 10px;border:1px solid var(--border);background:#fff;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">Manutenção</button>
+                            <button type="button" class="modulo-btn" data-status="upgrade_required" style="flex:1;min-width:90px;padding:6px 10px;border:1px solid var(--border);background:#fff;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">Upgrade pago</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="plat-modal-footer">
+                <button class="btn-add" onclick="closeEditarCorretora()" style="background:var(--text-muted);">Cancelar</button>
+                <button class="btn-add" onclick="salvarEdicaoCorretora()" id="btnSalvarCorretora"><i data-lucide="save" class="lucide" style="width:14px;height:14px"></i> Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Detalhes do Corretor -->
+    <div class="plat-modal-overlay" id="modalCorretorDetalhes">
+        <div class="plat-modal" style="max-width:600px;">
+            <div class="plat-modal-header">
+                <h3><i data-lucide="user" class="lucide" style="width:18px;height:18px"></i> <span id="corretorDetalheNome">Detalhes do Corretor</span></h3>
+                <button class="plat-modal-close" onclick="closeCorretorDetalhes()">×</button>
+            </div>
+            <div class="plat-modal-body" id="corretorDetalheBody"></div>
+            <div class="plat-modal-footer" id="corretorDetalheFooter"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="/assets/js/core/firebase-init.js?v=2"></script>
+    <script src="/assets/js/core/auth.js?v=4"></script>
+    <script src="/assets/js/feature-flags-client.js?v=1"></script>
+    <script src="/assets/js/core/module-gate.js?v=6"></script>
+    <script src="/assets/js/core/impersonate.js?v=1"></script>
+    <script src="/assets/js/ui/toast.js?v=2"></script>
+    <script src="/assets/js/ui/utils.js?v=2"></script>
+
+    <script>
+        // ═══════════ UTILS ═══════════
+        function toggleSidebar() { var s = document.getElementById('crmSidebar'); s.classList.toggle('collapsed'); localStorage.setItem('crm_sidebar', s.classList.contains('collapsed') ? 'collapsed' : 'expanded'); }
+        function toggleMobileSidebar() { document.getElementById('crmSidebar').classList.toggle('mobile-open'); }
+        function updateSbUserBlock(nome, fotoURL) {
+            var elNome = document.getElementById('sbUserName');
+            var elImg = document.getElementById('sbUserAvatarImg');
+            var elInit = document.getElementById('sbUserInitial');
+            if (elNome) elNome.textContent = (nome || '').split(' ')[0] || 'Admin';
+            if (fotoURL) { if (elImg) { elImg.src = fotoURL; elImg.style.display = ''; } if (elInit) elInit.style.display = 'none'; }
+            else { if (elImg) elImg.style.display = 'none'; if (elInit) { elInit.textContent = (nome || '?').charAt(0).toUpperCase(); elInit.style.display = 'flex'; } }
+        }
+        function doLogout() { if (typeof _clearAuthCache === 'function') _clearAuthCache(); auth.signOut().then(function() { window.location.href = '/acesso'; }); }
+        function escapeHtml(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+        function escapeAttr(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+        (function() { if (localStorage.getItem('crm_sidebar') === 'collapsed') document.getElementById('crmSidebar').classList.add('collapsed'); })();
+
+        window.onerror = function(msg, src, line) { console.error('[Platform]', msg, '@', (src || '').split('/').pop() + ':' + line); return true; };
+        window.addEventListener('unhandledrejection', function(e) { console.warn('[Platform] Promise:', e.reason?.message || e.reason); e.preventDefault(); });
+
+        // ═══════════ TABS ═══════════
+        var validTabs = ['dashboard','solicitacoes','corretoras','corretores','monitoramento','config','suporte','testes','painel-fort'];
+        function switchTab(name) {
+            if (validTabs.indexOf(name) === -1) name = 'dashboard';
+            document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+            document.querySelectorAll('.sb-link[data-tab]').forEach(function(l) { l.classList.remove('active'); });
+            var content = document.getElementById('tab-' + name);
+            if (content) content.classList.add('active');
+            var link = document.querySelector('.sb-link[data-tab="' + name + '"]');
+            if (link) link.classList.add('active');
+            history.replaceState(null, '', '#' + name);
+            if (name === 'dashboard') { loadDashboard(); loadSyncStatus(); }
+            if (name === 'solicitacoes') loadSolicitacoes();
+            if (name === 'corretoras') loadCorretoras();
+            if (name === 'corretores') loadAllCorretores();
+            if (name === 'monitoramento') { loadAlertas(); loadCronLogs(); runHealthCheck(); }
+            if (name === 'config') loadPlatformConfig();
+            if (name === 'suporte') loadTickets();
+            if (name === 'testes' && typeof initTestes === 'function') initTestes();
+        }
+        function getInitialTab() {
+            var hash = (location.hash || '').replace('#', '');
+            return validTabs.indexOf(hash) !== -1 ? hash : 'dashboard';
+        }
+
+        // ═══════════ STATE ═══════════
+        var PLATFORM_TENANT_ID = 'crmsaude';
+        var currentUser = null;
+        var allTenants = [];
+        var tenantStats = {};
+
+        // ═══════════ AUTH ═══════════
+        auth.onAuthStateChanged(async function(user) {
+            var overlay = document.getElementById('authOverlay');
+            if (!user) {
+                window.location.href = '/acesso';
+                return;
+            }
+            try {
+                var configDoc = await db.collection('configuracoes').doc('sistema').get();
+                var admins = configDoc.exists ? (configDoc.data().admins || []) : [];
+                var isSuperAdmin = admins.includes((user.email || '').toLowerCase());
+                if (!isSuperAdmin) {
+                    window.location.href = '/corretor-crm';
+                    return;
+                }
+                currentUser = user;
+                overlay.classList.add('hidden');
+                document.getElementById('appMain').style.display = '';
+                updateSbUserBlock(user.displayName || user.email.split('@')[0], user.photoURL);
+                try { await applyTenantBranding('crmsaude', db); } catch (_) {}
+                switchTab(getInitialTab());
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                try { startSolicitacoesBadgeWatch(); } catch (_) {}
+            } catch (e) {
+                console.error('[Platform Auth]', e);
+                overlay.querySelector('p').textContent = 'Erro: ' + e.message;
+            }
+        });
+
+        // ═══════════ SYNC SUPABASE (manual) ═══════════
+        var _syncPollTimer = null;
+        var _syncStartTs = 0;
+
+        async function _fetchSyncStatus() {
+            try {
+                var token = await currentUser.getIdToken();
+                var r = await fetch('/api/admin/trigger-sync', { headers: { Authorization: 'Bearer ' + token } });
+                if (!r.ok) return null;
+                var data = await r.json();
+                return (data && data.run) || null;
+            } catch (_) { return null; }
+        }
+
+        function _renderSyncStatus(run) {
+            var lbl = document.getElementById('syncStatusLabel');
+            var link = document.getElementById('syncGithubLink');
+            var card = document.getElementById('syncSupabaseCard');
+            if (!lbl) return;
+
+            if (!run) {
+                lbl.innerHTML = '<span style="color:var(--text-muted);">Nunca executado por aqui.</span>';
+                if (link) link.style.display = 'none';
+                if (card) card.style.borderColor = 'var(--border)';
+                return;
+            }
+
+            if (link) {
+                link.href = run.url || '#';
+                link.style.display = 'inline-flex';
+            }
+
+            var quando = _syncFormatRelativeTime(run.startedAt || run.createdAt);
+            var trigger = run.event === 'workflow_dispatch' ? 'manual' : (run.event === 'schedule' ? 'auto (cron)' : run.event);
+
+            if (run.status === 'queued' || run.status === 'in_progress') {
+                lbl.innerHTML = '<span style="color:#2563EB;">▶ Em execução</span> · iniciado ' + quando + ' · ' + trigger;
+                if (card) card.style.borderColor = '#2563EB';
+                _syncShowProgress(run);
+            } else if (run.status === 'completed') {
+                _syncHideProgress();
+                if (run.conclusion === 'success') {
+                    lbl.innerHTML = '<span style="color:#16a34a;">✓ Última execução concluída</span> · ' + quando + ' · ' + trigger;
+                    if (card) card.style.borderColor = 'rgba(22,163,74,0.5)';
+                } else if (run.conclusion === 'failure') {
+                    lbl.innerHTML = '<span style="color:#DC2626;">✗ Última execução falhou</span> · ' + quando + ' · clique em "Ver no GitHub" para o log';
+                    if (card) card.style.borderColor = 'rgba(220,38,38,0.5)';
+                } else {
+                    lbl.innerHTML = '<span style="color:var(--text-muted);">' + (run.conclusion || 'finalizado') + '</span> · ' + quando + ' · ' + trigger;
+                    if (card) card.style.borderColor = 'var(--border)';
+                }
+            } else {
+                lbl.innerHTML = run.status + ' · ' + quando;
+            }
+        }
+
+        function _syncFormatRelativeTime(iso) {
+            try {
+                if (!iso) return '';
+                var d = new Date(iso);
+                if (isNaN(d.getTime())) return '';
+                var diffMs = Date.now() - d.getTime();
+                var s = Math.floor(diffMs / 1000);
+                if (s < 60) return 'há ' + s + 's';
+                var m = Math.floor(s / 60);
+                if (m < 60) return 'há ' + m + 'min';
+                var h = Math.floor(m / 60);
+                if (h < 24) return 'há ' + h + 'h';
+                var dias = Math.floor(h / 24);
+                return 'há ' + dias + 'd';
+            } catch (_) { return ''; }
+        }
+
+        function _syncShowProgress(run) {
+            var box = document.getElementById('syncProgressBox');
+            var bar = document.getElementById('syncProgressBar');
+            var txt = document.getElementById('syncProgressText');
+            var tim = document.getElementById('syncProgressTime');
+            if (!box || !bar || !txt || !tim) return;
+            box.style.display = 'block';
+
+            // Estimativa: sync típico ~2-3min. Barra avança até 90% via tempo decorrido,
+            // os últimos 10% só após 'completed'.
+            var startedTs = run.startedAt ? new Date(run.startedAt).getTime() : (_syncStartTs || Date.now());
+            var elapsedMs = Math.max(0, Date.now() - startedTs);
+            var ESTIMADO_MS = 180000; // 3 min
+            var pct = Math.min(90, Math.round((elapsedMs / ESTIMADO_MS) * 100));
+            bar.style.width = pct + '%';
+
+            if (run.status === 'queued') txt.textContent = 'Na fila do GitHub Actions…';
+            else txt.textContent = 'Sincronizando dados do Supabase…';
+
+            var seg = Math.floor(elapsedMs / 1000);
+            tim.textContent = (Math.floor(seg / 60)) + ':' + String(seg % 60).padStart(2, '0');
+        }
+
+        function _syncFinalizeProgress(success) {
+            var bar = document.getElementById('syncProgressBar');
+            var txt = document.getElementById('syncProgressText');
+            if (bar) bar.style.width = '100%';
+            if (txt) txt.textContent = success ? 'Concluído! Vercel está deployando (~30-60s)…' : 'Falhou. Verifique o log no GitHub.';
+            setTimeout(_syncHideProgress, 6000);
+        }
+
+        function _syncHideProgress() {
+            var box = document.getElementById('syncProgressBox');
+            if (box) box.style.display = 'none';
+        }
+
+        async function loadSyncStatus() {
+            var run = await _fetchSyncStatus();
+            _renderSyncStatus(run);
+        }
+
+        async function triggerSyncManual() {
+            if (!currentUser) return;
+            if (!confirm('Disparar sincronização manual com o Supabase?\n\nIsso vai:\n• Buscar todas as tabelas do Supabase\n• Detectar tabelas/colunas novas\n• Atualizar os JSONs estáticos\n• Vercel deploya automaticamente\n\nTempo estimado: 3-5 minutos.\n\nConfirmar?')) return;
+
+            var btn = document.getElementById('btnSyncSupabase');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i data-lucide="loader" class="lucide" style="width:14px;height:14px;"></i> Disparando…';
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+
+            try {
+                var token = await currentUser.getIdToken();
+                var resp = await fetch('/api/admin/trigger-sync', {
+                    method: 'POST',
+                    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }
+                });
+                var data = await resp.json().catch(function(){ return {}; });
+
+                if (!resp.ok) {
+                    showToast(data.error || ('Erro HTTP ' + resp.status), 'error');
+                    return;
+                }
+
+                _syncStartTs = Date.now();
+                showToast('✅ Sync disparado! Acompanhe o progresso aqui.', 'success');
+                _syncShowProgress({ status: 'queued', startedAt: new Date().toISOString() });
+                _startSyncPolling();
+            } catch (e) {
+                showToast('Erro de conexão: ' + e.message, 'error');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i data-lucide="refresh-cw" class="lucide" style="width:14px;height:14px;"></i> Sincronizar agora';
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
+            }
+        }
+
+        // Limpa caches locais que escondem dados novos do filtro de produtos.
+        // Use depois do "Sincronizar agora" terminar (ou para resolver
+        // problemas de "alterei algo no Supabase mas no filtro continua antigo").
+        async function atualizarDadosFiltro() {
+            if (!confirm('Atualizar dados do filtro de produtos?\n\nIsso vai:\n• Limpar o cache local (localStorage) das operadoras e cidades\n• Forçar recarregamento do JSON pela CDN\n\nAfeta apenas o SEU navegador. Outros usuários verão dados novos conforme o cache deles expira (até 5 min).\n\nConfirmar?')) return;
+
+            var btn = document.getElementById('btnAtualizarFiltro');
+            var originalHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i data-lucide="loader" class="lucide" style="width:14px;height:14px;"></i> Atualizando…';
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+
+            try {
+                // 1. localStorage do produtos.js (operadoras + opData)
+                try { localStorage.removeItem('crm_operadoras_v2'); } catch(_){}
+                try { localStorage.removeItem('crm_opdata_v2'); } catch(_){}
+
+                // 2. Cache em memória de slugs de cidades (produtos.js > _cidadesSlugsCache)
+                try { delete window._cidadesSlugsCache; delete window._cidadesSlugsCacheTs; } catch(_){}
+
+                // 3. Força fetch fresh do precomputed (ignora HTTP cache do navegador)
+                var cb = '?_=' + Date.now();
+                await Promise.all([
+                    fetch('/data/v1/precomputed/operadoras-completo.json' + cb, { cache: 'no-store' }).catch(function(){}),
+                    fetch('/data/v1/cidades/index.json' + cb, { cache: 'no-store' }).catch(function(){})
+                ]);
+
+                showToast('✅ Cache local limpo! Recarregue a página de produtos para ver os dados atualizados.', 'success');
+            } catch (e) {
+                showToast('Erro ao atualizar: ' + e.message, 'error');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml || '<i data-lucide="refresh-ccw" class="lucide" style="width:14px;height:14px;"></i> Atualizar dados do filtro';
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
+            }
+        }
+
+        function _startSyncPolling() {
+            _stopSyncPolling();
+            var ticks = 0;
+            _syncPollTimer = setInterval(async function() {
+                ticks++;
+                var run = await _fetchSyncStatus();
+                _renderSyncStatus(run);
+                if (run && run.status === 'completed') {
+                    _syncFinalizeProgress(run.conclusion === 'success');
+                    if (run.conclusion === 'success') {
+                        showToast('🚀 Sync concluído! Vercel está deployando o site (~30-60s).', 'success');
+                    } else {
+                        showToast('❌ Sync falhou. Veja o log no GitHub.', 'error');
+                    }
+                    _stopSyncPolling();
+                    return;
+                }
+                // Para o polling após 10 minutos por segurança
+                if (ticks > 120) _stopSyncPolling();
+            }, 5000);
+        }
+
+        function _stopSyncPolling() {
+            if (_syncPollTimer) { clearInterval(_syncPollTimer); _syncPollTimer = null; }
+        }
+
+        // ═══════════ SOLICITAÇÕES DE TRIAL ═══════════
+        var _solicSnapshotUnsub = null;
+        var _solicBadgeUnsub = null;
+        var _solicAcaoEmAndamento = false;
+
+        function startSolicitacoesBadgeWatch() {
+            if (_solicBadgeUnsub) return;
+            try {
+                _solicBadgeUnsub = db.collection('solicitacoesTrial')
+                    .where('status', '==', 'pendente')
+                    .onSnapshot(function(snap) {
+                        var n = snap.size;
+                        var badge = document.getElementById('solicBadge');
+                        if (!badge) return;
+                        if (n > 0) {
+                            badge.textContent = n;
+                            badge.style.display = '';
+                        } else {
+                            badge.style.display = 'none';
+                        }
+                    }, function(err) {
+                        console.warn('[solic] badge listener:', err.message);
+                    });
+            } catch (e) {
+                console.warn('[solic] badge erro:', e.message);
+            }
+        }
+
+        function loadSolicitacoes() {
+            var statusFilter = (document.getElementById('solicFiltroStatus') || {}).value || 'pendente';
+            try { if (_solicSnapshotUnsub) _solicSnapshotUnsub(); } catch (_) {}
+
+            var query = db.collection('solicitacoesTrial');
+            if (statusFilter) query = query.where('status', '==', statusFilter);
+            query = query.orderBy('criadoEm', 'desc').limit(200);
+
+            _solicSnapshotUnsub = query.onSnapshot(function(snap) {
+                var rows = [];
+                snap.forEach(function(doc) { rows.push({ id: doc.id, ...doc.data() }); });
+                renderSolicitacoes(rows);
+            }, function(err) {
+                console.error('[solic] load:', err);
+                showToast('Erro ao listar: ' + err.message, 'error');
+            });
+        }
+
+        function renderSolicitacoes(rows) {
+            var body = document.getElementById('solicBody');
+            var empty = document.getElementById('solicEmpty');
+            var table = document.getElementById('solicTable');
+            if (!body || !empty || !table) return;
+
+            if (!rows.length) {
+                body.innerHTML = '';
+                empty.style.display = '';
+                table.style.display = 'none';
+                return;
+            }
+            empty.style.display = 'none';
+            table.style.display = '';
+
+            body.innerHTML = rows.map(function(r) {
+                var quando = formatSolicData(r.criadoEm);
+                var statusBadge = renderSolicStatusBadge(r.status);
+                var origem = r.paginaOrigem ? '<span style="font-size:11px;color:var(--text-muted);word-break:break-all;">' + escapeHtml(String(r.paginaOrigem).slice(0, 60)) + (r.paginaOrigem.length > 60 ? '…' : '') + '</span>' : '<span style="color:var(--text-muted);">—</span>';
+                var whatsappFmt = formatWhatsappFront(r.whatsapp || '');
+                var waLink = r.whatsapp ? ('https://wa.me/' + (String(r.whatsapp).startsWith('55') ? r.whatsapp : '55' + r.whatsapp)) : '';
+                var emailHtml = r.email ? ('<a href="mailto:' + escapeAttr(r.email) + '" style="color:var(--primary);text-decoration:none;">' + escapeHtml(r.email) + '</a>') : '';
+                var contato = '<div style="display:flex;flex-direction:column;gap:2px;font-size:12px;">' +
+                    emailHtml +
+                    (waLink ? '<a href="' + escapeAttr(waLink) + '" target="_blank" rel="noopener" style="color:#16a34a;text-decoration:none;">📱 ' + escapeHtml(whatsappFmt) + '</a>' : ('<span>' + escapeHtml(whatsappFmt) + '</span>')) +
+                    '</div>';
+
+                var acoes = '';
+                if (r.status === 'pendente') {
+                    acoes =
+                        '<button class="btn-add" style="background:#16a34a;border-color:#16a34a;color:#fff;padding:6px 12px;font-size:12px;margin-right:6px;" onclick="aprovarSolicitacao(\'' + escapeAttr(r.id) + '\', \'' + escapeAttr(r.nomeCorretora || '') + '\')"><i data-lucide="check" class="lucide" style="width:13px;height:13px"></i> Aprovar</button>' +
+                        '<button class="btn-add" style="background:#DC2626;border-color:#DC2626;color:#fff;padding:6px 12px;font-size:12px;" onclick="rejeitarSolicitacao(\'' + escapeAttr(r.id) + '\', \'' + escapeAttr(r.nomeCorretora || '') + '\')"><i data-lucide="x" class="lucide" style="width:13px;height:13px"></i> Rejeitar</button>';
+                } else if (r.status === 'aprovada') {
+                    acoes = '<button class="btn-add" style="background:var(--bg-input);color:var(--text-primary);border:2px solid var(--border);padding:6px 12px;font-size:12px;" onclick="reenviarLinkAprovacao(\'' + escapeAttr(r.id) + '\')"><i data-lucide="send" class="lucide" style="width:13px;height:13px"></i> Reenviar link</button>';
+                } else {
+                    acoes = '<span style="color:var(--text-muted);font-size:12px;">—</span>';
+                }
+
+                return (
+                    '<tr>' +
+                        '<td style="white-space:nowrap;font-size:12px;">' + escapeHtml(quando) + '</td>' +
+                        '<td><div style="font-weight:600;">' + escapeHtml(r.nome || '—') + '</div></td>' +
+                        '<td>' + escapeHtml(r.nomeCorretora || '—') + '</td>' +
+                        '<td>' + contato + '</td>' +
+                        '<td>' + origem + '</td>' +
+                        '<td>' + statusBadge + '</td>' +
+                        '<td style="white-space:nowrap;">' + acoes + '</td>' +
+                    '</tr>'
+                );
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function renderSolicStatusBadge(status) {
+            var cor = '#6B7280', label = String(status || 'pendente');
+            if (status === 'pendente') cor = '#F59E0B';
+            else if (status === 'aprovada') { cor = '#16a34a'; label = 'aprovada'; }
+            else if (status === 'rejeitada') { cor = '#DC2626'; label = 'rejeitada'; }
+            return '<span style="display:inline-block;padding:3px 10px;border-radius:999px;background:' + cor + '22;color:' + cor + ';font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;">' + escapeHtml(label) + '</span>';
+        }
+
+        function formatSolicData(ts) {
+            try {
+                var d = (ts && ts.toDate) ? ts.toDate() : (ts ? new Date(ts) : null);
+                if (!d || isNaN(d.getTime())) return '—';
+                return d.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' });
+            } catch (_) { return '—'; }
+        }
+
+        function formatWhatsappFront(w) {
+            var s = String(w || '').replace(/\D/g, '');
+            if (s.length === 13 && s.startsWith('55')) return '+' + s.slice(0,2) + ' (' + s.slice(2,4) + ') ' + s.slice(4,9) + '-' + s.slice(9);
+            if (s.length === 11) return '(' + s.slice(0,2) + ') ' + s.slice(2,7) + '-' + s.slice(7);
+            return s || '—';
+        }
+
+        async function aprovarSolicitacao(id, nomeCorretora) {
+            if (_solicAcaoEmAndamento) return;
+            if (!confirm('Aprovar solicitação de "' + (nomeCorretora || id) + '"?\n\nIsso vai:\n• Criar o tenant em modo trial (5 dias)\n• Criar o usuário admin\n• Enviar email + WhatsApp com link para definir senha')) return;
+
+            _solicAcaoEmAndamento = true;
+            showToast('Aprovando solicitação...', 'info');
+            try {
+                var token = await currentUser.getIdToken();
+                var resp = await fetch('/api/signup/aprovar-trial', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+                    body: JSON.stringify({ solicitacaoId: id })
+                });
+                var data = await resp.json().catch(function(){ return {}; });
+                if (!resp.ok) {
+                    showToast(data.error || 'Erro ao aprovar.', 'error');
+                    return;
+                }
+                showToast('✅ Aprovado! Tenant: ' + (data.tenantId || '?') + '. Cliente notificado por email/WhatsApp.', 'success');
+            } catch (e) {
+                showToast('Erro de conexão: ' + e.message, 'error');
+            } finally {
+                _solicAcaoEmAndamento = false;
+            }
+        }
+
+        async function rejeitarSolicitacao(id, nomeCorretora) {
+            if (_solicAcaoEmAndamento) return;
+            var motivo = prompt('Rejeitar "' + (nomeCorretora || id) + '"?\n\nMotivo (opcional, será enviado ao cliente):', '');
+            if (motivo === null) return;
+
+            _solicAcaoEmAndamento = true;
+            try {
+                var token = await currentUser.getIdToken();
+                var resp = await fetch('/api/signup/rejeitar-trial', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+                    body: JSON.stringify({ solicitacaoId: id, motivo: motivo, notificarCliente: true })
+                });
+                var data = await resp.json().catch(function(){ return {}; });
+                if (!resp.ok) { showToast(data.error || 'Erro ao rejeitar.', 'error'); return; }
+                showToast('Solicitação rejeitada.', 'success');
+            } catch (e) {
+                showToast('Erro de conexão: ' + e.message, 'error');
+            } finally {
+                _solicAcaoEmAndamento = false;
+            }
+        }
+
+        async function reenviarLinkAprovacao(id) {
+            if (_solicAcaoEmAndamento) return;
+            if (!confirm('Reenviar email + WhatsApp com link para definir senha?')) return;
+            _solicAcaoEmAndamento = true;
+            try {
+                var token = await currentUser.getIdToken();
+                var resp = await fetch('/api/signup/aprovar-trial', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+                    body: JSON.stringify({ solicitacaoId: id })
+                });
+                var data = await resp.json().catch(function(){ return {}; });
+                if (!resp.ok) { showToast(data.error || 'Erro.', 'error'); return; }
+                showToast('Link reenviado.', 'success');
+            } catch (e) {
+                showToast('Erro: ' + e.message, 'error');
+            } finally {
+                _solicAcaoEmAndamento = false;
+            }
+        }
+
+        // ═══════════ DASHBOARD ═══════════
+        var PLAN_LABELS = { starter: 'Starter', equipe: 'Equipe', profissional: 'Profissional', pro: 'Profissional', enterprise: 'Enterprise', platform: 'Plataforma' };
+        var PLAN_COLORS = { starter: '#6B7280', equipe: '#2563EB', profissional: '#7C3AED', pro: '#7C3AED', enterprise: '#DC2626', platform: '#059669' };
+        var PLAN_PRICES_DASH = { starter: 127, equipe: 227, profissional: 397, pro: 397, enterprise: 0 };
+
+        async function loadDashboard() {
+            try {
+                var now = new Date();
+                var startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+                // Parallel fetches
+                var [tenantsSnap, corretoresSnap, leadsMonthSnap, alertasSnap, automacoesSnap, recentLeadsSnap, cronSnap] = await Promise.all([
+                    db.collection('tenants').get(),
+                    db.collection('corretores').get(),
+                    db.collection('indicacoes').where('criadoEm', '>=', firebase.firestore.Timestamp.fromDate(startOfMonth)).get(),
+                    db.collection('alertas').where('resolvido', '==', false).get(),
+                    db.collection('automacoes').where('ativo', '==', true).get(),
+                    db.collection('indicacoes').orderBy('criadoEm', 'desc').limit(20).get(),
+                    db.collection('cronLogs').orderBy('timestamp', 'desc').limit(10).get()
+                ]);
+
+                allTenants = tenantsSnap.docs.map(function(d) { return { id: d.id, ...d.data() }; });
+                var clientTenants = allTenants.filter(function(t) { return t.id !== PLATFORM_TENANT_ID; });
+
+                allCorretoresGlobal = corretoresSnap.docs.map(function(d) { return { id: d.id, ...d.data() }; });
+                allCorretoresGlobal.sort(function(a, b) {
+                    var da = a.dataCadastro ? (a.dataCadastro.toDate ? a.dataCadastro.toDate() : new Date(a.dataCadastro)) : new Date(0);
+                    var db2 = b.dataCadastro ? (b.dataCadastro.toDate ? b.dataCadastro.toDate() : new Date(b.dataCadastro)) : new Date(0);
+                    return db2 - da;
+                });
+                var totalAtivos = allCorretoresGlobal.filter(function(c) { return c.tenantId !== PLATFORM_TENANT_ID && c.ativo && (c.status === 'aprovado' || !c.status); }).length;
+
+                var realLeads = leadsMonthSnap.docs.filter(function(d) { return !d.data().isTestData; });
+
+                // Contagens por tenant
+                tenantStats = {};
+                allCorretoresGlobal.forEach(function(c) {
+                    if (!(c.ativo && (c.status === 'aprovado' || !c.status))) return;
+                    var tid = c.tenantId || 'crmsaude';
+                    if (!tenantStats[tid]) tenantStats[tid] = { corretores: 0, leads: 0 };
+                    tenantStats[tid].corretores++;
+                });
+                realLeads.forEach(function(d) {
+                    var tid = d.data().tenantId || 'crmsaude';
+                    if (!tenantStats[tid]) tenantStats[tid] = { corretores: 0, leads: 0 };
+                    tenantStats[tid].leads++;
+                });
+
+                // MRR estimado
+                var mrr = 0;
+                clientTenants.forEach(function(t) {
+                    if (t.status === 'ativo' || t.status === 'trial') {
+                        mrr += t.asaas?.planoValor || PLAN_PRICES_DASH[t.plano] || 0;
+                    }
+                });
+
+                // KPIs
+                document.getElementById('kpiCorretoras').textContent = clientTenants.length;
+                document.getElementById('kpiCorretores').textContent = totalAtivos;
+                document.getElementById('kpiLeadsMes').textContent = realLeads.length;
+                document.getElementById('kpiAutomacoes').textContent = automacoesSnap.size;
+                document.getElementById('kpiMRR').textContent = 'R$' + mrr.toLocaleString('pt-BR');
+                document.getElementById('kpiAlertas').textContent = alertasSnap.size;
+
+                // Timestamp
+                document.getElementById('dashLastUpdate').textContent = 'Atualizado ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+                // Health check inline
+                dashHealthCheck();
+
+                // Chart: leads 8 semanas
+                buildLeadsChart(realLeads);
+
+                // Distribuição por plano
+                buildPlanDistribution(clientTenants);
+
+                // Tabela resumo corretoras
+                buildTenantsTable(clientTenants);
+
+                // Atividades recentes
+                buildActivityList(recentLeadsSnap.docs.filter(function(d) { return !d.data().isTestData; }).slice(0, 8));
+
+                // Alertas recentes
+                buildDashAlerts(alertasSnap.docs);
+
+                // Crons recentes
+                buildDashCrons(cronSnap.docs);
+
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            } catch (e) {
+                console.error('[Dashboard]', e);
+            }
+        }
+
+        async function dashHealthCheck() {
+            try {
+                var token = await currentUser.getIdToken();
+                var resp = await fetch('/api/health/check', { headers: { 'Authorization': 'Bearer ' + token } });
+                var data = await resp.json();
+                var services = ['firestore', 'whatsapp', 'email'];
+                services.forEach(function(s) {
+                    var el = document.getElementById('dashHealth' + s.charAt(0).toUpperCase() + s.slice(1));
+                    if (!el) return;
+                    var r = data.results?.[s];
+                    var dot = el.querySelector('.plat-health-dot');
+                    if (!r) { dot.className = 'plat-health-dot unknown'; return; }
+                    if (r.skip) dot.className = 'plat-health-dot unknown';
+                    else if (r.ok) dot.className = 'plat-health-dot ok';
+                    else dot.className = 'plat-health-dot err';
+                });
+                document.getElementById('dashHealthTime').textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            } catch (e) {
+                console.warn('[Health]', e.message);
+            }
+        }
+
+        function buildLeadsChart(docs) {
+            var container = document.getElementById('chartLeads');
+            if (!container) return;
+            var weeks = [];
+            var now = new Date();
+            for (var i = 7; i >= 0; i--) {
+                var start = new Date(now);
+                start.setDate(now.getDate() - (i * 7 + now.getDay()));
+                start.setHours(0, 0, 0, 0);
+                var end = new Date(start);
+                end.setDate(end.getDate() + 7);
+                var label = start.getDate() + '/' + (start.getMonth() + 1);
+                weeks.push({ start: start, end: end, label: label, count: 0 });
+            }
+            docs.forEach(function(d) {
+                var data = d.data();
+                var ts = data.criadoEm?.toDate ? data.criadoEm.toDate() : null;
+                if (!ts) return;
+                weeks.forEach(function(w) { if (ts >= w.start && ts < w.end) w.count++; });
+            });
+            var max = Math.max.apply(null, weeks.map(function(w) { return w.count; })) || 1;
+            container.innerHTML = weeks.map(function(w) {
+                var pct = Math.round((w.count / max) * 120);
+                return '<div class="plat-bar-group">' +
+                    '<div class="plat-bar" style="height:' + Math.max(pct, 4) + 'px"><span class="plat-bar-val">' + w.count + '</span></div>' +
+                    '<span class="plat-bar-lbl">' + w.label + '</span></div>';
+            }).join('');
+        }
+
+        function buildPlanDistribution(tenants) {
+            var container = document.getElementById('planDistribution');
+            if (!container) return;
+            var counts = {};
+            tenants.forEach(function(t) {
+                var p = t.plano || 'starter';
+                if (p === 'pro') p = 'profissional';
+                counts[p] = (counts[p] || 0) + 1;
+            });
+            var total = tenants.length || 1;
+            var plans = ['starter', 'equipe', 'profissional', 'enterprise'];
+            container.innerHTML = plans.map(function(p) {
+                var c = counts[p] || 0;
+                var pct = Math.round((c / total) * 100);
+                var color = PLAN_COLORS[p] || '#6B7280';
+                var label = PLAN_LABELS[p] || p;
+                return '<div style="display:flex;align-items:center;gap:8px;">' +
+                    '<span style="font-size:11px;font-weight:600;min-width:80px;color:var(--text-primary);">' + label + '</span>' +
+                    '<div style="flex:1;background:var(--border);border-radius:4px;height:18px;overflow:hidden;">' +
+                    '<div style="width:' + Math.max(pct, 2) + '%;height:100%;background:' + color + ';border-radius:4px;transition:width 0.6s ease;"></div>' +
+                    '</div>' +
+                    '<span style="font-size:11px;font-weight:700;min-width:45px;text-align:right;color:var(--text-primary);">' + c + ' <span style="font-weight:400;color:var(--text-muted);font-size:10px;">(' + pct + '%)</span></span></div>';
+            }).join('');
+        }
+
+        function buildTenantsTable(tenants) {
+            var container = document.getElementById('dashTenantsTable');
+            if (!container) return;
+            if (tenants.length === 0) { container.innerHTML = '<div class="empty-state"><p>Nenhuma corretora cadastrada.</p></div>'; return; }
+            var html = '<table class="plat-table" style="font-size:11px;"><thead><tr><th style="padding:5px 8px;">Corretora</th><th style="padding:5px 8px;">Plano</th><th style="padding:5px 8px;text-align:center;">Corret.</th><th style="padding:5px 8px;text-align:center;">Leads</th><th style="padding:5px 8px;">Status</th></tr></thead><tbody>';
+            tenants.forEach(function(t) {
+                var plano = t.plano || 'starter';
+                var color = PLAN_COLORS[plano] || '#6B7280';
+                var label = PLAN_LABELS[plano] || plano;
+                var stats = tenantStats[t.id] || { corretores: 0, leads: 0 };
+                var status = t.status || 'ativo';
+                var statusClass = status === 'ativo' ? 'aprovado' : (status === 'trial') ? 'pendente' : 'bloqueado';
+                html += '<tr><td style="padding:4px 8px;"><strong style="font-size:11px;">' + escapeHtml(t.nome || t.id) + '</strong></td>' +
+                    '<td style="padding:4px 8px;"><span style="background:' + color + ';color:#fff;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:700;">' + escapeHtml(label) + '</span></td>' +
+                    '<td style="text-align:center;padding:4px 8px;">' + stats.corretores + '</td>' +
+                    '<td style="text-align:center;padding:4px 8px;">' + stats.leads + '</td>' +
+                    '<td style="padding:4px 8px;"><span class="status-badge ' + statusClass + '" style="font-size:10px;padding:1px 6px;">' + escapeHtml(status) + '</span></td></tr>';
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function buildActivityList(docs) {
+            var container = document.getElementById('activityList');
+            if (!container) return;
+            if (docs.length === 0) { container.innerHTML = '<div class="empty-state"><p>Nenhuma atividade recente.</p></div>'; return; }
+            container.innerHTML = docs.map(function(d) {
+                var data = d.data();
+                var nome = data.nomeCliente || 'Lead';
+                var initials = nome.split(' ').map(function(p) { return p.charAt(0); }).join('').slice(0, 2).toUpperCase();
+                var tid = data.tenantId || 'crmsaude';
+                var tenant = allTenants.find(function(t) { return t.id === tid; });
+                var tenantNome = tenant ? (tenant.nome || tenant.nomeFantasia || tid) : tid;
+                var ts = data.criadoEm?.toDate ? data.criadoEm.toDate() : new Date();
+                var timeStr = ts.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+                var pipeline = data.pipeline || 'Novo';
+                return '<div class="plat-activity-item">' +
+                    '<div class="plat-activity-avatar">' + initials + '</div>' +
+                    '<div class="plat-activity-info"><div class="plat-activity-name">' + escapeHtml(nome) + '</div>' +
+                    '<div class="plat-activity-detail">' + escapeHtml(pipeline) + '</div></div>' +
+                    '<span class="plat-activity-tenant">' + escapeHtml(tenantNome) + '</span>' +
+                    '<span class="plat-activity-time">' + timeStr + '</span></div>';
+            }).join('');
+        }
+
+        function buildDashAlerts(docs) {
+            var container = document.getElementById('dashAlertsList');
+            var countEl = document.getElementById('dashAlertCount');
+            if (!container) return;
+            var pending = docs.filter(function(d) { return !d.data().resolvido; });
+            if (countEl) countEl.textContent = pending.length || '';
+            if (docs.length === 0) { container.innerHTML = '<div class="empty-state"><p>Nenhum alerta.</p></div>'; return; }
+            container.innerHTML = pending.slice(0, 8).map(function(d) {
+                var a = d.data();
+                var ts = a.criadoEm?.toDate ? a.criadoEm.toDate() : (a.ultimaOcorrencia?.toDate ? a.ultimaOcorrencia.toDate() : new Date());
+                var timeStr = ts.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+                var sevColor = a.severidade === 'critical' ? '#DC2626' : a.severidade === 'warning' ? '#D97706' : '#6B7280';
+                return '<div style="display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-bottom:1px solid var(--border);">' +
+                    '<span style="width:7px;height:7px;border-radius:50%;background:' + sevColor + ';flex-shrink:0;margin-top:4px;"></span>' +
+                    '<div style="flex:1;min-width:0;"><div style="font-size:11px;font-weight:500;color:var(--text-primary);line-height:1.3;">' + escapeHtml(a.mensagem || a.tipo || 'Alerta') + '</div>' +
+                    '<div style="font-size:10px;color:var(--text-muted);margin-top:1px;">' + escapeHtml(a.tipo || '') + ' · ' + timeStr + (a.repeticoes > 1 ? ' · ' + a.repeticoes + 'x' : '') + '</div></div></div>';
+            }).join('');
+        }
+
+        function buildDashCrons(docs) {
+            var container = document.getElementById('dashCronsList');
+            if (!container) return;
+            if (docs.length === 0) { container.innerHTML = '<div class="empty-state"><p>Nenhum log de cron.</p></div>'; return; }
+            var tipoLabels = { automacoes: 'Automações', followup: 'Follow-ups', health: 'Health Check' };
+            container.innerHTML = docs.map(function(d) {
+                var c = d.data();
+                var ts = c.timestamp?.toDate ? c.timestamp.toDate() : new Date();
+                var timeStr = ts.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+                var ok = c.ok !== false;
+                var tipo = tipoLabels[c.tipo] || c.tipo || '—';
+                var detail = ok ? (c.processed ? c.processed + ' processados' : 'OK') : (c.error || 'Erro');
+                return '<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--border);">' +
+                    '<span style="font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;background:' + (ok ? 'rgba(16,185,129,0.1);color:#059669' : 'rgba(220,38,38,0.1);color:#DC2626') + ';">' + (ok ? 'OK' : 'ERRO') + '</span>' +
+                    '<span style="font-size:11px;font-weight:600;min-width:80px;">' + escapeHtml(tipo) + '</span>' +
+                    '<span style="font-size:10px;color:var(--text-muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(String(detail)) + '</span>' +
+                    '<span style="font-size:10px;color:var(--text-muted);flex-shrink:0;">' + timeStr + '</span></div>';
+            }).join('');
+        }
+
+        // ═══════════ CORRETORAS ═══════════
+        async function loadCorretoras() {
+            var tbody = document.getElementById('corretorasBody');
+            var empty = document.getElementById('corretorasEmpty');
+            if (!tbody) return;
+            try {
+                if (allTenants.length === 0) {
+                    var snap = await db.collection('tenants').get();
+                    allTenants = snap.docs.map(function(d) { return { id: d.id, ...d.data() }; });
+                }
+                cachedTenantsList = allTenants.map(function(t) { return { id: t.id, nome: t.nome || t.nomeFantasia || t.id }; });
+
+                var corretoresSnap = await db.collection('corretores').where('status', '==', 'aprovado').where('ativo', '==', true).get();
+                var leadsCountByTenant = {};
+                var corretoresCountByTenant = {};
+                corretoresSnap.docs.forEach(function(d) {
+                    var tid = d.data().tenantId || 'crmsaude';
+                    corretoresCountByTenant[tid] = (corretoresCountByTenant[tid] || 0) + 1;
+                });
+
+                if (allTenants.length === 0) {
+                    tbody.innerHTML = '';
+                    empty.style.display = '';
+                    return;
+                }
+                empty.style.display = 'none';
+
+                var PLAT_PLAN_LABELS = { starter: 'Starter', equipe: 'Equipe', profissional: 'Profissional', pro: 'Profissional', enterprise: 'Enterprise' };
+                var PLAT_PLAN_COLORS = { starter: '#6B7280', equipe: '#2563EB', profissional: '#7C3AED', pro: '#7C3AED', enterprise: '#DC2626' };
+                var PLAT_PLAN_PRICES = { starter: 127, equipe: 227, profissional: 397, pro: 397, enterprise: 0 };
+
+                tbody.innerHTML = allTenants.filter(function(t) { return t.id !== PLATFORM_TENANT_ID; }).map(function(t) {
+                    var nome = t.nome || t.nomeFantasia || t.id;
+                    var plano = t.plano || 'starter';
+                    var status = t.status || 'ativo';
+                    var corretores = corretoresCountByTenant[t.id] || 0;
+                    var statusClass = status === 'ativo' ? 'aprovado' : (status === 'trial' || status === 'aguardando_pagamento') ? 'pendente' : 'bloqueado';
+                    var statusLabel = status === 'aguardando_pagamento' ? 'aguardando pgto' : status === 'pendente_confirmacao' ? 'pendente' : status;
+                    var lastAccess = t.ultimoAcesso?.toDate ? t.ultimoAcesso.toDate().toLocaleDateString('pt-BR') : '—';
+                    var planoLabel = PLAT_PLAN_LABELS[plano] || plano;
+                    var planoColor = PLAT_PLAN_COLORS[plano] || '#6B7280';
+                    var planoValor = t.asaas?.planoValor || PLAT_PLAN_PRICES[plano] || 0;
+                    var valorStr = planoValor ? 'R$' + planoValor : 'Consulta';
+                    return '<tr data-nome="' + escapeAttr(nome.toLowerCase()) + '" data-tid="' + escapeAttr(t.id) + '" data-tstatus="' + escapeAttr(status) + '" data-tname="' + escapeAttr(nome) + '">' +
+                        '<td><strong>' + escapeHtml(nome) + '</strong><br><span style="font-size:11px;color:var(--text-muted);">' + escapeHtml(t.id) + '</span></td>' +
+                        '<td><span style="background:' + planoColor + ';color:#fff;padding:2px 10px;border-radius:6px;font-size:11px;font-weight:700;">' + escapeHtml(planoLabel) + '</span><br><span style="font-size:11px;color:var(--text-muted);">' + valorStr + '/mês</span></td>' +
+                        '<td>' + corretores + '</td>' +
+                        '<td><span id="leads-' + escapeAttr(t.id) + '">...</span></td>' +
+                        '<td><span class="status-badge ' + statusClass + '">' + escapeHtml(String(statusLabel)) + '</span></td>' +
+                        '<td style="font-size:12px;color:var(--text-muted);">' + lastAccess + '</td>' +
+                        '<td class="actions-cell">' +
+                        '<button type="button" class="btn-icon btn-edit" data-action="impersonate" title="Entrar como"><i data-lucide="eye" class="lucide"></i></button>' +
+                        '<button type="button" class="btn-icon" data-action="edit" title="Editar corretora" style="background:var(--primary-light);color:var(--primary);"><i data-lucide="pencil" class="lucide"></i></button>' +
+                        '<button type="button" class="btn-icon btn-toggle ' + (status === 'suspenso' ? '' : 'off') + '" data-action="toggle" title="' + escapeAttr(status === 'suspenso' ? 'Ativar' : 'Suspender') + '"><i data-lucide="' + (status === 'suspenso' ? 'play' : 'pause') + '" class="lucide"></i></button>' +
+                        '<button type="button" class="btn-icon btn-delete" data-action="delete" title="Excluir corretora"><i data-lucide="trash-2" class="lucide"></i></button>' +
+                        '</td></tr>';
+                }).join('');
+
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+
+                // Load lead counts async (excluir plataforma)
+                allTenants.filter(function(t) { return t.id !== PLATFORM_TENANT_ID; }).forEach(function(t) {
+                    db.collection('indicacoes').where('tenantId', '==', t.id).get().then(function(s) {
+                        var el = document.getElementById('leads-' + t.id);
+                        if (el) el.textContent = s.size;
+                    }).catch(function() {});
+                });
+
+            } catch (e) {
+                console.error('[Corretoras]', e);
+                tbody.innerHTML = '<tr><td colspan="7" style="color:var(--danger);">Erro ao carregar corretoras.</td></tr>';
+            }
+        }
+
+        function filterCorretoras() {
+            var q = (document.getElementById('searchCorretoras').value || '').toLowerCase().trim();
+            document.querySelectorAll('#corretorasBody tr').forEach(function(row) {
+                var nome = row.getAttribute('data-nome') || '';
+                row.style.display = !q || nome.includes(q) ? '' : 'none';
+            });
+        }
+
+        function openNovaCorretora() { document.getElementById('modalNovaCorretora').classList.add('open'); }
+        function closeNovaCorretora() { document.getElementById('modalNovaCorretora').classList.remove('open'); }
+
+        async function criarCorretora() {
+            var nome = document.getElementById('novaCorretoraNome').value.trim();
+            var slug = document.getElementById('novaCorretoraSlug').value.trim();
+            var adminEmail = document.getElementById('novaCorretoraAdmin').value.trim().toLowerCase();
+            var adminNome = document.getElementById('novaCorretoraAdminNome').value.trim();
+            var adminSenha = document.getElementById('novaCorretoraAdminSenha').value;
+            var adminWhatsapp = document.getElementById('novaCorretoraAdminWhatsapp').value.trim();
+            var plano = document.getElementById('novaCorretoraPlano').value;
+
+            if (!nome || !slug) { showToast('Nome e slug são obrigatórios.', 'warning'); return; }
+            if (!adminEmail) { showToast('Email do admin é obrigatório.', 'warning'); return; }
+            if (adminSenha && adminSenha.length < 6) { showToast('Senha deve ter no mínimo 6 caracteres.', 'warning'); return; }
+
+            var btn = document.getElementById('btnCriarCorretora');
+            btn.disabled = true;
+            btn.innerHTML = '<i data-lucide="loader" class="lucide" style="width:14px;height:14px;animation:spin 1s linear infinite"></i> Criando...';
+
+            try {
+                var token = await currentUser.getIdToken();
+                var resp = await fetch('/api/admin/create-tenant', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ nome, slug, plano, adminEmail, adminNome, adminSenha, adminWhatsapp })
+                });
+                var data = await resp.json();
+
+                if (!resp.ok) {
+                    showToast(data.error || 'Erro ao criar corretora.', 'error');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i data-lucide="plus" class="lucide" style="width:14px;height:14px"></i> Criar Corretora';
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    return;
+                }
+
+                showToast('Corretora "' + nome + '" criada! O admin ' + adminEmail + ' já pode acessar.', 'success');
+                closeNovaCorretora();
+                document.getElementById('novaCorretoraNome').value = '';
+                document.getElementById('novaCorretoraSlug').value = '';
+                document.getElementById('novaCorretoraAdmin').value = '';
+                document.getElementById('novaCorretoraAdminNome').value = '';
+                document.getElementById('novaCorretoraAdminSenha').value = '';
+                document.getElementById('novaCorretoraAdminWhatsapp').value = '';
+                allTenants = [];
+                loadCorretoras();
+            } catch (e) {
+                showToast('Erro: ' + e.message, 'error');
+            }
+            btn.disabled = false;
+            btn.innerHTML = '<i data-lucide="plus" class="lucide" style="width:14px;height:14px"></i> Criar Corretora';
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // Delegação de cliques na tabela de corretoras
+        var TENANTS_EXCLUSAO_PROIBIDA = [PLATFORM_TENANT_ID];
+
+        document.getElementById('corretorasBody').addEventListener('click', function(e) {
+            var btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            var row = btn.closest('tr');
+            if (!row) return;
+            var tid = row.getAttribute('data-tid');
+            var tname = row.getAttribute('data-tname');
+            var tstatus = row.getAttribute('data-tstatus');
+            var action = btn.getAttribute('data-action');
+
+            if (action === 'impersonate') handleImpersonate(tid, tname);
+            else if (action === 'edit') handleEdit(tid);
+            else if (action === 'toggle') handleToggle(tid, tstatus);
+            else if (action === 'delete') handleDelete(tid, tname);
+        });
+
+        function handleEdit(tenantId) {
+            var tenant = allTenants.find(function(t) { return t.id === tenantId; });
+            if (!tenant) { showToast('Corretora não encontrada.', 'error'); return; }
+            document.getElementById('editCorretoraTid').value = tenantId;
+            document.getElementById('editCorretoraSlug').value = tenantId;
+            document.getElementById('editCorretoraNome').value = tenant.nome || tenant.nomeFantasia || '';
+            var adminEmail = '';
+            if (tenant.usuarios) {
+                var keys = Object.keys(tenant.usuarios);
+                for (var i = 0; i < keys.length; i++) {
+                    if (tenant.usuarios[keys[i]] === 'admin') {
+                        adminEmail = keys[i].replace(/_/g, '.');
+                        break;
+                    }
+                }
+            }
+            document.getElementById('editCorretoraAdmin').value = adminEmail;
+            document.getElementById('editCorretoraPlano').value = tenant.plano || 'profissional';
+            document.getElementById('editCorretoraStatus').value = tenant.status || 'ativo';
+
+            // Módulos Premium: popula estado atual
+            var modulos = tenant.modulos || {};
+            var cotadorStatus  = (modulos.cotador  && modulos.cotador.status)  || 'active';
+            var produtosStatus = (modulos.produtos && modulos.produtos.status) || 'active';
+            setModuloEstado('cotador',  cotadorStatus);
+            setModuloEstado('produtos', produtosStatus);
+
+            document.getElementById('modalEditarCorretora').classList.add('open');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // Estado em memória do modal: qual status está selecionado pra cada módulo.
+        var _moduloEstadoModal = { cotador: 'active', produtos: 'active' };
+
+        function setModuloEstado(modulo, status) {
+            if (!['active','maintenance','upgrade_required'].includes(status)) status = 'active';
+            _moduloEstadoModal[modulo] = status;
+            // Atualiza visual dos botões
+            var grupo = document.querySelector('.modulo-toggle-group[data-module="' + modulo + '"]');
+            if (grupo) {
+                grupo.querySelectorAll('.modulo-btn').forEach(function(b) {
+                    var on = (b.getAttribute('data-status') === status);
+                    b.style.background = on
+                        ? (status === 'active' ? '#10b981' : status === 'maintenance' ? '#f59e0b' : '#ef4444')
+                        : '#fff';
+                    b.style.color = on ? '#fff' : 'inherit';
+                    b.style.borderColor = on ? 'transparent' : 'var(--border)';
+                });
+            }
+            // Atualiza pílula
+            var pill = document.querySelector('[data-module-pill="' + modulo + '"]');
+            if (pill) {
+                var label = status === 'active' ? 'Ativo' : status === 'maintenance' ? 'Manutenção' : 'Upgrade pago';
+                var bg = status === 'active' ? 'rgba(16,185,129,.12)' : status === 'maintenance' ? 'rgba(245,158,11,.15)' : 'rgba(239,68,68,.12)';
+                var color = status === 'active' ? '#10b981' : status === 'maintenance' ? '#b45309' : '#ef4444';
+                pill.textContent = label;
+                pill.style.background = bg;
+                pill.style.color = color;
+            }
+        }
+
+        // Delegação de cliques nos botões de módulo (registra 1x).
+        (function registrarHandlersModulos() {
+            document.addEventListener('click', function(e) {
+                var btn = e.target && e.target.closest && e.target.closest('.modulo-btn');
+                if (!btn) return;
+                var grupo = btn.closest('.modulo-toggle-group');
+                if (!grupo) return;
+                var modulo = grupo.getAttribute('data-module');
+                var status = btn.getAttribute('data-status');
+                setModuloEstado(modulo, status);
+            });
+        })();
+
+        function closeEditarCorretora() { document.getElementById('modalEditarCorretora').classList.remove('open'); }
+
+        async function salvarEdicaoCorretora() {
+            var tid = document.getElementById('editCorretoraTid').value;
+            var nome = document.getElementById('editCorretoraNome').value.trim();
+            var adminEmail = document.getElementById('editCorretoraAdmin').value.trim().toLowerCase();
+            var plano = document.getElementById('editCorretoraPlano').value;
+            var status = document.getElementById('editCorretoraStatus').value;
+            if (!nome) { showToast('Nome é obrigatório.', 'warning'); return; }
+            var btn = document.getElementById('btnSalvarCorretora');
+            btn.disabled = true;
+            btn.textContent = 'Salvando...';
+            try {
+                var updateData = { nome: nome, plano: plano, status: status };
+                if (adminEmail) {
+                    var tenant = allTenants.find(function(t) { return t.id === tid; });
+                    var usuarios = (tenant && tenant.usuarios) ? Object.assign({}, tenant.usuarios) : {};
+                    usuarios[adminEmail.replace(/\./g, '_')] = 'admin';
+                    updateData.usuarios = usuarios;
+                }
+
+                // Módulos Premium — só grava o que mudou em relação ao estado atual,
+                // preservando outros campos (motivo, preco) que possam estar lá.
+                var _curUser = (firebase && firebase.auth) ? firebase.auth().currentUser : null;
+                var emailAtualSuper = (_curUser && _curUser.email) ? _curUser.email : '';
+                var tenantAtual = allTenants.find(function(t) { return t.id === tid; }) || {};
+                var modulosAtuais = tenantAtual.modulos || {};
+                ['cotador','produtos'].forEach(function(m) {
+                    var novoStatus = _moduloEstadoModal[m] || 'active';
+                    var statusAntes = (modulosAtuais[m] && modulosAtuais[m].status) || 'active';
+                    if (novoStatus === statusAntes) return; // sem mudança, não toca
+                    updateData['modulos.' + m + '.status'] = novoStatus;
+                    updateData['modulos.' + m + '.atualizadoEm'] = firebase.firestore.FieldValue.serverTimestamp();
+                    if (emailAtualSuper) updateData['modulos.' + m + '.atualizadoPor'] = emailAtualSuper;
+                });
+
+                await db.collection('tenants').doc(tid).update(updateData);
+                showToast('Corretora atualizada com sucesso!', 'success');
+                closeEditarCorretora();
+                allTenants = [];
+                loadCorretoras();
+            } catch (e) {
+                showToast('Erro ao salvar: ' + e.message, 'error');
+            }
+            btn.disabled = false;
+            btn.innerHTML = '<i data-lucide="save" class="lucide" style="width:14px;height:14px"></i> Salvar Alterações';
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        async function handleImpersonate(tenantId, tenantNome) {
+            // Entrando apenas como tenant: limpa possível estado de "ver como corretor"
+            sessionStorage.removeItem('impersonateCorretorId');
+            sessionStorage.removeItem('impersonateCorretorNome');
+            showToast('Conectando como ' + tenantNome + '...', 'info');
+            var ok = await window.CrmImpersonate.start(tenantId, tenantNome);
+            if (ok) window.location.href = '/corretor-crm';
+        }
+
+        async function handleImpersonateCorretor(tenantId, tenantNome, corretorId, corretorNome) {
+            showToast('Conectando como corretor ' + corretorNome + '...', 'info');
+            // Define primeiro o alvo de corretor para o CRM priorizar essa visualização.
+            sessionStorage.setItem('impersonateCorretorId', corretorId);
+            sessionStorage.setItem('impersonateCorretorNome', corretorNome || 'Corretor');
+            var ok = await window.CrmImpersonate.start(tenantId, tenantNome);
+            if (!ok) {
+                sessionStorage.removeItem('impersonateCorretorId');
+                sessionStorage.removeItem('impersonateCorretorNome');
+                return;
+            }
+            window.location.href = '/corretor-crm';
+        }
+
+        async function handleToggle(tenantId, currentStatus) {
+            var newStatus = currentStatus === 'suspenso' ? 'ativo' : 'suspenso';
+            if (newStatus === 'suspenso' && !confirm('Suspender a corretora "' + tenantId + '"? Os corretores não poderão acessar.')) return;
+            try {
+                await db.collection('tenants').doc(tenantId).update({ status: newStatus });
+                showToast('Corretora ' + (newStatus === 'suspenso' ? 'suspensa' : 'ativada') + '.', 'success');
+                allTenants = [];
+                loadCorretoras();
+            } catch (e) {
+                showToast('Erro: ' + e.message, 'error');
+            }
+        }
+
+        async function handleDelete(tenantId, tenantNome) {
+            if (!tenantId) return;
+            if (TENANTS_EXCLUSAO_PROIBIDA.indexOf(tenantId) !== -1) {
+                showToast('Esta corretora não pode ser excluída.', 'warning');
+                return;
+            }
+            var msg = 'Excluir permanentemente a corretora "' + tenantNome + '" (' + tenantId + ')?\n\n' +
+                'Isso remove o cadastro na plataforma. Registros antigos de leads ou corretores podem continuar no banco com este tenantId.';
+            if (!confirm(msg)) return;
+            try {
+                await db.collection('tenants').doc(tenantId).delete();
+                showToast('Corretora excluída.', 'success');
+                allTenants = [];
+                await loadCorretoras();
+                loadDashboard();
+            } catch (e) {
+                showToast('Erro ao excluir: ' + e.message, 'error');
+            }
+        }
+
+        // ═══════════ CORRETORES GLOBAIS ═══════════
+        var allCorretoresGlobal = [];
+        var corretoresTenantMap = {};
+
+        async function loadAllCorretores() {
+            var tbody = document.getElementById('corretoresGlobalBody');
+            var empty = document.getElementById('corretoresGlobalEmpty');
+            if (!tbody) return;
+
+            try {
+                if (allTenants.length === 0) {
+                    var tSnap = await db.collection('tenants').get();
+                    allTenants = tSnap.docs.map(function(d) { return { id: d.id, ...d.data() }; });
+                }
+
+                var select = document.getElementById('filterCorretoraTenant');
+                if (select && select.options.length <= 1) {
+                    allTenants.filter(function(t) { return t.id !== PLATFORM_TENANT_ID; }).forEach(function(t) {
+                        var opt = document.createElement('option');
+                        opt.value = t.id;
+                        opt.textContent = t.nome || t.nomeFantasia || t.id;
+                        select.appendChild(opt);
+                    });
+                }
+
+                corretoresTenantMap = {};
+                allTenants.forEach(function(t) {
+                    corretoresTenantMap[t.id] = t.nome || t.nomeFantasia || t.id;
+                });
+
+                if (allCorretoresGlobal.length === 0) {
+                    var corretoresSnap = await db.collection('corretores').get();
+                    allCorretoresGlobal = corretoresSnap.docs.map(function(d) { return { id: d.id, ...d.data() }; });
+                    allCorretoresGlobal.sort(function(a, b) {
+                        var da = a.dataCadastro ? (a.dataCadastro.toDate ? a.dataCadastro.toDate() : new Date(a.dataCadastro)) : new Date(0);
+                        var db2 = b.dataCadastro ? (b.dataCadastro.toDate ? b.dataCadastro.toDate() : new Date(b.dataCadastro)) : new Date(0);
+                        return db2 - da;
+                    });
+                }
+
+                renderAllCorretores(allCorretoresGlobal);
+
+            } catch (e) {
+                console.error('[Corretores Global]', e);
+                tbody.innerHTML = '<tr><td colspan="9" style="color:var(--danger);">Erro ao carregar corretores: ' + escapeHtml(e.message) + '</td></tr>';
+            }
+        }
+
+        function renderAllCorretores(list) {
+            var tbody = document.getElementById('corretoresGlobalBody');
+            var empty = document.getElementById('corretoresGlobalEmpty');
+            var summary = document.getElementById('corretoresSummary');
+
+            var totalAtivos = list.filter(function(c) { return c.ativo && (c.status === 'aprovado' || !c.status); }).length;
+            var totalInativos = list.filter(function(c) { return !c.ativo || c.status === 'bloqueado'; }).length;
+            var totalPendentes = list.filter(function(c) { return c.status === 'pendente'; }).length;
+
+            if (summary) {
+                summary.innerHTML =
+                    '<div class="plat-corr-stat"><span class="plat-corr-stat-val green">' + totalAtivos + '</span> ativos</div>' +
+                    '<div class="plat-corr-stat"><span class="plat-corr-stat-val red">' + totalInativos + '</span> inativos</div>' +
+                    '<div class="plat-corr-stat"><span class="plat-corr-stat-val orange">' + totalPendentes + '</span> pendentes</div>' +
+                    '<div class="plat-corr-stat"><span class="plat-corr-stat-val blue">' + list.length + '</span> total exibido</div>';
+            }
+
+            if (list.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = '';
+                return;
+            }
+            empty.style.display = 'none';
+
+            var tipoLabels = { admin: 'Administrador', corretor: 'Corretor', supervisor: 'Supervisor', atendente: 'Pós-Venda', avulso: 'Avulso', testador: 'Testador' };
+            var tipoIcons = { admin: 'shield', corretor: 'user', supervisor: 'briefcase', atendente: 'headphones', avulso: 'user-check', testador: 'flask-conical' };
+
+            var tenantIds = {};
+            allTenants.forEach(function(t) { tenantIds[t.id] = true; });
+
+            tbody.innerHTML = list.map(function(c) {
+                var tenantNome = corretoresTenantMap[c.tenantId] || c.tenantId || '—';
+                var tenantExiste = !!(c.tenantId && tenantIds[c.tenantId]);
+                var tipo = c.tipo || 'corretor';
+                var tipoLabel = tipoLabels[tipo] || tipo;
+                var tipoIcon = tipoIcons[tipo] || 'user';
+                var isAtivo = c.ativo && (c.status === 'aprovado' || !c.status);
+                var statusLabel = c.status === 'pendente' ? 'Pendente' : (isAtivo ? 'Ativo' : 'Inativo');
+                var statusClass = c.status === 'pendente' ? 'pendente' : (isAtivo ? 'aprovado' : 'inativo');
+                var whatsapp = c.whatsapp || '—';
+                if (whatsapp.length >= 10 && whatsapp !== '—') {
+                    whatsapp = '(' + whatsapp.slice(0,2) + ') ' + whatsapp.slice(2,7) + '-' + whatsapp.slice(7);
+                }
+                var tenantTag = tenantExiste
+                    ? '<span class="plat-tenant-tag">' + escapeHtml(tenantNome) + '</span>'
+                    : '<span class="plat-tenant-tag" style="background:#FEE2E2;color:#DC2626;border-color:#FECACA;" title="Tenant inexistente — corretor órfão">' + escapeHtml(tenantNome) + ' ⚠</span>';
+
+                return '<tr data-nome="' + escapeAttr((c.nome || '').toLowerCase()) + '" data-email="' + escapeAttr((c.email || '').toLowerCase()) + '" data-whatsapp="' + escapeAttr(c.whatsapp || '') + '" data-tenant="' + escapeAttr(c.tenantId || '') + '" data-status="' + escapeAttr(isAtivo ? 'ativo' : (c.status === 'pendente' ? 'pendente' : 'inativo')) + '" data-tipo="' + escapeAttr(tipo) + '" data-cid="' + escapeAttr(c.id) + '">' +
+                    '<td><strong>' + escapeHtml(c.nome || '—') + '</strong>' +
+                    (c.email ? '<br><span style="font-size:11px;color:var(--text-muted);">' + escapeHtml(c.email) + '</span>' : '') + '</td>' +
+                    '<td>' + tenantTag + '</td>' +
+                    '<td><span class="plat-tipo-tag"><i data-lucide="' + tipoIcon + '" class="lucide" style="width:12px;height:12px"></i> ' + escapeHtml(tipoLabel) + '</span></td>' +
+                    '<td style="font-size:12px;">' + escapeHtml(whatsapp) + '</td>' +
+                    '<td style="font-size:12px;">' + escapeHtml(c.cidade || '—') + '</td>' +
+                    '<td style="font-size:12px;font-weight:600;">' + (c.percentual || 0) + '%</td>' +
+                    '<td style="font-size:12px;font-weight:600;">' + (c.totalIndicacoes || 0) + '</td>' +
+                    '<td><span class="status-badge ' + statusClass + '">' + statusLabel + '</span></td>' +
+                    '<td class="actions-cell">' +
+                    '<button type="button" class="btn-icon btn-edit" data-corr-action="detalhes" title="Ver detalhes"><i data-lucide="eye" class="lucide"></i></button>' +
+                    '<button type="button" class="btn-icon btn-toggle ' + (isAtivo ? '' : 'off') + '" data-corr-action="toggle" title="' + (isAtivo ? 'Pausar corretor' : 'Reativar corretor') + '" style="background:' + (isAtivo ? 'var(--warning-light);color:#92400e' : 'var(--success-light);color:var(--success)') + ';"><i data-lucide="' + (isAtivo ? 'pause' : 'play') + '" class="lucide"></i></button>' +
+                    '<button type="button" class="btn-icon btn-delete" data-corr-action="delete" title="Excluir corretor"><i data-lucide="trash-2" class="lucide"></i></button>' +
+                    (tenantExiste ? '<button type="button" class="btn-icon" data-corr-action="impersonate" title="Entrar na corretora" style="background:var(--secondary-light);color:var(--secondary);"><i data-lucide="log-in" class="lucide"></i></button>' : '') +
+                    (tenantExiste ? '<button type="button" class="btn-icon" data-corr-action="impersonate-corretor" title="Ver como corretor" style="background:#EEF2FF;color:#4338CA;"><i data-lucide="eye" class="lucide"></i></button>' : '') +
+                    '</td></tr>';
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function filterAllCorretores() {
+            var q = (document.getElementById('searchCorretores').value || '').toLowerCase().trim();
+            var tenant = document.getElementById('filterCorretoraTenant').value;
+            var status = document.getElementById('filterCorretorStatus').value;
+            var tipo = document.getElementById('filterCorretorTipo').value;
+
+            var filtered = allCorretoresGlobal.filter(function(c) {
+                if (tenant && c.tenantId !== tenant) return false;
+                if (tipo && (c.tipo || 'corretor') !== tipo) return false;
+                if (status) {
+                    var isAtivo = c.ativo && (c.status === 'aprovado' || !c.status);
+                    if (status === 'ativo' && !isAtivo) return false;
+                    if (status === 'inativo' && (isAtivo || c.status === 'pendente')) return false;
+                    if (status === 'pendente' && c.status !== 'pendente') return false;
+                }
+                if (q) {
+                    var nome = (c.nome || '').toLowerCase();
+                    var email = (c.email || '').toLowerCase();
+                    var whatsapp = c.whatsapp || '';
+                    if (!nome.includes(q) && !email.includes(q) && !whatsapp.includes(q)) return false;
+                }
+                return true;
+            });
+
+            renderAllCorretores(filtered);
+        }
+
+        document.getElementById('corretoresGlobalBody').addEventListener('click', function(e) {
+            var btn = e.target.closest('[data-corr-action]');
+            if (!btn) return;
+            var row = btn.closest('tr');
+            if (!row) return;
+            var cid = row.getAttribute('data-cid');
+            var action = btn.getAttribute('data-corr-action');
+
+            if (action === 'detalhes') openCorretorDetalhes(cid);
+            else if (action === 'toggle') toggleCorretorGlobal(cid);
+            else if (action === 'delete') deleteCorretorGlobal(cid);
+            else if (action === 'impersonate') {
+                var tid = row.getAttribute('data-tenant');
+                var tname = corretoresTenantMap[tid] || tid;
+                handleImpersonate(tid, tname);
+            } else if (action === 'impersonate-corretor') {
+                var cor = allCorretoresGlobal.find(function(x) { return x.id === cid; });
+                if (!cor) { showToast('Corretor não encontrado.', 'error'); return; }
+                var corTid = cor.tenantId || row.getAttribute('data-tenant');
+                var corTenantNome = corretoresTenantMap[corTid] || corTid;
+                handleImpersonateCorretor(corTid, corTenantNome, cor.id, cor.nome || 'Corretor');
+            }
+        });
+
+        async function toggleCorretorGlobal(corretorId) {
+            var c = allCorretoresGlobal.find(function(x) { return x.id === corretorId; });
+            if (!c) { showToast('Corretor não encontrado.', 'error'); return; }
+            var isAtivo = c.ativo && (c.status === 'aprovado' || !c.status);
+            var acao = isAtivo ? 'pausar' : 'reativar';
+            if (!confirm((isAtivo ? 'Pausar' : 'Reativar') + ' o corretor "' + (c.nome || c.email) + '"?')) return;
+            try {
+                var nowTs = firebase.firestore.FieldValue.serverTimestamp();
+                var updateData = isAtivo
+                    ? { ativo: false, status: 'bloqueado', lastDeactivatedAt: nowTs }
+                    : { ativo: true, status: 'aprovado', lastActivatedAt: nowTs };
+
+                // Ao reativar, aplica baseline para evitar compensação retroativa.
+                if (!isAtivo && c.tenantId) {
+                    try {
+                        var mes = (function() {
+                            var d = new Date();
+                            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+                        })();
+                        var s = await db.collection('corretores')
+                            .where('tenantId', '==', c.tenantId)
+                            .where('ativo', '==', true)
+                            .get();
+                        var maxMes = 0;
+                        s.forEach(function(doc) {
+                            var cd = doc.data() || {};
+                            if (!(cd.status === 'aprovado' || !cd.status)) return;
+                            var count = (cd.ultimoMesContagem === mes) ? Number(cd.indicacoesMes || 0) : 0;
+                            if (Number.isFinite(count) && count > maxMes) maxMes = count;
+                        });
+                        updateData.balanceBaselineMes = mes;
+                        updateData.balanceBaselineCount = maxMes;
+                    } catch (_) {}
+                }
+                await db.collection('corretores').doc(corretorId).update(updateData);
+                c.ativo = updateData.ativo;
+                c.status = updateData.status;
+                var totalAtivos = allCorretoresGlobal.filter(function(x) { return x.ativo && (x.status === 'aprovado' || !x.status); }).length;
+                document.getElementById('kpiCorretores').textContent = totalAtivos;
+                renderAllCorretores(allCorretoresGlobal);
+                showToast('Corretor ' + (isAtivo ? 'pausado' : 'reativado') + ' com sucesso.', 'success');
+            } catch (e) {
+                console.error('[Toggle Corretor]', e);
+                showToast('Erro ao ' + acao + ': ' + e.message, 'error');
+            }
+        }
+
+        async function deleteCorretorGlobal(corretorId) {
+            var c = allCorretoresGlobal.find(function(x) { return x.id === corretorId; });
+            if (!c) { showToast('Corretor não encontrado.', 'error'); return; }
+            var leadsSnap = await db.collection('indicacoes').where('corretorId', '==', corretorId).limit(1).get();
+            if (!leadsSnap.empty) {
+                if (!confirm('O corretor "' + (c.nome || c.email) + '" possui leads vinculados. Tem certeza que deseja excluir? Os leads NÃO serão removidos.')) return;
+            } else {
+                if (!confirm('Excluir o corretor "' + (c.nome || c.email) + '"? Esta ação não pode ser desfeita.')) return;
+            }
+            try {
+                await db.collection('corretores').doc(corretorId).delete();
+                allCorretoresGlobal = allCorretoresGlobal.filter(function(x) { return x.id !== corretorId; });
+                var totalAtivos = allCorretoresGlobal.filter(function(x) { return x.ativo && (x.status === 'aprovado' || !x.status); }).length;
+                document.getElementById('kpiCorretores').textContent = totalAtivos;
+                renderAllCorretores(allCorretoresGlobal);
+                showToast('Corretor "' + (c.nome || c.email) + '" excluído com sucesso.', 'success');
+            } catch (e) {
+                console.error('[Delete Corretor]', e);
+                showToast('Erro ao excluir: ' + e.message, 'error');
+            }
+        }
+
+        function openCorretorDetalhes(corretorId) {
+            var c = allCorretoresGlobal.find(function(x) { return x.id === corretorId; });
+            if (!c) { showToast('Corretor não encontrado.', 'error'); return; }
+
+            var tenantNome = corretoresTenantMap[c.tenantId] || c.tenantId || '—';
+            var tipoLabels = { admin: 'Administrador', corretor: 'Corretor', supervisor: 'Supervisor', atendente: 'Pós-Venda', avulso: 'Avulso', testador: 'Testador' };
+            var isAtivo = c.ativo && (c.status === 'aprovado' || !c.status);
+            var statusLabel = c.status === 'pendente' ? 'Pendente' : (isAtivo ? 'Ativo' : 'Inativo');
+            var statusClass = c.status === 'pendente' ? 'pendente' : (isAtivo ? 'aprovado' : 'inativo');
+
+            var whatsapp = c.whatsapp || '—';
+            if (whatsapp.length >= 10 && whatsapp !== '—') {
+                whatsapp = '(' + whatsapp.slice(0,2) + ') ' + whatsapp.slice(2,7) + '-' + whatsapp.slice(7);
+            }
+
+            var dataCad = c.dataCadastro?.toDate ? c.dataCadastro.toDate().toLocaleDateString('pt-BR') : '—';
+
+            document.getElementById('corretorDetalheNome').textContent = c.nome || 'Corretor';
+
+            var tenantOptions = allTenants.map(function(t) {
+                var sel = t.id === c.tenantId ? ' selected' : '';
+                return '<option value="' + escapeAttr(t.id) + '"' + sel + '>' + escapeHtml(t.nome || t.nomeFantasia || t.id) + '</option>';
+            }).join('');
+
+            var curTipo = c.tipo || 'corretor';
+            var tipoOpts = [
+                ['admin', 'Administrador (acesso ao painel da corretora)'],
+                ['corretor', 'Corretor'],
+                ['supervisor', 'Supervisor'],
+                ['atendente', 'Pós-Venda / Atendente'],
+                ['avulso', 'Avulso'],
+                ['testador', 'Testador']
+            ].map(function(row) {
+                return '<option value="' + escapeAttr(row[0]) + '"' + (curTipo === row[0] ? ' selected' : '') + '>' + escapeHtml(row[1]) + '</option>';
+            }).join('');
+
+            var body = document.getElementById('corretorDetalheBody');
+            body.innerHTML =
+                '<input type="hidden" id="platEditCorretorId" value="' + escapeAttr(corretorId) + '">' +
+                '<p style="font-size:12px;color:var(--text-muted);margin-bottom:14px;line-height:1.45;">Altere a <strong>corretora</strong> e o <strong>tipo</strong>. Administradores aparecem no mapa <code>usuarios</code> do tenant e recebem permissão no login (token). Peça ao usuário para sair e entrar de novo após salvar.</p>' +
+                '<div class="form-group" style="margin-bottom:12px;"><label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">Corretora (tenant)</label>' +
+                '<select id="platEditCorretorTenant" style="width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:8px;font-size:14px;background:var(--bg-input);color:var(--text-primary);">' + tenantOptions + '</select></div>' +
+                '<div class="form-group" style="margin-bottom:12px;"><label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">Tipo de acesso</label>' +
+                '<select id="platEditCorretorTipo" style="width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:8px;font-size:14px;background:var(--bg-input);color:var(--text-primary);">' + tipoOpts + '</select></div>' +
+                '<div class="plat-corr-detail-grid" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">' +
+                '<div class="plat-corr-detail-row"><span class="plat-corr-detail-label">Email</span><span class="plat-corr-detail-val">' + escapeHtml(c.email || '—') + '</span></div>' +
+                '<div class="plat-corr-detail-row"><span class="plat-corr-detail-label">WhatsApp</span><span class="plat-corr-detail-val">' + escapeHtml(whatsapp) + '</span></div>' +
+                '<div class="plat-corr-detail-row"><span class="plat-corr-detail-label">Cidade</span><span class="plat-corr-detail-val">' + escapeHtml(c.cidade || '—') + '</span></div>' +
+                '<div class="plat-corr-detail-row"><span class="plat-corr-detail-label">Comissão</span><span class="plat-corr-detail-val">' + (c.percentual || 0) + '%</span></div>' +
+                '<div class="plat-corr-detail-row"><span class="plat-corr-detail-label">Leads</span><span class="plat-corr-detail-val">' + (c.totalIndicacoes || 0) + '</span></div>' +
+                '<div class="plat-corr-detail-row"><span class="plat-corr-detail-label">Status</span><span class="plat-corr-detail-val"><span class="status-badge ' + statusClass + '">' + statusLabel + '</span></span></div>' +
+                '<div class="plat-corr-detail-row"><span class="plat-corr-detail-label">Cadastro</span><span class="plat-corr-detail-val">' + dataCad + '</span></div>' +
+                '</div>';
+
+            var footer = document.getElementById('corretorDetalheFooter');
+            footer.innerHTML =
+                '<button type="button" class="btn-add" onclick="closeCorretorDetalhes()" style="background:var(--text-muted);">Cancelar</button>' +
+                '<button type="button" class="btn-add" onclick="salvarEdicaoCorretorPlataforma()" id="btnSalvarCorretorPlat"><i data-lucide="save" class="lucide" style="width:14px;height:14px"></i> Salvar alterações</button>' +
+                '<button type="button" class="btn-add" onclick="closeCorretorDetalhes();handleImpersonate(\'' + escapeAttr(c.tenantId) + '\',\'' + escapeAttr(tenantNome) + '\')" style="background:var(--secondary-light);color:var(--secondary);"><i data-lucide="log-in" class="lucide" style="width:14px;height:14px"></i> Entrar na corretora</button>' +
+                '<button type="button" class="btn-add" onclick="closeCorretorDetalhes();handleImpersonateCorretor(\'' + escapeAttr(c.tenantId) + '\',\'' + escapeAttr(tenantNome) + '\',\'' + escapeAttr(c.id) + '\',\'' + escapeAttr(c.nome || 'Corretor') + '\')" style="background:#EEF2FF;color:#4338CA;"><i data-lucide="eye" class="lucide" style="width:14px;height:14px"></i> Ver como corretor</button>';
+
+            document.getElementById('modalCorretorDetalhes').classList.add('open');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        async function salvarEdicaoCorretorPlataforma() {
+            var cid = document.getElementById('platEditCorretorId');
+            if (!cid) return;
+            var corretorId = cid.value;
+            var tenantId = document.getElementById('platEditCorretorTenant').value;
+            var tipo = document.getElementById('platEditCorretorTipo').value;
+            var btn = document.getElementById('btnSalvarCorretorPlat');
+            if (btn) { btn.disabled = true; }
+            try {
+                var token = await currentUser.getIdToken();
+                var resp = await fetch('/api/admin/update-corretor-platform', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ corretorId, tenantId, tipo })
+                });
+                var data = await resp.json();
+                if (!resp.ok) {
+                    showToast(data.error || 'Erro ao salvar.', 'error');
+                    if (btn) btn.disabled = false;
+                    return;
+                }
+                var c = allCorretoresGlobal.find(function(x) { return x.id === corretorId; });
+                if (c) {
+                    c.tenantId = tenantId;
+                    c.tipo = tipo;
+                }
+                corretoresTenantMap[tenantId] = corretoresTenantMap[tenantId] || tenantId;
+                var tdoc = allTenants.find(function(t) { return t.id === tenantId; });
+                if (tdoc) corretoresTenantMap[tenantId] = tdoc.nome || tdoc.nomeFantasia || tenantId;
+                filterAllCorretores();
+                showToast(data.message || 'Salvo! Usuário deve sair e entrar novamente.', 'success');
+                closeCorretorDetalhes();
+            } catch (e) {
+                showToast('Erro: ' + e.message, 'error');
+            }
+            if (btn) btn.disabled = false;
+        }
+
+        function closeCorretorDetalhes() { document.getElementById('modalCorretorDetalhes').classList.remove('open'); }
+
+        // ═══════════ MONITORAMENTO — ALERTAS ═══════════
+        async function loadAlertas() {
+            var lista = document.getElementById('alertasLista');
+            var empty = document.getElementById('alertasEmpty');
+            if (!lista || !empty) return;
+            try {
+                var snap = await db.collection('alertas').orderBy('criadoEm', 'desc').limit(50).get();
+                var docs = snap.docs;
+                var pendentes = docs.filter(function(d) { return !d.data().resolvido; });
+                var countEl = document.getElementById('kpiAlertas');
+                if (countEl) countEl.textContent = pendentes.length;
+                var btnResolver = document.getElementById('btnResolverTodosAlertas');
+                if (btnResolver) btnResolver.style.display = pendentes.length > 0 ? 'inline-flex' : 'none';
+                if (docs.length === 0) {
+                    lista.innerHTML = '';
+                    empty.style.display = 'block';
+                } else {
+                    empty.style.display = 'none';
+                    var labels = { firestore: 'Banco de dados', whatsapp: 'WhatsApp', email: 'Email', sistema: 'Sistema' };
+                    var sevClass = { critico: 'alertas-item-critico', aviso: 'alertas-item-aviso', info: 'alertas-item-info' };
+                    lista.innerHTML = docs.map(function(doc) {
+                        var d = doc.data();
+                        var tipo = d.tipo || 'sistema';
+                        var sev = d.severidade || 'aviso';
+                        var resolvido = d.resolvido === true;
+                        var repeticoes = d.repeticoes || 1;
+                        var autoResolvido = d.resolvidoPor === 'auto';
+                        var data = d.criadoEm?.toDate ? d.criadoEm.toDate() : new Date();
+                        var dataStr = data.toLocaleString('pt-BR');
+                        var ultimaOc = d.ultimaOcorrencia?.toDate ? d.ultimaOcorrencia.toDate().toLocaleString('pt-BR') : null;
+                        return '<div class="alertas-item ' + (sevClass[sev] || '') + ' ' + (resolvido ? 'alertas-item-resolvido' : '') + '">' +
+                            '<div class="alertas-item-header">' +
+                            '<span class="alertas-item-tipo">' + (labels[tipo] || tipo) + '</span>' +
+                            '<span class="alertas-item-sev">' + sev + '</span>' +
+                            (repeticoes > 1 ? '<span class="alertas-item-badge" style="background:#6366f1;color:#fff;" title="×' + repeticoes + '">×' + repeticoes + '</span>' : '') +
+                            (resolvido ? '<span class="alertas-item-badge">' + (autoResolvido ? '✓ Auto-resolvido' : 'Resolvido') + '</span>' : '') +
+                            '<span class="alertas-item-data">' + dataStr + '</span></div>' +
+                            '<div class="alertas-item-msg">' + escapeHtml(d.mensagem || '') + '</div>' +
+                            (ultimaOc && repeticoes > 1 ? '<div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Última ocorrência: ' + ultimaOc + '</div>' : '') +
+                            (!resolvido ? '<button class="btn-sm btn-alert-resolve" onclick="marcarAlertaResolvido(\'' + doc.id + '\')">Marcar resolvido</button>' : '') +
+                            '</div>';
+                    }).join('');
+                }
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            } catch (e) {
+                lista.innerHTML = '<p style="color:var(--danger);">Erro ao carregar alertas.</p>';
+                empty.style.display = 'none';
+            }
+        }
+
+        async function marcarAlertaResolvido(id) {
+            try {
+                await db.collection('alertas').doc(id).update({ resolvido: true, resolvidoEm: new Date(), resolvidoPor: currentUser.email });
+                showToast('Alerta marcado como resolvido.', 'success');
+                loadAlertas();
+            } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+        }
+
+        async function resolverTodosAlertas() {
+            try {
+                var snap = await db.collection('alertas').where('resolvido', '==', false).get();
+                if (snap.empty) { showToast('Nenhum alerta pendente.', 'info'); return; }
+                var batch = db.batch();
+                snap.docs.forEach(function(doc) { batch.update(doc.ref, { resolvido: true, resolvidoEm: new Date(), resolvidoPor: currentUser.email }); });
+                await batch.commit();
+                showToast(snap.size + ' alerta(s) resolvido(s).', 'success');
+                loadAlertas();
+            } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+        }
+
+        // ═══════════ MONITORAMENTO — HEALTH CHECK ═══════════
+        async function runHealthCheck() {
+            try {
+                var token = await currentUser.getIdToken();
+                var resp = await fetch('/api/health/check', { headers: { 'Authorization': 'Bearer ' + token } });
+                var data = await resp.json();
+                updateHealthDot('Firestore', data.results?.firestore);
+                updateHealthDot('Whatsapp', data.results?.whatsapp);
+                updateHealthDot('Email', data.results?.email);
+            } catch (e) {
+                console.warn('[Health]', e.message);
+            }
+        }
+        function updateHealthDot(name, result) {
+            var dot = document.getElementById('healthDot' + name);
+            var status = document.getElementById('healthStatus' + name);
+            if (!dot || !status) return;
+            if (!result) { dot.className = 'plat-health-dot unknown'; status.textContent = 'Sem dados'; return; }
+            if (result.skip) { dot.className = 'plat-health-dot unknown'; status.textContent = 'Não configurado'; return; }
+            if (result.ok) { dot.className = 'plat-health-dot ok'; status.textContent = 'Operacional'; }
+            else { dot.className = 'plat-health-dot err'; status.textContent = result.error || 'Falha'; }
+        }
+
+        // ═══════════ MONITORAMENTO — CRON LOGS ═══════════
+        async function loadCronLogs() {
+            var container = document.getElementById('cronLogsList');
+            if (!container) return;
+            try {
+                var snap = await db.collection('cronLogs').orderBy('timestamp', 'desc').limit(15).get();
+                if (snap.empty) {
+                    container.innerHTML = '<div class="empty-state"><i data-lucide="timer" class="lucide icon-empty"></i><h3>Nenhum log registrado</h3><p>Os logs aparecerão após a próxima execução dos crons.</p></div>';
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    return;
+                }
+                container.innerHTML = snap.docs.map(function(doc) {
+                    var d = doc.data();
+                    var ts = d.timestamp?.toDate ? d.timestamp.toDate() : new Date();
+                    var timeStr = ts.toLocaleString('pt-BR');
+                    var labels = { automacoes: 'Automações', followup: 'Follow-ups', health: 'Health Check' };
+                    var detail = d.ok ? ('Processados: ' + (d.processed || 0)) : ('Erro: ' + (d.error || 'desconhecido'));
+                    return '<div class="plat-cron-item">' +
+                        '<span class="plat-cron-badge ' + (d.ok ? 'ok' : 'fail') + '">' + (d.ok ? 'OK' : 'ERRO') + '</span>' +
+                        '<span class="plat-cron-tipo">' + (labels[d.tipo] || d.tipo) + '</span>' +
+                        '<span class="plat-cron-detail">' + escapeHtml(detail) + '</span>' +
+                        '<span class="plat-cron-time">' + timeStr + '</span></div>';
+                }).join('');
+            } catch (e) {
+                container.innerHTML = '<p style="color:var(--danger);">Erro ao carregar logs.</p>';
+            }
+        }
+
+        // ═══════════ CONFIG — Evolution ═══════════
+        async function loadPlatformConfig() {
+            try {
+                // Evolution (global = crmsaude)
+                var evoDoc = await db.collection('configuracoes').doc('evolution').get();
+                if (evoDoc.exists) {
+                    var e = evoDoc.data();
+                    document.getElementById('platEvoUrl').value = e.apiUrl || e.baseUrl || '';
+                    document.getElementById('platEvoKey').value = e.apiKey || '';
+                    document.getElementById('platEvoInst').value = e.instanceName || '';
+                    document.getElementById('platEvoSecret').value = e.evolutionSecret || '';
+                    var st = document.getElementById('platEvoStatus');
+                    if (st) st.innerHTML = (e.apiUrl || e.baseUrl) ? '<span class="status-badge aprovado">Configurado</span>' : '';
+                }
+
+                // Telefonia (global = crmsaude)
+                var phoneDoc = await db.collection('tenants').doc('crmsaude').get();
+                if (phoneDoc.exists && phoneDoc.data().telefonia) {
+                    var p = phoneDoc.data().telefonia;
+                    document.getElementById('platTwilioSid').value = p.accountSid || '';
+                    document.getElementById('platTwilioAuth').value = p.authToken || '';
+                    document.getElementById('platTwilioApiKey').value = p.apiKeySid || '';
+                    document.getElementById('platTwilioApiSecret').value = p.apiKeySecret || '';
+                    document.getElementById('platTwilioAppSid').value = p.twimlAppSid || '';
+                    document.getElementById('platTwilioPhone').value = p.phoneNumber || '';
+                    var pst = document.getElementById('platPhoneStatus');
+                    if (pst) pst.innerHTML = p.accountSid ? '<span class="status-badge aprovado">Configurado</span>' : '';
+                }
+
+                // Email
+                var sysDoc = await db.collection('configuracoes').doc('sistema').get();
+                if (sysDoc.exists) {
+                    document.getElementById('platEmailDomain').value = sysDoc.data().emailDomain || '';
+                    var est = document.getElementById('platEmailStatus');
+                    if (est && sysDoc.data().emailDomain) est.innerHTML = '<span class="status-badge aprovado">' + sysDoc.data().emailDomain + '</span>';
+
+                    // Admins list
+                    var admins = sysDoc.data().admins || [];
+                    var lista = document.getElementById('platAdminsLista');
+                    if (lista) {
+                        lista.innerHTML = admins.map(function(email) {
+                            return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);">' +
+                                '<i data-lucide="shield" class="lucide" style="width:14px;height:14px;color:var(--secondary)"></i>' +
+                                '<span style="flex:1;font-size:14px;">' + escapeHtml(email) + '</span>' +
+                                '<button class="btn-icon btn-delete" onclick="platRemoveAdmin(\'' + escapeHtml(email) + '\')" title="Remover"><i data-lucide="trash-2" class="lucide"></i></button></div>';
+                        }).join('');
+                    }
+                }
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            } catch (e) {
+                console.error('[Config]', e);
+            }
+        }
+
+        async function platSaveEvo() {
+            var url = document.getElementById('platEvoUrl').value.trim().replace(/\/+$/, '');
+            var key = document.getElementById('platEvoKey').value.trim();
+            var inst = document.getElementById('platEvoInst').value.trim();
+            var secret = document.getElementById('platEvoSecret').value.trim();
+            if (!url || !key || !inst) { showToast('Preencha URL, API Key e Instância.', 'warning'); return; }
+            try {
+                await db.collection('configuracoes').doc('evolution').set({ apiUrl: url, apiKey: key, instanceName: inst, evolutionSecret: secret }, { merge: true });
+                showToast('Evolution API salva com sucesso.', 'success');
+                loadPlatformConfig();
+            } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+        }
+
+        async function platSavePhone() {
+            var data = {
+                accountSid: document.getElementById('platTwilioSid').value.trim(),
+                authToken: document.getElementById('platTwilioAuth').value.trim(),
+                apiKeySid: document.getElementById('platTwilioApiKey').value.trim(),
+                apiKeySecret: document.getElementById('platTwilioApiSecret').value.trim(),
+                twimlAppSid: document.getElementById('platTwilioAppSid').value.trim(),
+                phoneNumber: document.getElementById('platTwilioPhone').value.trim()
+            };
+            if (!data.accountSid || !data.authToken) { showToast('Account SID e Auth Token são obrigatórios.', 'warning'); return; }
+            try {
+                await db.collection('tenants').doc('crmsaude').set({ telefonia: data }, { merge: true });
+                showToast('Twilio salvo com sucesso.', 'success');
+                loadPlatformConfig();
+            } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+        }
+
+        async function platSaveEmail() {
+            var domain = document.getElementById('platEmailDomain').value.trim().toLowerCase();
+            if (!domain || !domain.includes('.')) { showToast('Domínio inválido.', 'warning'); return; }
+            try {
+                await db.collection('configuracoes').doc('sistema').update({ emailDomain: domain });
+                showToast('Domínio de email salvo.', 'success');
+                loadPlatformConfig();
+            } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+        }
+
+        async function platAddAdmin() {
+            var email = document.getElementById('platAdminEmail').value.trim().toLowerCase();
+            if (!email || !email.includes('@')) { showToast('Email inválido.', 'warning'); return; }
+            try {
+                await db.collection('configuracoes').doc('sistema').update({ admins: firebase.firestore.FieldValue.arrayUnion(email) });
+                document.getElementById('platAdminEmail').value = '';
+                showToast('Admin adicionado.', 'success');
+                loadPlatformConfig();
+            } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+        }
+
+        async function platRemoveAdmin(email) {
+            if (!confirm('Remover "' + email + '" dos super admins?')) return;
+            try {
+                await db.collection('configuracoes').doc('sistema').update({ admins: firebase.firestore.FieldValue.arrayRemove(email) });
+                showToast('Admin removido.', 'success');
+                loadPlatformConfig();
+            } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+        }
+
+        // Health check periódico
+        setInterval(function() {
+            if (document.getElementById('tab-monitoramento')?.classList.contains('active')) runHealthCheck();
+        }, 30000);
+
+        // ═══════════ SUPORTE ═══════════
+        var cachedTenantsList = [];
+
+        async function loadTickets() {
+            var container = document.getElementById('ticketsList');
+            if (!container) return;
+            var filter = document.getElementById('suporteStatusFilter').value;
+            try {
+                var query = db.collection('suporte').orderBy('criadoEm', 'desc').limit(100);
+                if (filter !== 'todos') query = query.where('status', '==', filter);
+                var snap = await query.get();
+                if (snap.empty) {
+                    container.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:30px;">Nenhum ticket ' + (filter !== 'todos' ? 'com status "' + filter.replace('_', ' ') + '"' : '') + '.</p>';
+                    return;
+                }
+                container.innerHTML = snap.docs.map(function(doc) {
+                    var d = doc.data();
+                    var statusColors = { aberto: '#EF4444', em_andamento: '#F59E0B', resolvido: '#22C55E' };
+                    var statusLabels = { aberto: 'Aberto', em_andamento: 'Em andamento', resolvido: 'Resolvido' };
+                    var dt = d.criadoEm ? new Date(d.criadoEm.seconds * 1000).toLocaleString('pt-BR') : '—';
+                    var notasCount = (d.notas || []).length;
+                    return '<div class="config-card" style="cursor:pointer;padding:16px;margin:0;" onclick="openTicketDetalhes(\'' + doc.id + '\')">' +
+                        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
+                        '<div style="flex:1;min-width:200px;">' +
+                        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">' +
+                        '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + (statusColors[d.status] || '#999') + ';"></span>' +
+                        '<strong style="font-size:14px;">' + escapeHtml(d.assunto || 'Sem assunto') + '</strong>' +
+                        '</div>' +
+                        '<div style="font-size:12px;color:var(--text-muted);">' + escapeHtml(d.tenantNome || d.tenantId || '—') + ' · ' + dt + (notasCount > 0 ? ' · ' + notasCount + ' nota(s)' : '') + '</div>' +
+                        '</div>' +
+                        '<span class="status-badge" style="background:' + (statusColors[d.status] || '#999') + '15;color:' + (statusColors[d.status] || '#999') + ';font-size:11px;padding:4px 10px;border-radius:6px;font-weight:700;">' + (statusLabels[d.status] || d.status) + '</span>' +
+                        '</div></div>';
+                }).join('');
+            } catch (e) {
+                container.innerHTML = '<p style="color:var(--error);text-align:center;">Erro: ' + escapeHtml(e.message) + '</p>';
+            }
+        }
+
+        function openNovoTicket() {
+            var select = document.getElementById('ticketTenantId');
+            if (cachedTenantsList.length > 0) {
+                select.innerHTML = '<option value="">Selecione...</option>' + cachedTenantsList.map(function(t) { return '<option value="' + t.id + '">' + escapeHtml(t.nome || t.id) + '</option>'; }).join('');
+            }
+            document.getElementById('ticketAssunto').value = '';
+            document.getElementById('ticketDescricao').value = '';
+            document.getElementById('modalNovoTicket').classList.add('active');
+        }
+        function closeNovoTicket() { document.getElementById('modalNovoTicket').classList.remove('active'); }
+
+        async function criarTicket() {
+            var tid = document.getElementById('ticketTenantId').value;
+            var assunto = document.getElementById('ticketAssunto').value.trim();
+            var descricao = document.getElementById('ticketDescricao').value.trim();
+            if (!tid) { showToast('Selecione a corretora.', 'warning'); return; }
+            if (!assunto) { showToast('Preencha o assunto.', 'warning'); return; }
+            var btn = document.getElementById('btnCriarTicket');
+            btn.disabled = true;
+            var tenant = cachedTenantsList.find(function(t) { return t.id === tid; });
+            try {
+                await db.collection('suporte').add({
+                    tenantId: tid,
+                    tenantNome: tenant ? (tenant.nome || tid) : tid,
+                    assunto: assunto,
+                    descricao: descricao,
+                    status: 'aberto',
+                    criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
+                    resolvidoEm: null,
+                    notas: [],
+                    criadoPor: auth.currentUser ? auth.currentUser.email : 'admin'
+                });
+                showToast('Ticket criado com sucesso!', 'success');
+                closeNovoTicket();
+                loadTickets();
+            } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+            btn.disabled = false;
+        }
+
+        async function openTicketDetalhes(ticketId) {
+            var docRef = db.collection('suporte').doc(ticketId);
+            var docSnap = await docRef.get();
+            if (!docSnap.exists) { showToast('Ticket não encontrado.', 'error'); return; }
+            var d = docSnap.data();
+            var dt = d.criadoEm ? new Date(d.criadoEm.seconds * 1000).toLocaleString('pt-BR') : '—';
+            var statusLabels = { aberto: 'Aberto', em_andamento: 'Em andamento', resolvido: 'Resolvido' };
+
+            document.getElementById('ticketDetalheTitulo').textContent = d.assunto || 'Ticket';
+            var body = document.getElementById('ticketDetalheBody');
+            var notas = d.notas || [];
+
+            body.innerHTML =
+                '<div style="margin-bottom:16px;">' +
+                '<p style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">Corretora: <strong>' + escapeHtml(d.tenantNome || d.tenantId) + '</strong> · Criado em: ' + dt + ' · Criado por: ' + escapeHtml(d.criadoPor || '—') + '</p>' +
+                '<p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Status: <strong>' + (statusLabels[d.status] || d.status) + '</strong></p>' +
+                (d.descricao ? '<div style="background:var(--bg-input);border-radius:8px;padding:14px;font-size:13px;line-height:1.6;margin-bottom:16px;">' + escapeHtml(d.descricao).replace(/\n/g, '<br>') + '</div>' : '') +
+                '</div>' +
+                '<h4 style="margin-bottom:10px;font-size:13px;font-weight:700;color:var(--text-secondary);">Notas (' + notas.length + ')</h4>' +
+                (notas.length > 0 ?
+                    notas.map(function(n) {
+                        var ndt = n.data ? new Date(n.data.seconds ? n.data.seconds * 1000 : n.data).toLocaleString('pt-BR') : '';
+                        return '<div style="background:var(--bg-input);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:13px;">' +
+                            '<div style="color:var(--text-muted);font-size:11px;margin-bottom:4px;">' + escapeHtml(n.autor || '') + ' · ' + ndt + '</div>' +
+                            escapeHtml(n.texto || '').replace(/\n/g, '<br>') + '</div>';
+                    }).join('') :
+                    '<p style="color:var(--text-muted);font-size:13px;">Nenhuma nota ainda.</p>'
+                ) +
+                '<div style="margin-top:14px;">' +
+                '<textarea id="ticketNotaTexto" placeholder="Adicionar nota..." rows="3" style="width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:var(--bg-input);color:var(--text-primary);resize:vertical;margin-bottom:8px;"></textarea>' +
+                '<button class="btn-add" onclick="addNota(\'' + ticketId + '\')" style="font-size:12px;padding:6px 14px;"><i data-lucide="message-square-plus" class="lucide" style="width:14px;height:14px"></i> Adicionar Nota</button>' +
+                '</div>';
+
+            var footer = document.getElementById('ticketDetalheFooter');
+            footer.innerHTML = '';
+            if (d.status === 'aberto') {
+                footer.innerHTML = '<button class="btn-add" style="background:#F59E0B;" onclick="updateTicketStatus(\'' + ticketId + '\',\'em_andamento\')">Marcar em andamento</button>' +
+                    '<button class="btn-add" style="background:#22C55E;" onclick="updateTicketStatus(\'' + ticketId + '\',\'resolvido\')">Resolver</button>';
+            } else if (d.status === 'em_andamento') {
+                footer.innerHTML = '<button class="btn-add" style="background:#EF4444;" onclick="updateTicketStatus(\'' + ticketId + '\',\'aberto\')">Reabrir</button>' +
+                    '<button class="btn-add" style="background:#22C55E;" onclick="updateTicketStatus(\'' + ticketId + '\',\'resolvido\')">Resolver</button>';
+            } else {
+                footer.innerHTML = '<button class="btn-add" style="background:#EF4444;" onclick="updateTicketStatus(\'' + ticketId + '\',\'aberto\')">Reabrir</button>';
+            }
+
+            document.getElementById('modalTicketDetalhes').classList.add('active');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+        function closeTicketDetalhes() { document.getElementById('modalTicketDetalhes').classList.remove('active'); }
+
+        async function updateTicketStatus(ticketId, newStatus) {
+            try {
+                var upd = { status: newStatus };
+                if (newStatus === 'resolvido') upd.resolvidoEm = firebase.firestore.FieldValue.serverTimestamp();
+                await db.collection('suporte').doc(ticketId).update(upd);
+                showToast('Status atualizado.', 'success');
+                closeTicketDetalhes();
+                loadTickets();
+            } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+        }
+
+        async function addNota(ticketId) {
+            var texto = document.getElementById('ticketNotaTexto').value.trim();
+            if (!texto) { showToast('Escreva algo na nota.', 'warning'); return; }
+            try {
+                await db.collection('suporte').doc(ticketId).update({
+                    notas: firebase.firestore.FieldValue.arrayUnion({
+                        texto: texto,
+                        autor: auth.currentUser ? auth.currentUser.email : 'admin',
+                        data: new Date()
+                    })
+                });
+                showToast('Nota adicionada.', 'success');
+                openTicketDetalhes(ticketId);
+            } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+        }
+    </script>
+
+    <script src="/assets/js/modules/testes-howto.js?v=1"></script>
+    <script src="/assets/js/modules/testes.js?v=2"></script>
+
+    <!-- Painel Fort Integration -->
+    <script>
+    var pfToken = '';
+
+    async function pfGetHeaders() {
+        var user = auth.currentUser;
+        if (!user) throw new Error('Não autenticado');
+        var idToken = await user.getIdToken();
+        return { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken };
+    }
+
+    async function pfLoadStatus() {
+        try {
+            var headers = await pfGetHeaders();
+            var resp = await fetch('/api/painel-fort/status', { headers: headers });
+            var data = await resp.json();
+
+            document.getElementById('pf-loading').style.display = 'none';
+            document.getElementById('pf-disconnected').style.display = 'none';
+            document.getElementById('pf-connected').style.display = 'none';
+            document.getElementById('pf-error').style.display = 'none';
+
+            if (data.status === 'CONNECTED') {
+                document.getElementById('pf-connected').style.display = 'block';
+                document.getElementById('pf-url').textContent = data.painel_url || '—';
+                document.getElementById('pf-connected-at').textContent = data.connected_at ? new Date(data.connected_at).toLocaleString('pt-BR') : '—';
+                document.getElementById('pf-last-sync').textContent = data.last_sync_at ? new Date(data.last_sync_at).toLocaleString('pt-BR') : 'Nunca';
+                document.getElementById('pf-status-text').textContent = 'Ativo';
+            } else if (data.status === 'ERROR') {
+                document.getElementById('pf-error').style.display = 'block';
+                document.getElementById('pf-error-msg').textContent = data.last_error || 'Erro desconhecido';
+            } else {
+                document.getElementById('pf-disconnected').style.display = 'block';
+            }
+        } catch (e) {
+            document.getElementById('pf-loading').style.display = 'none';
+            document.getElementById('pf-disconnected').style.display = 'block';
+        }
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    async function pfConnect() {
+        try {
+            var headers = await pfGetHeaders();
+            var connKey = document.getElementById('pf-conn-key').value.trim() || 'crmsaude';
+            var apiToken = document.getElementById('pf-api-token').value.trim() || undefined;
+            var body = { connection_key: connKey };
+            if (apiToken) body.api_token = apiToken;
+
+            document.getElementById('pf-btn-connect').disabled = true;
+            document.getElementById('pf-btn-connect').textContent = 'Conectando...';
+
+            var resp = await fetch('/api/painel-fort/connect', { method: 'POST', headers: headers, body: JSON.stringify(body) });
+            var data = await resp.json();
+
+            if (data.success) {
+                pfToken = data.api_token || '';
+                showToast('Conectado ao Painel Fort!', 'success');
+                pfLoadStatus();
+            } else {
+                showToast('Erro: ' + (data.error || 'Falha na conexão'), 'error');
+            }
+        } catch (e) {
+            showToast('Erro: ' + e.message, 'error');
+        } finally {
+            var btn = document.getElementById('pf-btn-connect');
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i data-lucide="plug" class="lucide" style="width:14px;height:14px"></i> Conectar'; }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+    }
+
+    async function pfDisconnect() {
+        if (!confirm('Deseja realmente desconectar do Painel Fort?')) return;
+        try {
+            var headers = await pfGetHeaders();
+            var resp = await fetch('/api/painel-fort/disconnect', { method: 'POST', headers: headers });
+            var data = await resp.json();
+            showToast(data.success ? 'Desconectado.' : ('Erro: ' + data.error), data.success ? 'success' : 'error');
+            pfLoadStatus();
+        } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+    }
+
+    async function pfSync() {
+        try {
+            var headers = await pfGetHeaders();
+            var resp = await fetch('/api/painel-fort/sync', { method: 'POST', headers: headers });
+            var data = await resp.json();
+            showToast(data.success ? 'Sync rápido realizado!' : ('Erro: ' + data.error), data.success ? 'success' : 'error');
+            pfLoadStatus();
+        } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+    }
+
+    async function pfFullSync() {
+        try {
+            showToast('Iniciando Full Sync... Isso pode levar alguns segundos.', 'info');
+            var headers = await pfGetHeaders();
+            var resp = await fetch('/api/painel-fort/full-sync', { method: 'POST', headers: headers });
+            var data = await resp.json();
+
+            document.getElementById('pf-sync-report').style.display = 'block';
+            document.getElementById('pf-sync-report-body').textContent = JSON.stringify(data, null, 2);
+
+            showToast(data.success ? 'Full Sync concluído!' : 'Full Sync com problemas.', data.success ? 'success' : 'warning');
+            pfLoadStatus();
+        } catch (e) { showToast('Erro: ' + e.message, 'error'); }
+    }
+
+    async function pfLoadWebhookLogs() {
+        try {
+            var headers = await pfGetHeaders();
+            var resp = await fetch('/api/admin/activity?type=webhooks&limit=20', { headers: headers });
+            var data = await resp.json();
+            var wrap = document.getElementById('pf-webhook-logs');
+
+            if (!data.logs || data.logs.length === 0) {
+                wrap.innerHTML = '<p style="color:var(--text-muted);">Nenhum webhook enviado ainda.</p>';
+                return;
+            }
+
+            var statusColors = { SENT: '#22c55e', FAILED: '#ef4444', PENDING: '#f59e0b', RETRYING: '#f59e0b' };
+            var html = '<table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="border-bottom:2px solid var(--border);">' +
+                '<th style="text-align:left;padding:6px;">Evento</th>' +
+                '<th style="text-align:left;padding:6px;">Status</th>' +
+                '<th style="text-align:left;padding:6px;">Tentativas</th>' +
+                '<th style="text-align:left;padding:6px;">Data</th>' +
+                '<th style="text-align:left;padding:6px;">Código</th></tr></thead><tbody>';
+
+            data.logs.forEach(function(log) {
+                var color = statusColors[log.status] || 'var(--text-muted)';
+                html += '<tr style="border-bottom:1px solid var(--border);">' +
+                    '<td style="padding:6px;">' + (log.event || '—') + '</td>' +
+                    '<td style="padding:6px;"><span style="color:' + color + ';font-weight:600;">' + (log.status || '—') + '</span></td>' +
+                    '<td style="padding:6px;">' + (log.attempts || 0) + '</td>' +
+                    '<td style="padding:6px;">' + (log.created_at ? new Date(log.created_at).toLocaleString('pt-BR') : '—') + '</td>' +
+                    '<td style="padding:6px;">' + (log.response_code || '—') + '</td></tr>';
+            });
+
+            html += '</tbody></table>';
+            wrap.innerHTML = html;
+        } catch (e) {
+            document.getElementById('pf-webhook-logs').innerHTML = '<p style="color:#ef4444;">Erro ao carregar: ' + e.message + '</p>';
+        }
+    }
+
+    // Auto-load quando a aba é ativada
+    var _pfTabObserver = new MutationObserver(function() {
+        var tab = document.getElementById('tab-painel-fort');
+        if (tab && tab.classList.contains('active')) {
+            pfLoadStatus();
+            _pfTabObserver.disconnect();
+        }
+    });
+    var _pfMainWrap = document.getElementById('tab-painel-fort');
+    if (_pfMainWrap) {
+        _pfTabObserver.observe(_pfMainWrap, { attributes: true, attributeFilter: ['class'] });
+    }
+    </script>
+
+<script src="/pwa-register.js"></script>
+</body>
+</html>

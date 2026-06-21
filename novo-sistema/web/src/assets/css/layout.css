@@ -1,0 +1,165 @@
+/* ═══════════════════════════════════════════════
+   layout.css — Layout e navegação
+   Header unificado, main, tabs, toolbar, stats
+   ═══════════════════════════════════════════════ */
+
+/* ========== HEADER UNIFICADO (.app-header) ========== */
+.app-header {
+    background: var(--secondary);
+    padding: 0;
+    box-shadow: 0 2px 16px rgba(11, 56, 106, 0.2);
+    display: none;
+    position: sticky; top: 0; z-index: 100;
+    transition: box-shadow var(--transition);
+}
+.app-header.show { display: block; animation: slideDown 0.3s ease-out; }
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.header-inner {
+    max-width: 1520px; margin: 0 auto; padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+}
+.header-brand { display: flex; align-items: center; gap: 12px; }
+.header-logo-area {
+    display: flex; align-items: center; justify-content: center;
+    max-width: 350px; min-height: 48px;
+}
+.header-logo-placeholder {
+    color: rgba(255,255,255,0.35); font-size: 11px; font-weight: 700;
+    border: 1.5px dashed rgba(255,255,255,0.25); border-radius: 8px;
+    padding: 6px 14px; letter-spacing: 1px; text-transform: uppercase;
+}
+.header-role-badge {
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    padding: 3px 8px; border-radius: 4px; line-height: 1;
+}
+.app-header h1 { color: #fff; font-size: 20px; margin: 0; display: none; }
+.app-header h1 span { color: var(--primary); }
+.header-nav { display: flex; align-items: center; gap: 6px; }
+.header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.header-user {
+    color: rgba(255,255,255,0.5); font-size: 11px; max-width: 200px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.15); padding-right: 10px; margin-right: 2px;
+}
+
+/* ========== BOTÕES DE NAVEGAÇÃO (.nav-link) ========== */
+.nav-link, .header-followup-btn, .wa-status {
+    height: 36px; padding: 0 16px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border-radius: 8px; font-size: 13px; font-family: inherit;
+    font-weight: 700; cursor: pointer; text-decoration: none;
+    transition: all var(--transition); border: 1px solid rgba(255,255,255,0.25); white-space: nowrap;
+    background: rgba(255,255,255,0.12); color: #FFFFFF;
+}
+.nav-link:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.4); transform: translateY(-1px); }
+.nav-link:active { transform: translateY(0); }
+.nav-link:focus-visible { box-shadow: 0 0 0 3px rgba(255,255,255,0.5); }
+.nav-link.active {
+    background: var(--primary); color: #FFFFFF;
+    border-color: var(--primary-hover);
+    box-shadow: 0 2px 10px rgba(235, 107, 15, 0.4);
+}
+.nav-link .nav-label { pointer-events: none; }
+.nav-logout { background: rgba(239, 68, 68, 0.7); color: #fff; border-color: rgba(239,68,68,0.5); }
+.nav-logout:hover { background: #EF4444; }
+
+/* Follow-up badge no header */
+.header-followup-btn {
+    position: relative; background: none; border: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+.header-followup-btn:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+.header-followup-btn .fu-count {
+    position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px;
+    border-radius: 9px; background: var(--danger); color: #fff;
+    font-size: 10px; font-weight: 800; display: flex; align-items: center;
+    justify-content: center; padding: 0 4px;
+}
+
+/* ========== MAIN ========== */
+.main {
+    max-width: 1400px;
+    margin: 24px auto;
+    padding: 0 55px;
+}
+
+/* ========== TABS ========== */
+.tabs {
+    max-width: 1400px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--border);
+}
+.tab {
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+    border-radius: 8px 8px 0 0;
+    position: relative;
+}
+.tab:hover { color: var(--text-primary); background: rgba(0,0,0,0.02); }
+.tab:focus-visible { box-shadow: var(--focus-ring); }
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-out; }
+
+/* ========== STATS GRIDS ========== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* ========== RESPONSIVO LAYOUT ========== */
+@media (max-width: 900px) {
+    .header-inner { flex-wrap: wrap; gap: 10px; height: auto; padding: 10px 16px; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+    .main { padding: 0 16px; margin: 20px auto; }
+    .header-inner { flex-direction: column; gap: 8px; height: auto; padding: 10px 16px; }
+    .header-nav { flex-wrap: wrap; justify-content: center; }
+    .nav-link .nav-label { display: none; }
+    .tabs { overflow-x: auto; }
+    .tab { padding: 12px 16px; font-size: 13px; white-space: nowrap; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .welcome-card { padding: 20px; }
+}
+@media (max-width: 600px) {
+    .main { padding: 12px 12px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat-card { padding: 12px; }
+    .stat-card .stat-value { font-size: 22px; }
+}
+@media (max-width: 480px) {
+    .main { padding: 10px 8px; }
+    .stats-grid { grid-template-columns: 1fr; gap: 10px; }
+    .stat-card .stat-value { font-size: 20px; }
+    .welcome-card { padding: 14px; }
+    .welcome-card h2 { font-size: 18px; }
+    .tabs { gap: 0; }
+    .tab { padding: 10px 12px; font-size: 12px; }
+}

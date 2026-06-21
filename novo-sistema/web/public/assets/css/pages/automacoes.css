@@ -1,0 +1,98 @@
+/* ═══════════════════════════════════════════════
+   Automações — Robô de Atendimento
+   ═══════════════════════════════════════════════ */
+
+.automacoes-header h2 { display: flex; align-items: center; gap: 10px; }
+.automacoes-header h2 .lucide { width: 28px; height: 28px; color: var(--primary); }
+
+.automacoes-toolbar {
+    display: flex; justify-content: flex-end; margin-bottom: 20px;
+}
+
+.automacoes-list {
+    display: flex; flex-direction: column; gap: 12px;
+}
+
+.automacao-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+.automacao-card:hover { border-color: var(--primary-light, rgba(59,130,246,0.3)); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+
+.automacao-info { flex: 1; min-width: 0; }
+.automacao-nome { font-weight: 600; font-size: 15px; color: var(--text-primary, var(--text)); margin-bottom: 4px; }
+.automacao-meta {
+    display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--text-muted);
+}
+.automacao-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 6px;
+    background: var(--primary-light, rgba(59,130,246,0.1));
+    color: var(--primary);
+}
+.automacao-badge.whatsapp { background: rgba(34,197,94,0.1); color: #16a34a; }
+.automacao-badge.email { background: rgba(234,179,8,0.1); color: #ca8a04; }
+
+.automacao-actions {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.automacao-toggle {
+    width: 44px; height: 24px; border-radius: 12px;
+    background: var(--border); cursor: pointer; position: relative;
+    transition: background 0.2s; border: none;
+}
+.automacao-toggle.on { background: var(--primary); }
+.automacao-toggle::after {
+    content: ''; position: absolute; width: 20px; height: 20px;
+    border-radius: 50%; background: #fff; top: 2px; left: 2px;
+    transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.automacao-toggle.on::after { transform: translateX(20px); }
+
+.btn-icon-automacao {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-card);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); transition: all 0.2s;
+}
+.btn-icon-automacao:hover { background: var(--hover-bg); color: var(--primary); }
+.btn-icon-automacao.btn-delete:hover { color: var(--danger); border-color: rgba(239,68,68,0.3); }
+
+.condicao-row {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.condicao-row select { min-width: 140px; }
+.condicao-row input { min-width: 120px; }
+
+.form-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.form-check { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 400; margin-bottom: 6px; }
+.form-check:last-child { margin-bottom: 0; }
+.form-check input[type="checkbox"] { width: 18px; height: 18px; }
+.horario-opcoes { display: flex; flex-direction: column; gap: 4px; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .automacao-card { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px; }
+    .automacao-actions { justify-content: flex-end; }
+    .condicao-row select,
+    .condicao-row input { min-width: 0; flex: 1; }
+}
+@media (max-width: 480px) {
+    .automacao-card { padding: 12px; }
+    .automacao-nome { font-size: 14px; }
+    .automacao-meta { gap: 6px; }
+    .automacao-actions { flex-wrap: wrap; }
+    .btn-icon-automacao { width: 44px; height: 44px; }
+    .automacao-toggle { width: 48px; height: 26px; }
+    .automacao-toggle::after { width: 22px; height: 22px; }
+    .condicao-row { flex-direction: column; }
+    .condicao-row select,
+    .condicao-row input { width: 100%; min-width: 0; }
+}

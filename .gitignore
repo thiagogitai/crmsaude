@@ -1,0 +1,62 @@
+# ============================================================
+#  .gitignore da RAIZ (monorepo) — protege segredos e remove peso
+# ============================================================
+
+# --- Dependências (reinstaláveis) ---
+**/node_modules/
+**/node-portable/
+
+# --- Segredos / ambiente (NUNCA versionar) ---
+**/.env
+**/.env.*
+!**/.env.example
+
+# --- Scripts de trabalho com SENHA SSH e chaves (CRÍTICO) ---
+scratch/
+*.bat
+
+# --- Scripts obsoletos de migração do Supabase (têm chave) ---
+**/migrate.js
+**/fetch-schema.js
+**/parse-schema.js
+**/generatePrisma.js
+
+# --- Banco de dados (SQLite) + backups ---
+**/*.db
+**/*.db-journal
+**/*.db.bak*
+**/dev.db.bak*
+
+# --- Build / saída ---
+**/dist/
+**/build/
+*.tsbuildinfo
+
+# --- Uploads de usuários ---
+**/uploads/
+
+# --- App estático legado (não usado pelo React) ---
+novo-sistema/web/public/assets/js/
+
+# --- Dumps de dados / planilhas / PDFs (não são código) ---
+*.csv
+*.xlsx
+*.xls
+*.pdf
+**/supabase-schema.json
+**/schema-correct.json
+
+# --- Backup do servidor (banco + .env + configs) — NUNCA versionar ---
+_backup-servidor/
+
+# --- Logs / temporários do SO ---
+*.log
+.DS_Store
+Thumbs.db
+
+# Legado / dados (repos aninhados)
+crmsaude/
+cotador-tabelas/
+
+# Backups de .git internos
+**/.git_upstream_bak/

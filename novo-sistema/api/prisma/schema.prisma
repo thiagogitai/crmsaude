@@ -1,0 +1,663 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model estados {
+  uf String
+  nome String
+  dummy_id String @id @default(uuid())
+}
+
+model dim_acomodacao {
+  codigo String
+  rotulo String
+  ordem Int
+  dummy_id String @id @default(uuid())
+}
+
+model cidades {
+  id Int @id @default(autoincrement())
+  slug String
+  nome String
+  uf String
+  ibge_codigo Int?
+  ativo Boolean
+  nome_normalizado String?
+}
+
+model dim_tipo_atendimento {
+  codigo String
+  descricao String
+  dummy_id String @id @default(uuid())
+}
+
+model rede_cobertura_pendente {
+  id BigInt @id @default(autoincrement())
+  importacao_id Int?
+  operadora_id Int
+  prestador_id Int?
+  prestador_nome String?
+  abreviacao_plano String
+  tipo_atendimento String?
+  motivo String
+  resolvido Boolean
+  resolvido_em DateTime?
+  created_at DateTime @default(now())
+}
+
+model regiao_metropolitana {
+  id Int @id @default(autoincrement())
+  slug String
+  nome String
+  uf String
+  ativo Boolean
+  created_at DateTime @default(now())
+  updated_at DateTime
+  cidade_sede_id Int?
+}
+
+model rede_cobertura {
+  id Int @id @default(autoincrement())
+  tipo String
+  hospital_id Int?
+  laboratorio_id Int?
+  plano_id Int
+  tipo_atendimento String
+}
+
+model operadora_modalidade {
+  id Int @id @default(autoincrement())
+  operadora_id Int
+  slug String
+  nome String
+  tipo_contratacao String
+  segmento String?
+  ativo Boolean
+  created_at DateTime @default(now())
+  updated_at DateTime
+}
+
+model regiao_cidade {
+  regiao_id Int
+  cidade_id Int
+  created_at DateTime @default(now())
+  dummy_id String @id @default(uuid())
+}
+
+model logo_pendencias {
+  id BigInt @id @default(autoincrement())
+  operadora_id Int
+  operadora_slug String
+  logo_slug String
+  status String
+  criado_por_usuario_id Int?
+  resolvido_por_usuario_id Int?
+  observacao String?
+  resolvido_em DateTime?
+  created_at DateTime @default(now())
+  updated_at DateTime
+}
+
+model planos {
+  id Int @id @default(autoincrement())
+  slug String
+  nome String
+  operadora_id Int?
+  acomodacao String?
+  segmento String?
+  linha String?
+  abrangencia String?
+  reembolso String?
+  observacao String?
+  ans_registro String?
+  acomodacao_codigo String?
+  abrangencia_codigo String?
+  tipo_contratante_codigo String?
+  tem_reembolso Boolean?
+  tem_coparticipacao Boolean?
+  ativo Boolean
+  created_at DateTime @default(now())
+  updated_at DateTime
+  modalidade_id Int?
+  plano_hospitais plano_hospitais[]
+  plano_laboratorios plano_laboratorios[]
+}
+
+model dim_abrangencia {
+  codigo String
+  rotulo String
+  ordem Int
+  dummy_id String @id @default(uuid())
+}
+
+model operadoras_info {
+  id Int @id @default(autoincrement())
+  operadora_id Int
+  conteudo_md String
+  titulo String
+  updated_at DateTime?
+  modalidade_id Int?
+  categoria String? @default("saude")
+}
+
+model usuarios {
+  id Int @id @default(autoincrement())
+  firebase_uid String
+  email String
+  nome String
+  role String
+  status String
+  created_at DateTime? @default(now())
+  updated_at DateTime?
+}
+
+model operadora_aliases {
+  id Int @id @default(autoincrement())
+  slug String
+  alias String
+  alias_normalizado String?
+  fonte String
+  created_at DateTime @default(now())
+}
+
+model prestadores {
+  id Int @id @default(autoincrement())
+  cnes Int?
+  tipo String
+  nome String
+  nome_normalizado String?
+  cidade_id Int?
+  cidade_texto String?
+  bairro String?
+  endereco String?
+  lat Float?
+  lng Float?
+  ativo Boolean
+  created_at DateTime @default(now())
+  updated_at DateTime
+  origem_hospital_id Int?
+  origem_laboratorio_id Int?
+}
+
+model dim_tipo_contratante {
+  codigo String
+  rotulo String
+  ordem Int
+  dummy_id String @id @default(uuid())
+}
+
+model tabelas_preco {
+  id Int @id @default(autoincrement())
+  slug String
+  nome String
+  operadora_id Int?
+  linha String?
+  vidas_min Int?
+  vidas_max Int?
+  coparticipacao String?
+  tipo_empresa String?
+  tipo_adesao String?
+  abrangencia String?
+  vigencia_inicio String?
+  vigencia_fim String?
+  modalidade_id Int?
+  categoria String? @default("saude")
+}
+
+model prestador_cobertura {
+  id BigInt @id @default(autoincrement())
+  plano_id Int
+  prestador_id Int
+  tipo_atendimento String
+  vigencia_inicio String
+  vigencia_fim String?
+}
+
+model laboratorios {
+  id Int @id @default(autoincrement())
+  nome String
+  nome_normalizado String
+  cidade String?
+  observacao String?
+  operadora_id Int
+  modalidade_id Int?
+  plano_laboratorios plano_laboratorios[]
+}
+
+model plano_laboratorios {
+  id Int @id @default(autoincrement())
+  plano_id Int
+  laboratorio_id Int
+  cobertura String?
+  planos planos @relation(fields: [plano_id], references: [id], onDelete: Cascade)
+  laboratorios laboratorios @relation(fields: [laboratorio_id], references: [id], onDelete: Cascade)
+}
+
+model versao_dados {
+  recurso String
+  versao BigInt
+  atualizado_em DateTime
+  dummy_id String @id @default(uuid())
+}
+
+model modalidade_regiao {
+  modalidade_id Int
+  regiao_id Int
+  created_at DateTime @default(now())
+  dummy_id String @id @default(uuid())
+}
+
+model operadora_cidades {
+  operadora_id Int
+  cidade_id Int
+  dummy_id String @id @default(uuid())
+}
+
+model faixas_etarias {
+  id Int @id @default(autoincrement())
+  codigo String
+  descricao String
+  idade_min Int
+  idade_max Int
+  ordem Int?
+}
+
+model operadoras {
+  id Int @id @default(autoincrement())
+  slug String
+  nome String
+  cidade_id Int?
+  abrangencia String?
+  tipo_contratacao String?
+  modalidades String?
+  possui_pessoa_fisica Boolean?
+  possui_empresarial Boolean?
+  resumo String?
+  diferenciais String?
+  updated_at DateTime?
+  rede_link_dental String?
+}
+
+model precos {
+  id Int @id @default(autoincrement())
+  tabela_id Int
+  plano_id Int
+  faixa_id Int
+  preco Float
+}
+
+model api_keys {
+  id Int @id @default(autoincrement())
+  chave String
+  nome String
+  dominio String
+  ativo Boolean?
+  criado_em DateTime?
+  ultimo_acesso DateTime?
+  total_requisicoes BigInt?
+  observacao String?
+}
+
+model hospitais {
+  id Int @id @default(autoincrement())
+  nome String
+  nome_normalizado String
+  cidade String?
+  bairro String?
+  regiao String?
+  operadora_id Int
+  modalidade_id Int?
+  plano_hospitais plano_hospitais[]
+}
+
+model plano_hospitais {
+  id Int @id @default(autoincrement())
+  plano_id Int
+  hospital_id Int
+  cobertura String?
+  planos planos @relation(fields: [plano_id], references: [id], onDelete: Cascade)
+  hospitais hospitais @relation(fields: [hospital_id], references: [id], onDelete: Cascade)
+}
+
+model planos_alias {
+  id Int @id @default(autoincrement())
+  operadora_id Int
+  abreviacao String
+  plano_id Int
+  origem String
+  created_at DateTime @default(now())
+  updated_at DateTime
+}
+
+model import_logs {
+  id Int @id @default(autoincrement())
+  usuario_id Int?
+  tipo String
+  operadora_slug String
+  cidade_slug String
+  arquivo_nome String
+  status String
+  resumo String?
+  detalhes String?
+  rollback_data String?
+  created_at DateTime? @default(now())
+  updated_at DateTime?
+}
+
+
+model corretor {
+  id                 String   @id @default(uuid())
+  nome               String
+  email              String?
+  whatsapp           String?
+  peso               Float?
+  status             String   @default("ativo") // pendente | trial | ativo | inativo | suspenso
+  role               String   @default("corretor") // corretor | admin | superadmin
+  admin_id           String?  // equipe: corretor vinculado a um admin (null = standalone)
+  avatar             String?
+  senha              String?  @default("123456")
+  evolution_instance String?
+  evolution_token    String?
+  whatsapp_connected Boolean  @default(false)
+  trial_expira_em      DateTime? // fim do teste de 5 dias
+  plano_assinatura_id  String?   // plano que o corretor/admin assinou
+  vendas             venda[]
+  
+  // Novos campos para a Distribuição e Roleta de Leads
+  cidade             String?
+  funil              String?  // funil de vendas: prospect|contato|negociacao|trial|ativo|cancelado
+  tipo               String   @default("corretor") // corretor | pos_venda
+  pos_venda          Boolean  @default(false)
+  indicacoes_count   Int      @default(0)
+
+  createdAt          DateTime @default(now())
+
+  pagamentos         pagamento[]
+}
+
+// Planos de assinatura DA PLATAFORMA (o que corretor/admin paga p/ usar o sistema)
+// — diferente de `planos` (planos de saúde do cotador). Cadastrados pelo superadmin.
+model plano_assinatura {
+  id          String   @id @default(uuid())
+  nome        String
+  valor       Float
+  tipo        String   @default("corretor") // corretor | corretora
+  ciclo       String   @default("mensal") // mensal | anual
+  descricao   String?
+  recursos    String?  // lista de recursos (texto/JSON)
+  ativo       Boolean  @default(true)
+  ordem       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+// Configurações globais chave/valor (robô/IA, SMTP, Evolution, botão flutuante…)
+model app_config {
+  chave      String   @id
+  valor      String   // JSON serializado
+  updated_at DateTime @updatedAt
+}
+
+// Workspace da corretora (admin): dados da empresa + token de integração
+model workspace {
+  id            String   @id @default(uuid())
+  corretor_id   String   @unique // admin dono
+  nome_empresa  String?
+  cnpj          String?
+  telefone      String?
+  email         String?
+  endereco      String?
+  plano_contrato String? @default("profissional")
+  recompensa_indicacao Float?  @default(0) // R$ por indicação que vira venda
+  token         String   @unique
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+}
+
+// Sessão do robô de atendimento (fluxo de perguntas fixas, sem IA)
+// canal: web (widget em qualquer site) | whatsapp
+model bot_sessao {
+  chave      String   @id  // web_<rand> ou wa_<jid>
+  canal      String   @default("web")
+  owner_slug String?       // corretor_id dono do widget (pra distribuir o lead)
+  etapa      Int      @default(0)
+  dados      String   @default("{}") // JSON com as respostas
+  lead_id    String?
+  nome_cliente String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+// Pesquisa de satisfação (NPS por estrelas) enviada ao finalizar conversa
+model pesquisa_satisfacao {
+  id            String   @id @default(uuid())
+  chat_id       String?
+  lead_id       String?
+  corretor_id   String?
+  cliente_nome  String?
+  numero        String?  // telefone do cliente
+  estrelas      Int?     // 1 a 5
+  mensagem      String?  // comentário do cliente
+  status        String   @default("pendente") // pendente | respondida
+  criado_em     DateTime @default(now())
+  respondido_em DateTime?
+}
+
+// Respostas rápidas / templates do chat
+model resposta_rapida {
+  id         String   @id @default(uuid())
+  atalho     String?  // ex: /ola
+  titulo     String
+  texto      String
+  ativo      Boolean  @default(true)
+  created_at DateTime @default(now())
+}
+
+// Perguntas frequentes (Suporte/FAQ)
+model faq {
+  id         String   @id @default(uuid())
+  pergunta   String
+  resposta   String
+  categoria  String?
+  ordem      Int      @default(0)
+  ativo      Boolean  @default(true)
+  created_at DateTime @default(now())
+}
+
+// Cronômetro de atendimento: intervalos de Disponível/Pausado por corretor
+model ponto_atendimento {
+  id          String   @id @default(uuid())
+  corretor_id String
+  status      String   // disponivel | pausado
+  inicio      DateTime @default(now())
+  fim         DateTime?
+}
+
+// Histórico de mensagens do robô (espaço separado do WhatsApp)
+model bot_mensagem {
+  id         String   @id @default(uuid())
+  chave      String   // sessão (bot_sessao.chave)
+  sender     String   // bot | cliente
+  texto      String
+  created_at DateTime @default(now())
+}
+
+// Notificações para os usuários (corretores/admins)
+model notificacao {
+  id          String   @id @default(uuid())
+  corretor_id String   // destinatário
+  titulo      String
+  mensagem    String
+  tipo        String   @default("info") // info | aviso | financeiro
+  lida        Boolean  @default(false)
+  created_at  DateTime @default(now())
+}
+
+// Catálogo GLOBAL de tipos de documento (definido pelo superadmin)
+model tipo_documento {
+  id          String   @id @default(uuid())
+  nome        String
+  obrigatorio Boolean  @default(true)
+  ordem       Int      @default(0)
+  ativo       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+// Mensalidades dos CLIENTES FINAIS (geridas pelo corretor)
+model mensalidade_cliente {
+  id          String   @id @default(uuid())
+  corretor_id String
+  lead_id     String?
+  cliente     String
+  descricao   String?
+  valor       Float
+  vencimento  String?  // YYYY-MM-DD
+  pago        Boolean  @default(false)
+  pago_em     DateTime?
+  created_at  DateTime @default(now())
+}
+
+// Landing page pessoal (corretor/admin) — pública por slug
+model landing_page {
+  id          String   @id @default(uuid())
+  corretor_id String   @unique
+  slug        String   @unique
+  titulo      String?
+  bio         String?
+  logo_url    String?
+  telefone    String?
+  whatsapp    String?
+  email       String?
+  facebook    String?
+  instagram   String?
+  cor         String?  @default("#0ea5e9")
+  ativo       Boolean  @default(true)
+  updated_at  DateTime @updatedAt
+}
+
+// Documentos enviados de cada cliente (lead)
+model documento_cliente {
+  id                String   @id @default(uuid())
+  lead_id           String
+  tipo_documento_id String?
+  nome_arquivo      String
+  arquivo_url       String
+  created_at        DateTime @default(now())
+}
+
+model venda {
+  id          String   @id @default(uuid())
+  valor       Float
+  titulo      String
+  lat         Float
+  lng         Float
+  corretorId  String
+  corretor    corretor @relation(fields: [corretorId], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model proposta {
+  id               String   @id @default(uuid())
+  dados_json       String
+  cliente_nome     String?
+  cliente_whatsapp String?
+  cliente_email    String?
+  lead_id          String?
+  corretor_id      String?
+  createdAt        DateTime @default(now())
+}
+
+model lead {
+  id               String   @id @default(uuid())
+  nome             String
+  whatsapp         String?
+  email            String?
+  etapa            String   @default("novo") // novo, negociacao, documentos, ganho, perdido
+  valor_estimado   Float?
+  corretor_id      String?
+  origem           String?   // bot | indicacao | site | whatsapp | manual
+  indicado_por     String?   // nome de quem indicou (quando origem=indicacao)
+  cidade           String?
+  estado           String?   // UF (derivado do DDD ou da cidade)
+  primeiro_contato_em DateTime? // quando o corretor deu o 1º retorno (saiu de "novo")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  pagamentos       pagamento[]
+  chamadas         chamada[]
+}
+
+model whatsapp_chat {
+  id               String   @id @default(uuid())
+  remote_jid       String   @unique
+  numero           String?  // telefone real (para envio quando o jid é @lid)
+  nome             String?
+  avatar           String?
+  status           String?
+  unread_count     Int      @default(0)
+  tags_json        String?
+  last_message     String?
+  last_message_at  DateTime?
+  corretor_id      String?
+  lead_id          String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  messages         whatsapp_message[]
+}
+
+model whatsapp_message {
+  id               String   @id @default(uuid())
+  chat_id          String
+  chat             whatsapp_chat @relation(fields: [chat_id], references: [id])
+  sender_type      String   // 'me' ou 'client'
+  text             String   @default("")
+  timestamp        DateTime @default(now())
+  status           String   @default("sent") // 'sent', 'delivered', 'read'
+  message_id       String?
+  media_type       String?  // image | audio | video | document
+  media_url        String?  // caminho do arquivo salvo (/uploads/...)
+  media_mime       String?
+  media_filename   String?
+}
+
+// Fase 2: Gestão de Pagamentos Múltiplos Gateways
+model pagamento {
+  id              String   @id @default(uuid())
+  lead_id         String
+  corretor_id     String?
+  valor           Float
+  descricao       String?
+  gateway         String   // asaas, stripe, mercadopago
+  gateway_id      String?  // id externo da cobrança na plataforma
+  link_pagamento  String?
+  qr_code         String?
+  status          String   @default("pendente") // pendente, pago, expirado, falha
+  criado_em       DateTime @default(now())
+  atualizado_em   DateTime @updatedAt
+  
+  lead            lead     @relation(fields: [lead_id], references: [id], onDelete: Cascade)
+  corretor        corretor? @relation(fields: [corretor_id], references: [id], onDelete: SetNull)
+}
+
+// Fase 3: Integração Twilio
+model chamada {
+  id              String   @id @default(uuid())
+  lead_id         String
+  corretor_id     String?
+  sid             String?  @unique // CallSid do Twilio
+  direcao         String   @default("outbound") // inbound, outbound
+  numero_de       String?
+  numero_para     String?
+  duracao         Int      @default(0) // em segundos
+  status          String   @default("queued") // queued, ringing, in-progress, completed, failed, busy, no-answer
+  gravacao_url    String?  // url do arquivo de áudio da gravação
+  criado_em       DateTime @default(now())
+  atualizado_em   DateTime @updatedAt
+  
+  lead            lead     @relation(fields: [lead_id], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B386A">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <title>CRM para Corretor de Planos de Saúde — Kanban, Leads e Pipeline | CRM Saúde</title>
+    <meta name="description" content="CRM com pipeline Kanban para corretoras de planos de saúde. Gerencie leads do primeiro contato ao fechamento. Distribuição automática, histórico completo e relatórios. Teste grátis.">
+    <meta name="robots" content="index, follow">
+    <meta name="keywords" content="crm para corretor de planos de saúde, gestão de leads planos de saúde, kanban corretora, funil de vendas planos de saúde, crm corretora saúde">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CRM para Corretor de Planos de Saúde — Pipeline Kanban e Gestão de Leads">
+    <meta property="og:description" content="Pipeline visual com Kanban, distribuição automática de leads, histórico completo de interações e relatórios de performance. CRM pensado para corretoras de saúde.">
+    <meta property="og:url" content="https://crmsaude.agenciafort.com.br/crm-corretora">
+    <meta property="og:site_name" content="CRM Saúde">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:image" content="https://crmsaude.agenciafort.com.br/assets/images/crm-kanban-hero.webp">
+    <meta property="og:image:width" content="900">
+    <meta property="og:image:height" content="500">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CRM para Corretor de Planos de Saúde | CRM Saúde">
+    <meta name="twitter:description" content="Pipeline Kanban, gestão de leads e automações. CRM completo para corretoras de planos de saúde.">
+    <meta name="twitter:image" content="https://crmsaude.agenciafort.com.br/assets/images/crm-kanban-hero.webp">
+
+    <link rel="canonical" href="https://crmsaude.agenciafort.com.br/crm-corretora">
+    <link rel="stylesheet" href="/assets/css/tokens.css?v=7">
+    <link rel="stylesheet" href="/assets/css/pages/institucional.css?v=5">
+    <link rel="stylesheet" href="/assets/css/pages/inst-page.css?v=1">
+    <script src="https://unpkg.com/lucide@0.577.0/dist/umd/lucide.min.js" defer></script>
+
+    <!-- Schema JSON-LD: BreadcrumbList + SoftwareApplication + FAQPage -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://crmsaude.agenciafort.com.br/" },
+                    { "@type": "ListItem", "position": 2, "name": "Funcionalidades", "item": "https://crmsaude.agenciafort.com.br/#features" },
+                    { "@type": "ListItem", "position": 3, "name": "CRM para Corretora" }
+                ]
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "CRM Saúde — CRM para Corretoras",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "url": "https://crmsaude.agenciafort.com.br/crm-corretora",
+                "description": "CRM com pipeline Kanban para corretoras de planos de saúde. Gestão de leads, distribuição automática, histórico completo de WhatsApp, email e telefone, e relatórios de performance.",
+                "featureList": [
+                    "Pipeline Kanban com arrastar e soltar",
+                    "Distribuição automática de leads entre corretores",
+                    "Histórico unificado: WhatsApp, email e telefone",
+                    "Filtros avançados por pipeline, corretor, data e origem",
+                    "Favoritar leads quentes",
+                    "Notas e tags personalizadas",
+                    "Relatórios de conversão por etapa"
+                ],
+                "offers": [
+                    { "@type": "Offer", "price": "127.00", "priceCurrency": "BRL", "description": "Starter — 1 usuário, 200 leads/mês" },
+                    { "@type": "Offer", "price": "227.00", "priceCurrency": "BRL", "description": "Equipe — 4 usuários, 1.000 leads/mês" },
+                    { "@type": "Offer", "price": "397.00", "priceCurrency": "BRL", "description": "Profissional — 11 usuários, tudo ilimitado" }
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "O que é um CRM para corretora de planos de saúde?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "É um sistema de gestão de relacionamento com clientes (CRM) especializado para corretoras que vendem planos de saúde. Ele organiza leads em um pipeline visual, registra todas as interações (WhatsApp, email, telefone), automatiza follow-ups e gera relatórios de performance por corretor."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Qual a diferença entre CRM e planilha para gerenciar leads?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "A planilha exige atualização manual, não registra histórico de conversas, não envia alertas de follow-up e não distribui leads automaticamente. O CRM faz tudo isso de forma automática, reduzindo o tempo de resposta e aumentando a taxa de conversão em até 3x."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "O CRM Saúde distribui leads automaticamente entre corretores?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Sim. O sistema distribui leads automaticamente entre os corretores cadastrados usando round-robin (rodízio). Você também pode configurar canais de origem com corretores específicos, garantindo que cada lead vá para o vendedor certo."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Posso ver o histórico de conversas do lead em um só lugar?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Sim. Ao abrir qualquer lead no CRM Saúde, você vê uma timeline unificada com todas as mensagens de WhatsApp, emails enviados e recebidos, ligações realizadas, notas internas e mudanças de etapa — tudo em ordem cronológica."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "O CRM funciona no celular?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Sim. O CRM Saúde é 100% responsivo e funciona em qualquer dispositivo com navegador — smartphone, tablet ou computador. Não precisa instalar aplicativo."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="page-institucional">
+
+<a href="#conteudo" class="skip-link">Ir para o conteúdo</a>
+
+<!-- ----------- HEADER ----------- -->
+<header class="inst-header" id="instHeader" data-nosnippet>
+    <div class="inst-header-inner">
+        <a href="/" class="inst-logo" aria-label="CRM Saúde — Página inicial"><img src="/favicon.svg" alt="" class="inst-logo-mark" width="44" height="44" aria-hidden="true">CRM <span>Saúde</span></a>
+        <nav class="inst-nav" aria-label="Menu principal">
+            <div class="inst-nav-dropdown" id="navDropdown">
+                <button type="button" aria-expanded="false" aria-haspopup="true">Funcionalidades <i data-lucide="chevron-down" class="lucide"></i></button>
+                <div class="inst-dropdown-menu" role="menu">
+                    <a href="/simulador-planos" role="menuitem"><strong>Simulador de Planos</strong><span>Cotação instantânea de todas as operadoras</span></a>
+                    <a href="/crm-corretora" role="menuitem"><strong>CRM com Kanban</strong><span>Pipeline visual para gestão de leads</span></a>
+                    <a href="/automacoes-whatsapp" role="menuitem"><strong>Automações WhatsApp</strong><span>Mensagens e follow-ups automáticos</span></a>
+                    <a href="/telefonia-integrada" role="menuitem"><strong>Telefonia VoIP</strong><span>Softphone integrado via Twilio</span></a>
+                    <a href="/gestao-equipe" role="menuitem"><strong>Gestão de Equipe</strong><span>Relatórios e controle de corretores</span></a>
+                </div>
+            </div>
+            <a href="/#planos">Planos</a>
+            <a href="/blog">Blog</a>
+            <a href="/sobre">Sobre</a>
+            <a href="/contato">Contato</a>
+            <a href="/acesso" class="inst-nav-cta">Testar Grátis</a>
+        </nav>
+        <button class="inst-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+            <i data-lucide="menu" class="lucide"></i>
+        </button>
+    </div>
+</header>
+
+<nav class="inst-mobile-nav" id="mobileNav" aria-label="Menu mobile" role="navigation">
+    <button class="inst-mobile-close" aria-label="Fechar menu">
+        <i data-lucide="x" class="lucide"></i>
+    </button>
+    <div class="inst-mobile-sub">
+        <div class="inst-mobile-sub-title">Funcionalidades</div>
+        <a href="/simulador-planos">Simulador de Planos</a>
+        <a href="/crm-corretora">CRM com Kanban</a>
+        <a href="/automacoes-whatsapp">Automações WhatsApp</a>
+        <a href="/telefonia-integrada">Telefonia VoIP</a>
+        <a href="/gestao-equipe">Gestão de Equipe</a>
+    </div>
+    <a href="/#planos">Planos</a>
+    <a href="/blog">Blog</a>
+    <a href="/sobre">Sobre</a>
+    <a href="/contato">Contato</a>
+    <a href="/acesso" class="inst-nav-cta">Testar Grátis</a>
+</nav><!-- ----------- BREADCRUMB ----------- -->
+<nav class="inst-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep">›</span>
+    <a href="/#features">Funcionalidades</a>
+    <span class="sep">›</span>
+    <span>CRM para Corretora</span>
+</nav>
+
+<!-- ----------- HERO ----------- -->
+<main id="conteudo">
+<section class="inst-page-hero">
+    <div class="inst-page-hero-text">
+        <h1>CRM Completo para Corretoras de <span>Planos de Saúde</span></h1>
+        <p class="inst-page-hero-desc">
+            Um CRM para corretora de planos de saúde organiza todos os seus leads em um pipeline visual Kanban — do primeiro contato até o fechamento. Distribuição automática entre corretores, histórico completo de WhatsApp, email e telefone, e relatórios de performance que mostram exatamente onde cada venda está.
+        </p>
+        <div class="inst-hero-actions">
+            <a href="/acesso" class="inst-btn-primary">
+                Testar CRM grátis <i data-lucide="arrow-right" class="lucide"></i>
+            </a>
+            <a href="#funcionalidades" class="inst-btn-secondary">
+                <i data-lucide="layout-dashboard" class="lucide"></i> Ver funcionalidades
+            </a>
+        </div>
+    </div>
+    <img src="/assets/images/crm-kanban-hero.webp"
+         alt="Pipeline Kanban do CRM Saúde com leads de planos de saúde organizados por etapa"
+         class="inst-page-hero-img"
+         width="900" height="500"
+         loading="eager" decoding="async">
+</section>
+
+<!-- ----------- O PROBLEMA ----------- -->
+<section class="inst-page-section">
+    <h2>A realidade de quem gerencia leads em <span>planilhas</span></h2>
+    <p>
+        A maioria das corretoras de planos de saúde ainda gerencia seus leads em planilhas do Excel ou do Google Sheets. Funciona no começo, mas rapidamente se transforma em um gargalo que custa vendas todos os dias.
+    </p>
+    <div class="inst-page-features" style="margin-top:8px;">
+        <div class="inst-page-feature">
+            <div class="inst-page-feature-icon red"><i data-lucide="alert-triangle" class="lucide"></i></div>
+            <h3>Leads que somem</h3>
+            <p>Sem um sistema centralizado, leads caem no esquecimento. Ninguém sabe quem está cuidando de qual contato, e oportunidades são perdidas silenciosamente.</p>
+        </div>
+        <div class="inst-page-feature">
+            <div class="inst-page-feature-icon red"><i data-lucide="clock" class="lucide"></i></div>
+            <h3>Sem histórico de conversa</h3>
+            <p>Quando o cliente liga, o corretor não sabe o que foi conversado antes. O atendimento parece amador e a confiança do cliente cai.</p>
+        </div>
+        <div class="inst-page-feature">
+            <div class="inst-page-feature-icon red"><i data-lucide="trending-down" class="lucide"></i></div>
+            <h3>Zero visibilidade</h3>
+            <p>O gestor não sabe quantos leads estão em cada etapa, qual corretor está convertendo mais, nem quanto tempo cada negociação está parada.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ----------- PIPELINE KANBAN ----------- -->
+<section class="inst-page-section" id="funcionalidades">
+    <h2>Visualize cada negociação no seu <span>funil de vendas</span></h2>
+    <p>
+        O pipeline Kanban do CRM Saúde foi desenhado especificamente para o fluxo de vendas de planos de saúde. Cada coluna representa uma etapa real do seu processo — e você move os leads com arrastar e soltar.
+    </p>
+
+    <div class="inst-page-img-section">
+        <div>
+            <h3 style="font-size:18px;font-weight:700;color:var(--text-primary);margin-bottom:12px;">7 etapas do funil de saúde</h3>
+            <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;">
+                <li style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text-secondary);">
+                    <span style="width:12px;height:12px;border-radius:3px;background:#3B82F6;flex-shrink:0;"></span>
+                    <strong style="color:var(--text-primary);">Novos</strong> — Leads que acabaram de chegar
+                </li>
+                <li style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text-secondary);">
+                    <span style="width:12px;height:12px;border-radius:3px;background:#8B5CF6;flex-shrink:0;"></span>
+                    <strong style="color:var(--text-primary);">Qualificados</strong> — Interesse confirmado
+                </li>
+                <li style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text-secondary);">
+                    <span style="width:12px;height:12px;border-radius:3px;background:#F59E0B;flex-shrink:0;"></span>
+                    <strong style="color:var(--text-primary);">Em andamento</strong> — Negociação ativa
+                </li>
+                <li style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text-secondary);">
+                    <span style="width:12px;height:12px;border-radius:3px;background:#06B6D4;flex-shrink:0;"></span>
+                    <strong style="color:var(--text-primary);">Documentos</strong> — Proposta enviada
+                </li>
+                <li style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text-secondary);">
+                    <span style="width:12px;height:12px;border-radius:3px;background:#10B981;flex-shrink:0;"></span>
+                    <strong style="color:var(--text-primary);">Fechado</strong> — Venda concluída
+                </li>
+                <li style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text-secondary);">
+                    <span style="width:12px;height:12px;border-radius:3px;background:#059669;flex-shrink:0;"></span>
+                    <strong style="color:var(--text-primary);">Cliente</strong> — Pós-venda
+                </li>
+                <li style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text-secondary);">
+                    <span style="width:12px;height:12px;border-radius:3px;background:#EF4444;flex-shrink:0;"></span>
+                    <strong style="color:var(--text-primary);">Perdido</strong> — Não fechou (com motivo)
+                </li>
+            </ul>
+        </div>
+        <img src="/assets/images/crm-pipeline-detail.webp"
+             alt="Detalhes do lead aberto no CRM com timeline de WhatsApp, email e telefone"
+             width="800" height="400"
+             loading="lazy" decoding="async"
+             style="width:100%;border-radius:16px;box-shadow:var(--shadow-md);">
+    </div>
+</section>
+
+<!-- ----------- FUNCIONALIDADES DETALHADAS ----------- -->
+<section class="inst-page-section">
+    <h2>Tudo que um CRM de corretora <span>precisa ter</span></h2>
+    <p>Funcionalidades pensadas para quem vende planos de saúde todos os dias.</p>
+
+    <div class="inst-page-features">
+        <div class="inst-page-feature">
+            <div class="inst-page-feature-icon blue"><i data-lucide="shuffle" class="lucide"></i></div>
+            <h3>Distribuição automática de leads</h3>
+            <p>Leads novos são distribuídos automaticamente entre seus corretores em rodízio. Configure canais de origem com corretores específicos para cada tipo de lead.</p>
+        </div>
+        <div class="inst-page-feature">
+            <div class="inst-page-feature-icon green"><i data-lucide="message-circle" class="lucide"></i></div>
+            <h3>Histórico completo por lead</h3>
+            <p>Todas as mensagens de WhatsApp, emails e ligações ficam registradas na timeline do lead. Qualquer corretor pode continuar o atendimento sem perder contexto.</p>
+        </div>
+        <div class="inst-page-feature">
+            <div class="inst-page-feature-icon orange"><i data-lucide="star" class="lucide"></i></div>
+            <h3>Favoritar leads quentes</h3>
+            <p>Marque leads prioritários com estrela para acesso rápido. Filtros inteligentes separam leads quentes dos que precisam de mais nutrição.</p>
+        </div>
+        <div class="inst-page-feature">
+            <div class="inst-page-feature-icon purple"><i data-lucide="tags" class="lucide"></i></div>
+            <h3>Notas e tags personalizadas</h3>
+            <p>Adicione notas internas, tags de categorização e informações específicas do plano de interesse. Tudo pesquisável e filtrável.</p>
+        </div>
+        <div class="inst-page-feature">
+            <div class="inst-page-feature-icon cyan"><i data-lucide="filter" class="lucide"></i></div>
+            <h3>Filtros avançados</h3>
+            <p>Filtre leads por pipeline, corretor responsável, data de entrada, canal de origem, cidade, tipo de plano e muito mais. Encontre qualquer lead em segundos.</p>
+        </div>
+        <div class="inst-page-feature">
+            <div class="inst-page-feature-icon red"><i data-lucide="bar-chart-3" class="lucide"></i></div>
+            <h3>Relatórios de conversão</h3>
+            <p>Saiba exatamente quantos leads entram, quantos avançam para cada etapa e quantos fecham. Compare a performance de cada corretor e identifique gargalos.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ----------- COMPARAÇÃO CRM vs PLANILHA ----------- -->
+<section class="inst-page-section">
+    <h2>CRM vs Planilha: o que muda na <span>prática</span></h2>
+    <p>Veja como o CRM Saúde se compara ao gerenciamento por planilha no dia a dia de uma corretora de planos de saúde.</p>
+
+    <div class="inst-page-table-wrap">
+        <table class="inst-page-table">
+            <thead>
+                <tr>
+                    <th>Critério</th>
+                    <th>Planilha</th>
+                    <th>CRM Saúde</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Visão dos leads</strong></td>
+                    <td>Linhas e colunas — sem visão de etapa</td>
+                    <td>Pipeline Kanban visual com arrastar e soltar</td>
+                </tr>
+                <tr>
+                    <td><strong>Histórico de conversas</strong></td>
+                    <td>Não existe — precisa procurar no WhatsApp</td>
+                    <td>Timeline unificada (WhatsApp + email + telefone)</td>
+                </tr>
+                <tr>
+                    <td><strong>Distribuição de leads</strong></td>
+                    <td>Manual — gestor decide lead a lead</td>
+                    <td>Automática por rodízio ou canal de origem</td>
+                </tr>
+                <tr>
+                    <td><strong>Follow-up</strong></td>
+                    <td>Depende da memória do corretor</td>
+                    <td>Alertas automáticos + cadeias de follow-up</td>
+                </tr>
+                <tr>
+                    <td><strong>Relatórios</strong></td>
+                    <td>Montagem manual em gráficos do Excel</td>
+                    <td>Dashboards automáticos em tempo real</td>
+                </tr>
+                <tr>
+                    <td><strong>Acesso mobile</strong></td>
+                    <td>Difícil — planilha não é responsiva</td>
+                    <td>100% responsivo, funciona em qualquer dispositivo</td>
+                </tr>
+                <tr>
+                    <td><strong>Segurança / LGPD</strong></td>
+                    <td>Sem controle de acesso nem auditoria</td>
+                    <td>Controle por perfil + log de auditoria completo</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ----------- NÚMEROS ----------- -->
+<section class="inst-page-section">
+    <h2>Resultados reais para sua <span>corretora</span></h2>
+    <p>Corretoras que migraram de planilha para o CRM Saúde relatam melhorias significativas já no primeiro mês.</p>
+
+    <div class="inst-page-features" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="inst-page-feature" style="text-align:center;padding:32px 24px;">
+            <div style="font-size:36px;font-weight:800;color:var(--primary);margin-bottom:8px;">3x</div>
+            <p style="font-weight:600;color:var(--text-primary);margin-bottom:4px;">Mais rápido</p>
+            <p>Tempo de resposta ao lead reduzido com distribuição automática</p>
+        </div>
+        <div class="inst-page-feature" style="text-align:center;padding:32px 24px;">
+            <div style="font-size:36px;font-weight:800;color:var(--success);margin-bottom:8px;">0%</div>
+            <p style="font-weight:600;color:var(--text-primary);margin-bottom:4px;">Leads esquecidos</p>
+            <p>Follow-ups automáticos garantem que nenhum contato fique sem retorno</p>
+        </div>
+        <div class="inst-page-feature" style="text-align:center;padding:32px 24px;">
+            <div style="font-size:36px;font-weight:800;color:var(--secondary);margin-bottom:8px;">100%</div>
+            <p style="font-weight:600;color:var(--text-primary);margin-bottom:4px;">Visibilidade</p>
+            <p>Gestor sabe exatamente onde cada venda está em tempo real</p>
+        </div>
+    </div>
+</section>
+
+<!-- ----------- FAQ ----------- -->
+<section class="inst-page-section" id="faq">
+    <h2>Perguntas frequentes sobre o <span>CRM</span></h2>
+
+    <div class="inst-page-faq">
+        <details>
+            <summary>O que é um CRM para corretora de planos de saúde?</summary>
+            <div class="faq-answer">
+                <p>É um sistema de gestão de relacionamento com clientes (CRM) especializado para corretoras que vendem planos de saúde. Ele organiza leads em um pipeline visual, registra todas as interações (WhatsApp, email, telefone), automatiza follow-ups e gera relatórios de performance por corretor.</p>
+            </div>
+        </details>
+        <details>
+            <summary>Qual a diferença entre CRM e planilha para gerenciar leads?</summary>
+            <div class="faq-answer">
+                <p>A planilha exige atualização manual, não registra histórico de conversas, não envia alertas de follow-up e não distribui leads automaticamente. O CRM faz tudo isso de forma automática, reduzindo o tempo de resposta e aumentando a taxa de conversão.</p>
+            </div>
+        </details>
+        <details>
+            <summary>O CRM Saúde distribui leads automaticamente entre corretores?</summary>
+            <div class="faq-answer">
+                <p>Sim. O sistema distribui leads automaticamente entre os corretores cadastrados usando round-robin (rodízio). Você também pode configurar canais de origem com corretores específicos, garantindo que cada lead vá para o vendedor certo.</p>
+            </div>
+        </details>
+        <details>
+            <summary>Posso ver o histórico de conversas do lead em um só lugar?</summary>
+            <div class="faq-answer">
+                <p>Sim. Ao abrir qualquer lead no CRM Saúde, você vê uma timeline unificada com todas as mensagens de WhatsApp, emails enviados e recebidos, ligações realizadas, notas internas e mudanças de etapa — tudo em ordem cronológica.</p>
+            </div>
+        </details>
+        <details>
+            <summary>O CRM funciona no celular?</summary>
+            <div class="faq-answer">
+                <p>Sim. O CRM Saúde é 100% responsivo e funciona em qualquer dispositivo com navegador — smartphone, tablet ou computador. Não precisa instalar aplicativo.</p>
+            </div>
+        </details>
+    </div>
+</section>
+
+<!-- ----------- CTA ----------- -->
+<div class="inst-page-cta">
+    <h2>Pare de perder vendas por falta de organização</h2>
+    <p>Comece gratuitamente e veja seus leads organizados em minutos. Sem cartão de crédito.</p>
+    <a href="/acesso" class="inst-btn-primary" style="background:var(--gradient);color:#fff;">
+        Criar conta grátis <i data-lucide="arrow-right" class="lucide"></i>
+    </a>
+</div>
+
+</main>
+
+<!-- ----------- FOOTER ----------- -->
+<footer class="inst-footer">
+    <div class="inst-footer-inner">
+        <div class="inst-footer-brand">
+            <a href="/" class="inst-logo" aria-label="CRM Saúde"><img src="/favicon.svg" alt="" class="inst-logo-mark" width="44" height="44" aria-hidden="true">CRM <span>Saúde</span></a>
+            <p class="inst-footer-desc">O CRM Saúde é uma plataforma SaaS de gestão especializada para corretoras de planos de saúde. Simulador de planos com cotação instantânea, CRM com pipeline Kanban, automações por WhatsApp, follow-ups inteligentes, telefonia VoIP integrada e conformidade LGPD. Desenvolvido pela Agência Fort.</p>
+            <form class="inst-footer-newsletter" action="/api/newsletter" method="POST" aria-label="Inscrever-se na newsletter">
+                <label for="footer-email" class="sr-only">Seu email</label>
+                <input type="email" id="footer-email" name="email" placeholder="Seu email para dicas de vendas" required autocomplete="email">
+                <button type="submit">Assinar</button>
+            </form>
+            <div class="inst-footer-social">
+                <a href="https://www.linkedin.com/company/crmsaude" target="_blank" rel="noopener" aria-label="LinkedIn do CRM Saúde"><i data-lucide="linkedin" class="lucide"></i></a>
+                <a href="https://www.instagram.com/crmsaude" target="_blank" rel="noopener" aria-label="Instagram do CRM Saúde"><i data-lucide="instagram" class="lucide"></i></a>
+                <a href="https://www.youtube.com/@crmsaude" target="_blank" rel="noopener" aria-label="YouTube do CRM Saúde"><i data-lucide="youtube" class="lucide"></i></a>
+                <a href="https://wa.me/5511999999999" target="_blank" rel="noopener" aria-label="WhatsApp do CRM Saúde"><i data-lucide="message-circle" class="lucide"></i></a>
+            </div>
+        </div>
+        <nav class="inst-footer-col" aria-label="Produto">
+            <h4>Produto</h4>
+            <a href="/crm-corretora">CRM para Corretora</a>
+            <a href="/simulador-planos">Simulador de Planos</a>
+            <a href="/automacoes-whatsapp">Automações WhatsApp</a>
+            <a href="/telefonia-integrada">Telefonia Integrada</a>
+            <a href="/gestao-equipe">Gestão de Equipe</a>
+        </nav>
+        <nav class="inst-footer-col" aria-label="Artigos populares">
+            <h4>Artigos Populares</h4>
+            <a href="/blog/como-organizar-leads-planos-de-saude">Como Organizar Leads</a>
+            <a href="/blog/como-escolher-crm-corretora-saude">Como Escolher CRM</a>
+            <a href="/blog/planilha-vs-crm-corretora-planos">Planilha vs CRM</a>
+            <a href="/blog/como-automatizar-whatsapp-corretora">Automatizar WhatsApp</a>
+            <a href="/blog/erros-comuns-corretor-planos-saude">Erros do Corretor</a>
+            <a href="/blog">Ver todos os artigos</a>
+        </nav>
+        <nav class="inst-footer-col" aria-label="Empresa">
+            <h4>Empresa</h4>
+            <a href="/sobre">Sobre nós</a>
+            <a href="/contato">Contato</a>
+            <a href="/blog">Blog</a>
+            <a href="/privacidade">Política de Privacidade</a>
+            <a href="/termos">Termos de Uso</a>
+            <a href="/sitemap.xml">Sitemap</a>
+        </nav>
+    </div>
+    <div class="inst-footer-bottom">
+        <div class="inst-footer-trust">
+            <span><i data-lucide="shield-check" class="lucide"></i> Conforme LGPD</span>
+            <span><i data-lucide="lock" class="lucide"></i> SSL/TLS</span>
+            <span><i data-lucide="server" class="lucide"></i> Dados no Brasil</span>
+        </div>
+        <div class="inst-footer-legal">
+            <span>&copy; 2024–2026 <a href="https://agenciafort.com.br" target="_blank" rel="noopener">Agência Fort</a> — CNPJ 53.290.346/0001-38</span>
+            <span>Av. Paulista, 726, Sala 1202 — São Paulo/SP — CEP 01310-100</span>
+            <span><a href="mailto:contato@agenciafort.com.br">contato@agenciafort.com.br</a> · <a href="https://wa.me/5511999999999">(11) 99999-9999</a></span>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function() {
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    var header = document.getElementById('instHeader');
+    if (header) {
+        window.addEventListener('scroll', function() {
+            header.classList.toggle('scrolled', window.scrollY > 20);
+        }, { passive: true });
+    }
+
+    var dropdown = document.getElementById('navDropdown');
+    if (dropdown) {
+        var btn = dropdown.querySelector('button');
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            var isOpen = dropdown.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen);
+        });
+        document.addEventListener('click', function(e) {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && dropdown.classList.contains('open')) {
+                dropdown.classList.remove('open');
+                btn.setAttribute('aria-expanded', 'false');
+                btn.focus();
+            }
+        });
+    }
+
+    var mobileNav = document.getElementById('mobileNav');
+    var hamburger = document.querySelector('.inst-hamburger');
+    var mobileClose = mobileNav ? mobileNav.querySelector('.inst-mobile-close') : null;
+    function openMobile() {
+        if (mobileNav) { mobileNav.classList.add('open'); }
+        if (hamburger) { hamburger.setAttribute('aria-expanded', 'true'); }
+    }
+    function closeMobile() {
+        if (mobileNav) { mobileNav.classList.remove('open'); }
+        if (hamburger) { hamburger.setAttribute('aria-expanded', 'false'); }
+    }
+    if (hamburger) hamburger.addEventListener('click', openMobile);
+    if (mobileClose) mobileClose.addEventListener('click', closeMobile);
+    if (mobileNav) {
+        mobileNav.querySelectorAll('a').forEach(function(a) {
+            a.addEventListener('click', closeMobile);
+        });
+    }
+})();
+</script>
+<script src="/pwa-register.js"></script>
+
+
+<script src="/widget/fort-lead.js" data-slug="crmsaude" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,327 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model estados {
+  uf String?
+  nome String?
+  id Int @id @default(autoincrement())
+}
+
+model dim_acomodacao {
+  codigo String?
+  rotulo String?
+  ordem Int?
+  id Int @id @default(autoincrement())
+}
+
+model cidades {
+  id Int @id
+  slug String?
+  nome String?
+  uf String?
+  ibge_codigo Int?
+  ativo Boolean?
+  nome_normalizado String?
+}
+
+model dim_tipo_atendimento {
+  codigo String?
+  descricao String?
+  id Int @id @default(autoincrement())
+}
+
+model rede_cobertura_pendente {
+  id Int @id
+  importacao_id Int?
+  operadora_id Int?
+  prestador_id Int?
+  prestador_nome String?
+  abreviacao_plano String?
+  tipo_atendimento String?
+  motivo String?
+  resolvido Boolean?
+  resolvido_em DateTime?
+  created_at DateTime?
+}
+
+model regiao_metropolitana {
+  id Int @id
+  slug String?
+  nome String?
+  uf String?
+  ativo Boolean?
+  created_at DateTime?
+  updated_at DateTime?
+  cidade_sede_id Int?
+}
+
+model rede_cobertura {
+  id Int @id
+  tipo String?
+  hospital_id Int?
+  laboratorio_id Int?
+  plano_id Int?
+  tipo_atendimento String?
+}
+
+model operadora_modalidade {
+  id Int @id
+  operadora_id Int?
+  slug String?
+  nome String?
+  tipo_contratacao String?
+  segmento String?
+  ativo Boolean?
+  created_at DateTime?
+  updated_at DateTime?
+}
+
+model regiao_cidade {
+  regiao_id Int?
+  cidade_id Int?
+  created_at DateTime?
+  id Int @id @default(autoincrement())
+}
+
+model logo_pendencias {
+  id Int @id
+  operadora_id Int?
+  operadora_slug String?
+  logo_slug String?
+  status String?
+  criado_por_usuario_id Int?
+  resolvido_por_usuario_id Int?
+  observacao String?
+  resolvido_em DateTime?
+  created_at DateTime?
+  updated_at DateTime?
+}
+
+model planos {
+  id Int @id
+  slug String?
+  nome String?
+  operadora_id Int?
+  acomodacao String?
+  segmento String?
+  linha String?
+  abrangencia String?
+  reembolso String?
+  observacao String?
+  ans_registro String?
+  acomodacao_codigo String?
+  abrangencia_codigo String?
+  tipo_contratante_codigo String?
+  tem_reembolso Boolean?
+  tem_coparticipacao Boolean?
+  ativo Boolean?
+  created_at DateTime?
+  updated_at DateTime?
+  modalidade_id Int?
+}
+
+model dim_abrangencia {
+  codigo String?
+  rotulo String?
+  ordem Int?
+  id Int @id @default(autoincrement())
+}
+
+model operadoras_info {
+  id Int @id
+  operadora_id Int?
+  conteudo_md String?
+  titulo String?
+  updated_at DateTime?
+  modalidade_id Int?
+}
+
+model usuarios {
+  id Int @id
+  firebase_uid String?
+  email String?
+  nome String?
+  role String?
+  status String?
+  created_at DateTime?
+  updated_at DateTime?
+}
+
+model operadora_aliases {
+  id Int @id
+  slug String?
+  alias String?
+  alias_normalizado String?
+  fonte String?
+  created_at DateTime?
+}
+
+model prestadores {
+  id Int @id
+  cnes Int?
+  tipo String?
+  nome String?
+  nome_normalizado String?
+  cidade_id Int?
+  cidade_texto String?
+  bairro String?
+  endereco String?
+  lat Float?
+  lng Float?
+  ativo Boolean?
+  created_at DateTime?
+  updated_at DateTime?
+  origem_hospital_id Int?
+  origem_laboratorio_id Int?
+}
+
+model dim_tipo_contratante {
+  codigo String?
+  rotulo String?
+  ordem Int?
+  id Int @id @default(autoincrement())
+}
+
+model tabelas_preco {
+  id Int @id
+  slug String?
+  nome String?
+  operadora_id Int?
+  linha String?
+  vidas_min Int?
+  vidas_max Int?
+  coparticipacao String?
+  tipo_empresa String?
+  tipo_adesao String?
+  abrangencia String?
+  vigencia_inicio DateTime?
+  vigencia_fim DateTime?
+  modalidade_id Int?
+}
+
+model prestador_cobertura {
+  id Int @id
+  plano_id Int?
+  prestador_id Int?
+  tipo_atendimento String?
+  vigencia_inicio DateTime?
+  vigencia_fim DateTime?
+}
+
+model laboratorios {
+  id Int @id
+  nome String?
+  nome_normalizado String?
+  cidade String?
+  observacao String?
+  operadora_id Int?
+  modalidade_id Int?
+}
+
+model versao_dados {
+  recurso String?
+  versao Int?
+  atualizado_em DateTime?
+  id Int @id @default(autoincrement())
+}
+
+model modalidade_regiao {
+  modalidade_id Int?
+  regiao_id Int?
+  created_at DateTime?
+  id Int @id @default(autoincrement())
+}
+
+model operadora_cidades {
+  operadora_id Int?
+  cidade_id Int?
+  id Int @id @default(autoincrement())
+}
+
+model faixas_etarias {
+  id Int @id
+  codigo String?
+  descricao String?
+  idade_min Int?
+  idade_max Int?
+  ordem Int?
+}
+
+model operadoras {
+  id Int @id
+  slug String?
+  nome String?
+  cidade_id Int?
+  abrangencia String?
+  tipo_contratacao String?
+  modalidades String?
+  possui_pessoa_fisica Boolean?
+  possui_empresarial Boolean?
+  resumo String?
+  diferenciais String?
+  updated_at DateTime?
+}
+
+model precos {
+  id Int @id
+  tabela_id Int?
+  plano_id Int?
+  faixa_id Int?
+  preco Float?
+}
+
+model api_keys {
+  id Int @id
+  chave String?
+  nome String?
+  dominio String?
+  ativo Boolean?
+  criado_em DateTime?
+  ultimo_acesso DateTime?
+  total_requisicoes Int?
+  observacao String?
+}
+
+model hospitais {
+  id Int @id
+  nome String?
+  nome_normalizado String?
+  cidade String?
+  bairro String?
+  regiao String?
+  operadora_id Int?
+  modalidade_id Int?
+}
+
+model planos_alias {
+  id Int @id
+  operadora_id Int?
+  abreviacao String?
+  plano_id Int?
+  origem String?
+  created_at DateTime?
+  updated_at DateTime?
+}
+
+model import_logs {
+  id Int @id
+  usuario_id Int?
+  tipo String?
+  operadora_slug String?
+  cidade_slug String?
+  arquivo_nome String?
+  status String?
+  resumo String?
+  detalhes String?
+  rollback_data String?
+  created_at DateTime?
+  updated_at DateTime?
+}
+

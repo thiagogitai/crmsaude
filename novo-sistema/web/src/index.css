@@ -1,0 +1,56 @@
+/* Arquivo base limpo para utilizar o CSS original do CRM SaÃºde */
+
+/* Compactar Sidebar e esconder scrollbar */
+.sb-nav::-webkit-scrollbar {
+  display: none;
+}
+.sb-nav {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  padding-bottom: 10px !important;
+}
+
+.sb-link {
+  padding: 8px 12px !important;
+}
+
+.sb-nav-group {
+  margin-bottom: 12px !important;
+}
+
+.sb-nav-group-label {
+  padding-left: 12px !important;
+  margin-bottom: 4px !important;
+  font-size: 10px !important;
+}
+
+
+/* Correções da logomarca da Sidebar */
+.sb-brand > div:not(.sb-brand-logo) {
+    border-top: none !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+
+/* Correção de centralização da foto de perfil no modo compacto */
+.crm-sidebar.collapsed .sb-user-block,
+.crm-sidebar.collapsed .sb-user-link {
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+.crm-sidebar.collapsed .sb-user-avatar {
+    margin: 0 auto !important;
+}
+
+
+/* Liberar altura máxima da logo para o estetoscópio crescer */
+.sb-brand-logo {
+    max-height: none !important;
+}
+.sb-brand-logo svg {
+    width: 36px !important;
+    height: 36px !important;
+}
+
